@@ -118,7 +118,7 @@ footer img{height:22px;opacity:.7;vertical-align:middle;margin-right:8px}
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const size=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
-const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';if(s<2592000)const n=Math.round(s/86400);return n+(n==1?' day ago':' days ago');return new Date(d).toLocaleDateString()};
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';if(s<2592000){const n=Math.round(s/86400);return n+(n==1?' day ago':' days ago')}return new Date(d).toLocaleDateString()};
 let CFG={tabs:[]},PACKS=[];
 const tabOf=id=>CFG.tabs.find(t=>t.id===id)||{name:'Pack',color:'#d9dde6'};
 
