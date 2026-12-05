@@ -97,6 +97,7 @@ h2 .dot{width:14px;height:14px}
 .meta{color:var(--muted);font-size:12.5px;margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
 .meta i{font-style:normal;opacity:.5}
 .card .btn{width:100%;margin-top:6px}
+.cardbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.cardbtns .btn{margin-top:0;padding:11px 8px;font-size:15px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:70px 20px;border:1px dashed var(--line);border-radius:14px}
 .empty b{display:block;font-family:var(--px);font-size:22px;color:var(--text);margin-bottom:6px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;padding:26px 20px}
@@ -203,7 +204,7 @@ function card(p){
       ${p.description?`<p class="desc">${esc(p.description)}</p>`:''}
       ${p.note&&p.note!==p.description?`<p class="desc" style="color:var(--muted)">${esc(p.note)}</p>`:''}
       <div class="meta"><span>by ${esc(p.author)}</span><i>•</i><span>${ago(p.posted)}</span><i>•</i><span>${size(p.size)}</span></div>
-      <a class="btn" href="${esc(p.file)}" download="${esc(p.filename)}">⬇ Download</a>
+      <div class="cardbtns"><a class="btn" href="${esc(p.file)}" download="${esc(p.filename)}">⬇ Download</a><button class="btn ghost try" data-file="${esc(p.file)}" data-name="${esc(p.name)}">👁 Try on</button></div>
     </div></article>`;
 }
 function grid(list,emptyMsg){return `<div class="grid">${list.length?list.map(card).join(''):`<div class="empty"><b>Nothing here yet</b>${emptyMsg}</div>`}</div>`}
@@ -336,5 +337,292 @@ function fxAfterRender(){document.querySelectorAll('.rv:not(.in)').forEach(el=>i
   window.addEventListener('hashchange',route); route();
 })();
 </script>
+<!-- ===== Try-it-on 3D preview ===== -->
+<div id="tryon" hidden>
+  <div class="to-panel">
+    <div class="to-head"><b id="to-title">Try it on</b><button class="to-x" id="to-close" aria-label="Close">✕</button></div>
+    <div class="to-body">
+      <div class="to-stage"><canvas id="to-canvas"></canvas><div class="to-hint">drag to spin</div><div class="to-msg" id="to-msg"></div></div>
+      <div class="to-side">
+        <label>Skin<select id="to-skin"></select></label>
+        <div class="to-row"><label class="to-file btn ghost">Upload skin<input type="file" id="to-upload" accept="image/png" hidden></label>
+          <button class="btn ghost" id="to-slim" title="Thin arms">Slim: off</button></div>
+        <label>Armor<select id="to-armor"></select></label>
+        <label>In hand<select id="to-item"></select></label>
+        <div class="to-row"><button class="btn ghost" id="to-walk">Walk</button><button class="btn ghost" id="to-spin">Spin: on</button></div>
+        <p class="to-note">Shows the armor and item textures from this pack on a player model. Packs without armor or items can still be tried with your own skin.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+#tryon{position:fixed;inset:0;z-index:200;background:rgba(4,4,10,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+#tryon[hidden]{display:none}
+.to-panel{width:min(980px,100%);max-height:calc(100vh - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:fadeup .35s both}
+.to-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--px);font-size:20px}
+.to-x{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+.to-x:hover{color:var(--text)}
+.to-body{display:grid;grid-template-columns:1fr 270px;min-height:0}
+.to-stage{position:relative;min-height:440px;background:radial-gradient(500px 340px at 50% 40%,#2a2350,#0d0d18 75%);cursor:grab}
+.to-stage:active{cursor:grabbing}
+.to-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.to-hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:#8a8fa8;pointer-events:none}
+.to-msg{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--px);color:var(--muted);pointer-events:none}
+.to-side{padding:16px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line);overflow:auto}
+.to-side label{display:flex;flex-direction:column;gap:6px;font-family:var(--px);font-size:15px;color:var(--muted)}
+.to-side select{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 10px;border-radius:8px;font:14px Inter,sans-serif}
+.to-row{display:flex;gap:8px;flex-wrap:wrap}
+.to-row .btn{flex:1;font-size:15px;padding:9px 10px}
+.to-file{flex-direction:row!important;color:var(--text)!important;font-size:15px!important;padding:9px 10px;flex:1;justify-content:center;cursor:pointer}
+.to-note{font-size:12px;color:#6f748a;line-height:1.45;margin:auto 0 0}
+.btn.try{margin-top:0}
+@media (max-width:760px){.to-body{grid-template-columns:1fr}.to-stage{min-height:340px}.to-side{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const $ = id => document.getElementById(id);
+let JSZipP = null;
+const loadZip = () => JSZipP ||= new Promise((res, rej) => {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+  s.onload = () => res(window.JSZip); s.onerror = rej; document.head.appendChild(s);
+});
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+
+/* ---------- an original default skin, drawn in code ---------- */
+function defaultSkin() {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const box = (u, v, w, h, d, col) => { g.fillStyle = col; g.fillRect(u + d, v, w * 2, d); g.fillRect(u, v + d, 2 * (w + d), h); };
+  const SK = '#c9966b', HAIR = '#2a1d17', SHIRT = '#3d4b70', SHIRT2 = '#cfd5e6', PANTS = '#262b3b', SHOE = '#16161c';
+  box(0, 0, 8, 8, 8, SK); g.fillStyle = HAIR; g.fillRect(8, 0, 8, 8); g.fillRect(0, 8, 32, 2); g.fillRect(24, 8, 8, 7); g.fillRect(0, 10, 1, 3); g.fillRect(15, 10, 2, 3);
+  g.fillStyle = '#fff'; g.fillRect(9, 12, 2, 1); g.fillRect(13, 12, 2, 1); g.fillStyle = '#3d7bd9'; g.fillRect(10, 12, 1, 1); g.fillRect(13, 12, 1, 1);
+  g.fillStyle = '#a8705a'; g.fillRect(11, 14, 2, 1);
+  box(16, 16, 8, 12, 4, SHIRT); g.fillStyle = SHIRT2; g.fillRect(24, 20, 2, 12); g.fillRect(20, 20, 1, 12);
+  for (const [u, v] of [[40, 16], [32, 48]]) { box(u, v, 4, 12, 4, SK); g.fillStyle = SHIRT; g.fillRect(u, v + 4, 16, 5); g.fillRect(u + 4, v, 8, 4); }
+  for (const [u, v] of [[0, 16], [16, 48]]) { box(u, v, 4, 12, 4, PANTS); g.fillStyle = SHOE; g.fillRect(u, v + 14, 16, 2); g.fillRect(u + 8, v, 4, 4); }
+  return c;
+}
+
+/* ---------- box with Minecraft-style UVs ---------- */
+function boxGeo(w, h, d, u, v, tw, th, inflate = 0, mirror = false) {
+  const geo = new THREE.BoxGeometry(w + inflate * 2, h + inflate * 2, d + inflate * 2);
+  const f = (x1, y1, x2, y2) => {
+    if (mirror) [x1, x2] = [x2, x1];
+    return [[x1 / tw, 1 - y2 / th], [x2 / tw, 1 - y2 / th], [x2 / tw, 1 - y1 / th], [x1 / tw, 1 - y1 / th]];
+  };
+  const top = f(u + d, v, u + d + w, v + d), bottom = f(u + d + w, v, u + d + 2 * w, v + d);
+  let right = f(u, v + d, u + d, v + d + h), left = f(u + d + w, v + d, u + 2 * d + w, v + d + h);
+  const front = f(u + d, v + d, u + d + w, v + d + h), back = f(u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h);
+  if (mirror) [right, left] = [left, right];
+  // BoxGeometry face order: +x, -x, +y, -y, +z, -z. The model faces +z, so its right side is -x.
+  const faces = [left, right, top, bottom, front, back];
+  const uv = [];
+  faces.forEach((q, i) => { const o = i === 3 ? [0, 1, 3, 2] : [3, 2, 0, 1]; o.forEach(k => uv.push(...q[k])); });
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return geo;
+}
+const texOf = img => { const t = new THREE.Texture(img); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
+const mat = (tex, overlay, color) => new THREE.MeshLambertMaterial({ map: tex, transparent: overlay, alphaTest: 0.1, side: overlay ? THREE.DoubleSide : THREE.FrontSide, color: color || 0xffffff });
+
+/* ---------- scene ---------- */
+let renderer, scene, camera, root, parts = {}, state = null, raf = 0, dragging = false, lastX = 0, rotY = 0.5, spin = true, walk = false, t0 = performance.now();
+function initScene() {
+  if (renderer) return;
+  const cv = $('to-canvas');
+  renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(32, 1, 1, 500);
+  camera.position.set(0, 19, 92); camera.lookAt(0, 15, 0);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(20, 40, 50); scene.add(dl);
+  const dl2 = new THREE.DirectionalLight(0x9db4ff, 0.6); dl2.position.set(-30, 10, -40); scene.add(dl2);
+  // grass block platform (plain colors, no game textures)
+  const plat = new THREE.Group();
+  for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(8, 4, 8), [0, 0, 1, 0, 0, 0].map(top => new THREE.MeshLambertMaterial({ color: top ? 0x4f9a3a : 0x6b4a2f })));
+    b.position.set(x * 8, -2, z * 8); plat.add(b);
+  }
+  scene.add(plat);
+  root = new THREE.Group(); scene.add(root);
+  const st = cv.parentElement;
+  st.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; spin = false; $('to-spin').textContent = 'Spin: off'; st.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove', e => { if (dragging) { rotY += (e.clientX - lastX) * 0.012; lastX = e.clientX; } });
+  st.addEventListener('pointerup', () => dragging = false);
+  new ResizeObserver(resize).observe(st);
+}
+function resize() {
+  const st = $('to-canvas').parentElement; const w = st.clientWidth, h = st.clientHeight;
+  if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+
+function buildPlayer() {
+  root.clear(); parts = {};
+  const s = state, skinTex = texOf(s.skinImg);
+  const legacy = s.skinImg.height * 2 === s.skinImg.width; // old 64x32 skins
+  const STH = legacy ? 32 : 64, aw = s.slim ? 3 : 4;
+  const sk = (w, h, d, u, v, inf = 0, mir = false, ov = false) => new THREE.Mesh(boxGeo(w, h, d, u, v, 64, STH, inf, mir), mat(skinTex, ov));
+  const limb = (name, px, py, mesh, oy) => { const g = new THREE.Group(); g.position.set(px, py, 0); mesh.forEach(m => { m.position.y += oy; g.add(m); }); root.add(g); parts[name] = g; return g; };
+
+  // head + body
+  const head = new THREE.Group(); head.position.set(0, 24, 0); root.add(head); parts.head = head;
+  const h1 = sk(8, 8, 8, 0, 0); h1.position.y = 4; head.add(h1);
+  const h2 = sk(8, 8, 8, 32, 0, 0.5, false, true); h2.position.y = 4; head.add(h2);
+  const body = new THREE.Group(); body.position.set(0, 18, 0); root.add(body); parts.body = body;
+  body.add(sk(8, 12, 4, 16, 16)); if (!legacy) body.add(sk(8, 12, 4, 16, 32, 0.25, false, true));
+  // arms (pivot at shoulder) and legs (pivot at hip)
+  const ax = 4 + aw / 2;
+  limb('rArm', -ax, 22, [sk(aw, 12, 4, 40, 16), ...(legacy ? [] : [sk(aw, 12, 4, 40, 32, 0.25, false, true)])], -4);
+  limb('lArm', ax, 22, legacy ? [sk(aw, 12, 4, 40, 16, 0, true)] : [sk(aw, 12, 4, 32, 48), sk(aw, 12, 4, 48, 48, 0.25, false, true)], -4);
+  limb('rLeg', -2, 12, [sk(4, 12, 4, 0, 16), ...(legacy ? [] : [sk(4, 12, 4, 0, 32, 0.25, false, true)])], -6);
+  limb('lLeg', 2, 12, legacy ? [sk(4, 12, 4, 0, 16, 0, true)] : [sk(4, 12, 4, 16, 48), sk(4, 12, 4, 0, 48, 0.25, false, true)], -6);
+
+  // armor
+  const a = s.armor && s.armorSets[s.armor];
+  if (a) {
+    const tint = s.armor === 'leather' ? 0xa06540 : null;
+    if (a[1]) {
+      const t1 = texOf(a[1]), m1 = (w, h, d, u, v, inf, mir) => new THREE.Mesh(boxGeo(w, h, d, u, v, 64, 32, inf, mir), mat(t1, true, tint));
+      const hm = m1(8, 8, 8, 0, 0, 1); hm.position.y = 4; parts.head.add(hm);
+      parts.body.add(m1(8, 12, 4, 16, 16, 1));
+      const ra = m1(4, 12, 4, 40, 16, 1); ra.position.set(aw === 3 ? -0.5 : 0, -4, 0); parts.rArm.add(ra);
+      const la = m1(4, 12, 4, 40, 16, 1, true); la.position.set(aw === 3 ? 0.5 : 0, -4, 0); parts.lArm.add(la);
+      const rb = m1(4, 12, 4, 0, 16, 1); rb.position.y = -6; rb.scale.y = 1; parts.rLeg.add(rb);
+      const lb = m1(4, 12, 4, 0, 16, 1, true); lb.position.y = -6; parts.lLeg.add(lb);
+      // boots only show the bottom part of the leg box: clip by hiding upper via a second texture is overkill; vanilla draws the full box too
+    }
+    if (a[2]) {
+      const t2 = texOf(a[2]), m2 = (w, h, d, u, v, inf, mir) => new THREE.Mesh(boxGeo(w, h, d, u, v, 64, 32, inf, mir), mat(t2, true, tint));
+      parts.body.add(m2(8, 12, 4, 16, 16, 0.5));
+      const rl = m2(4, 12, 4, 0, 16, 0.5); rl.position.y = -6; parts.rLeg.add(rl);
+      const ll = m2(4, 12, 4, 0, 16, 0.5, true); ll.position.y = -6; parts.lLeg.add(ll);
+    }
+  }
+
+  // held item: every pixel becomes a little block
+  if (s.item && s.items[s.item]) {
+    const img = s.items[s.item]; const n = img.width, cv = document.createElement('canvas'); cv.width = n; cv.height = img.height;
+    const g = cv.getContext('2d'); g.drawImage(img, 0, 0); const data = g.getImageData(0, 0, n, n).data;
+    const px = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; if (data[i + 3] > 40) px.push([x, y, data[i], data[i + 1], data[i + 2]]); }
+    const k = 16 / n, inst = new THREE.InstancedMesh(new THREE.BoxGeometry(k, k, 1), new THREE.MeshLambertMaterial(), px.length);
+    const m4 = new THREE.Matrix4(), col = new THREE.Color();
+    px.forEach(([x, y, r, gg, b], i) => { m4.makeTranslation((x + 0.5) * k - 8, 8 - (y + 0.5) * k, 0); inst.setMatrixAt(i, m4); inst.setColorAt(i, col.setRGB(r / 255, gg / 255, b / 255, THREE.SRGBColorSpace)); });
+    const holder = new THREE.Group(); holder.add(inst);
+    inst.position.set(5, 5, 0); holder.scale.setScalar(0.62); holder.rotation.set(0, -Math.PI / 2, -Math.PI / 4);
+    const hand = new THREE.Group(); hand.position.set(0, -10.5, -0.5); hand.add(holder); parts.rArm.add(hand);
+    parts.rArm.userData.hold = true;
+  }
+}
+
+function frame(now) {
+  raf = requestAnimationFrame(frame);
+  const t = (now - t0) / 1000;
+  if (spin && !dragging) rotY += 0.006;
+  root.rotation.y = rotY;
+  const sw = walk ? Math.sin(t * 6) * 0.6 : 0, idle = Math.sin(t * 1.6) * 0.05;
+  if (parts.rArm) {
+    parts.rArm.rotation.x = (parts.rArm.userData.hold ? -0.35 : 0) + sw * (parts.rArm.userData.hold ? 0.4 : 1);
+    parts.rArm.rotation.z = -idle; parts.lArm.rotation.x = -sw; parts.lArm.rotation.z = idle;
+    parts.rLeg.rotation.x = -sw; parts.lLeg.rotation.x = sw;
+    parts.head.rotation.y = Math.sin(t * 0.7) * 0.15;
+    root.position.y = walk ? Math.abs(Math.cos(t * 6)) * 0.6 : 0;
+  }
+  renderer.render(scene, camera);
+}
+
+/* ---------- read a pack ---------- */
+async function readPack(url) {
+  const JSZip = await loadZip();
+  const buf = await (await fetch(url)).arrayBuffer();
+  const zip = await JSZip.loadAsync(buf);
+  const files = Object.keys(zip.files);
+  const armorSets = {}, items = {}, skins = [];
+  const img = async name => loadImg(URL.createObjectURL(await zip.file(name).async('blob')));
+  // nested packs inside .mcaddon / .zip
+  for (const f of files.filter(f => /\.(mcpack|zip)$/i.test(f))) {
+    try { const inner = await JSZip.loadAsync(await zip.file(f).async('arraybuffer')); Object.keys(inner.files).forEach(k => { zip.file(f + '/' + k, inner.files[k].async('uint8array')); }); } catch (e) {}
+  }
+  const all = Object.keys(zip.files);
+  for (const f of all) {
+    let m = f.match(/textures\/models\/armor\/([a-z_]+?)_([12])\.png$/i);
+    if (m) { try { (armorSets[m[1].toLowerCase()] ||= {})[m[2]] = await img(f); } catch (e) {} continue; }
+    m = f.match(/textures\/items\/([a-z0-9_]+)\.png$/i);
+    if (m) { try { const i = await img(f); if (i.width === i.height && i.width <= 128) items[m[1].toLowerCase()] = i; } catch (e) {} }
+  }
+  const sj = all.find(f => /(^|\/)skins\.json$/i.test(f));
+  if (sj) {
+    try {
+      const base = sj.replace(/skins\.json$/i, ''); const j = JSON.parse(await zip.file(sj).async('string'));
+      for (const s of j.skins || []) { const p = base + s.texture; if (zip.file(p)) skins.push({ name: s.localization_name || s.texture, img: await img(p), slim: /slim/i.test(s.geometry || '') }); }
+    } catch (e) {}
+  }
+  return { armorSets, items, skins };
+}
+
+const nice = s => s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+const ITEM_ORDER = ['netherite_sword', 'diamond_sword', 'iron_sword', 'gold_sword', 'stone_sword', 'wood_sword', 'totem', 'apple_golden', 'ender_pearl', 'bow_standby'];
+function fillSelects() {
+  const s = state;
+  $('to-skin').innerHTML = `<option value="-1">Default skin</option>` + s.skins.map((k, i) => `<option value="${i}">${k.name.replace(/[<>&"]/g, '')}</option>`).join('') + (s.custom ? `<option value="custom">Your skin</option>` : '');
+  $('to-skin').value = s.skinSel;
+  const sets = Object.keys(s.armorSets);
+  $('to-armor').innerHTML = `<option value="">No armor</option>` + sets.map(k => `<option value="${k}">${nice(k)}</option>`).join('');
+  $('to-armor').value = s.armor || '';
+  const it = Object.keys(s.items).sort((a, b) => ((ITEM_ORDER.indexOf(a) + 1 || 99) - (ITEM_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
+  $('to-item').innerHTML = `<option value="">Nothing</option>` + it.map(k => `<option value="${k}">${nice(k)}</option>`).join('');
+  $('to-item').value = s.item || '';
+  $('to-armor').disabled = !sets.length; $('to-item').disabled = !it.length;
+}
+
+async function open(p) {
+  $('tryon').hidden = false; document.body.style.overflow = 'hidden';
+  $('to-title').textContent = p.name; $('to-msg').textContent = 'Opening pack…';
+  initScene(); resize();
+  const base = await loadImg(defaultSkin().toDataURL());
+  state = { skinImg: base, defaultImg: base, slim: false, skinSel: '-1', armorSets: {}, items: {}, skins: [], armor: '', item: '', custom: state?.custom || null };
+  fillSelects(); buildPlayer(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+  try {
+    const r = await readPack(p.file);
+    Object.assign(state, r);
+    const sets = Object.keys(r.armorSets);
+    state.armor = ['netherite', 'diamond', 'iron', 'gold', 'chain', 'leather'].find(k => r.armorSets[k]) || sets[0] || '';
+    state.item = ITEM_ORDER.find(k => r.items[k]) || '';
+    if (r.skins.length) { state.skinSel = '0'; state.skinImg = r.skins[0].img; state.slim = r.skins[0].slim; }
+    else if (state.custom) { state.skinSel = 'custom'; state.skinImg = state.custom.img; state.slim = state.custom.slim; }
+    $('to-slim').textContent = 'Slim: ' + (state.slim ? 'on' : 'off');
+    fillSelects(); buildPlayer();
+    $('to-msg').textContent = (!sets.length && !Object.keys(r.items).length && !r.skins.length) ? 'No armor, items or skins in this pack — try your own skin' : '';
+    if ($('to-msg').textContent) setTimeout(() => $('to-msg').textContent = '', 3500);
+  } catch (e) { $('to-msg').textContent = 'Could not open this pack'; console.error(e); }
+}
+function close() { $('tryon').hidden = true; document.body.style.overflow = ''; cancelAnimationFrame(raf); }
+
+$('to-close').onclick = close;
+$('tryon').addEventListener('click', e => { if (e.target.id === 'tryon') close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tryon').hidden) close(); });
+$('to-armor').onchange = e => { state.armor = e.target.value; buildPlayer(); };
+$('to-item').onchange = e => { state.item = e.target.value; buildPlayer(); };
+$('to-skin').onchange = e => {
+  const v = e.target.value; state.skinSel = v;
+  if (v === '-1') { state.skinImg = state.defaultImg; state.slim = false; }
+  else if (v === 'custom') { state.skinImg = state.custom.img; state.slim = state.custom.slim; }
+  else { const k = state.skins[+v]; state.skinImg = k.img; state.slim = k.slim; }
+  $('to-slim').textContent = 'Slim: ' + (state.slim ? 'on' : 'off'); buildPlayer();
+};
+$('to-slim').onclick = () => { state.slim = !state.slim; if (state.skinSel === 'custom') state.custom.slim = state.slim; $('to-slim').textContent = 'Slim: ' + (state.slim ? 'on' : 'off'); buildPlayer(); };
+$('to-walk').onclick = () => { walk = !walk; $('to-walk').textContent = walk ? 'Stand' : 'Walk'; };
+$('to-spin').onclick = () => { spin = !spin; $('to-spin').textContent = 'Spin: ' + (spin ? 'on' : 'off'); };
+$('to-upload').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = await loadImg(URL.createObjectURL(f));
+  if (img.width !== 64 || (img.height !== 64 && img.height !== 32)) { $('to-msg').textContent = 'Skins must be 64×64 (or 64×32) PNG'; setTimeout(() => $('to-msg').textContent = '', 3000); return; }
+  state.custom = { img, slim: state.slim }; state.skinSel = 'custom'; state.skinImg = img; fillSelects(); buildPlayer();
+};
+window.openTryOn = open;
+</script>
+
+<script>document.addEventListener('click',e=>{const b=e.target.closest('.try');if(b&&window.openTryOn)window.openTryOn({file:b.dataset.file,name:b.dataset.name})});</script>
 </body>
 </html>
