@@ -27,6 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Check Discord for new packs
+        continue-on-error: true
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           REMOVE_DELETED: ${{ vars.REMOVE_DELETED }}
