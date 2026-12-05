@@ -2,7 +2,7 @@ name: Sync packs from Discord
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -30,7 +30,7 @@ jobs:
         continue-on-error: true
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-          REMOVE_DELETED: ${{ vars.REMOVE_DELETED }}
+          REMOVE_DELETED: ${{ vars.REMOVE_DELETED || 'true' }}
         run: python scripts/sync.py
 
       - name: Save new packs to the repo
