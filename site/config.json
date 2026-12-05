@@ -3,10 +3,30 @@
   "tagline": "Texture packs by Mucuh, Bass, Rose and the community. Always fresh from the Discord.",
   "discord_invite": "",
   "tabs": [
-    { "id": "mucuh",    "name": "Mucuh",    "channel_id": "PUT_MUCUH_PACKS_CHANNEL_ID_HERE",    "color": "#ff4d5e" },
-    { "id": "bass",     "name": "Bass",     "channel_id": "PUT_BASS_PACKS_CHANNEL_ID_HERE",     "color": "#3ddc84" },
-    { "id": "rose",     "name": "Rose",     "channel_id": "PUT_ROSE_PACKS_CHANNEL_ID_HERE",     "color": "#ff7ac8" },
-    { "id": "creators", "name": "Creators", "channel_id": "PUT_CREATORS_TPACKS_CHANNEL_ID_HERE", "color": "#c9d1e0",
-      "about": "Packs made by people in the community." }
+    {
+      "id": "mucuh",
+      "name": "Mucuh",
+      "channel_id": "1578878141877719091",
+      "color": "#ff4d5e"
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "channel_id": "1578878180083630162",
+      "color": "#3ddc84"
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "channel_id": "1578878405217099916",
+      "color": "#ff7ac8"
+    },
+    {
+      "id": "creators",
+      "name": "Creators",
+      "channel_id": "1578878444429905950",
+      "color": "#c9d1e0",
+      "about": "Packs made by people in the community."
+    }
   ]
 }
