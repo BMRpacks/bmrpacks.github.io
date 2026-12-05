@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "id": "1578902014853783643-1578902014450999296",
+  "name": "N8XZ Glint Colors",
+  "description": "Pick your enchant glint color: gear icon > choose color",
+  "note": "",
+  "version": "1.0.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1578902014450999296_N8XZ_Glint_Colors.mcpack",
+  "filename": "N8XZ_Glint_Colors.mcpack",
+  "size": 51090,
+  "icon": "icons/1578902014450999296.png",
+  "shot": null,
+  "tab": "mucuh",
+  "author": "n8xz.",
+  "posted": "2026-12-05T22:32:54.922000+00:00"
+ }
+]
