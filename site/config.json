@@ -1,0 +1,12 @@
+{
+  "site_name": "BMR Packs",
+  "tagline": "Texture packs by Mucuh, Bass, Rose and the community. Always fresh from the Discord.",
+  "discord_invite": "",
+  "tabs": [
+    { "id": "mucuh",    "name": "Mucuh",    "channel_id": "PUT_MUCUH_PACKS_CHANNEL_ID_HERE",    "color": "#ff4d5e" },
+    { "id": "bass",     "name": "Bass",     "channel_id": "PUT_BASS_PACKS_CHANNEL_ID_HERE",     "color": "#3ddc84" },
+    { "id": "rose",     "name": "Rose",     "channel_id": "PUT_ROSE_PACKS_CHANNEL_ID_HERE",     "color": "#ff7ac8" },
+    { "id": "creators", "name": "Creators", "channel_id": "PUT_CREATORS_TPACKS_CHANNEL_ID_HERE", "color": "#c9d1e0",
+      "about": "Packs made by people in the community." }
+  ]
+}

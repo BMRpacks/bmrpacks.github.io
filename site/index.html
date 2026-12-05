@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMR Packs</title>
+<meta name="description" content="Minecraft Bedrock texture packs by Mucuh, Bass, Rose and the BMR community.">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="BMR Packs">
+<meta property="og:description" content="Minecraft Bedrock texture packs by Mucuh, Bass, Rose and the community.">
+<meta property="og:image" content="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0f; --panel:#14141b; --panel2:#1b1b24; --line:#2a2a36; --text:#eceef4; --muted:#9097a8;
+  --silver:#d9dde6; --accent:#d9dde6;
+  --px:"Pixelify Sans",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+/* subtle pixel "stone" texture */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:
+    radial-gradient(900px 500px at 50% -150px, color-mix(in srgb,var(--accent) 16%,transparent), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'><rect width='64' height='64' fill='%230b0b0f'/><g fill='%23ffffff' fill-opacity='0.025'><rect x='0' y='0' width='8' height='8'/><rect x='24' y='8' width='8' height='8'/><rect x='48' y='16' width='8' height='8'/><rect x='8' y='32' width='8' height='8'/><rect x='40' y='40' width='8' height='8'/><rect x='16' y='56' width='8' height='8'/><rect x='56' y='48' width='8' height='8'/><rect x='32' y='24' width='8' height='8'/></g></svg>");
+  transition:background .4s}
+a{color:inherit}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.navin{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:30px;filter:drop-shadow(0 2px 6px #000)}
+.brand span{font-family:var(--px);font-size:20px;letter-spacing:.5px;color:var(--silver)}
+.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.tab{font-family:var(--px);font-size:16px;text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;display:flex;align-items:center;gap:7px;transition:.15s}
+.tab:hover{color:var(--text);background:var(--panel)}
+.tab.on{color:#0b0b0f;background:var(--c,var(--silver))}
+.dot{width:9px;height:9px;border-radius:2px;background:var(--c,var(--silver));box-shadow:0 0 8px var(--c,var(--silver))}
+.tab.on .dot{background:#0b0b0f;box-shadow:none}
+.menu{display:none;margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 12px;font-family:var(--px);font-size:16px}
+/* ---------- buttons (blocky, Minecraft-like) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--px);font-size:17px;text-decoration:none;cursor:pointer;
+  color:#0b0b0f;background:var(--c,var(--silver));border:0;padding:11px 18px;border-radius:6px;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.28)}
+.btn.ghost{background:var(--panel2);color:var(--text);box-shadow:inset 0 -4px 0 rgba(0,0,0,.4),inset 0 0 0 1px var(--line)}
+.btn.discord{background:#5865F2;color:#fff}
+/* ---------- hero ---------- */
+.hero{max-width:1180px;margin:0 auto;padding:70px 20px 30px;text-align:center}
+.hero img{width:min(520px,80vw);filter:drop-shadow(0 10px 30px rgba(0,0,0,.8)) drop-shadow(0 0 40px rgba(255,255,255,.08));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero p{color:var(--muted);font-size:18px;max-width:620px;margin:18px auto 26px;line-height:1.5}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:28px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--px);font-size:30px;color:var(--silver)}
+.stat span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1.5px}
+/* ---------- sections ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 70px}
+h2{font-family:var(--px);font-size:28px;margin:34px 0 16px;display:flex;align-items:center;gap:10px}
+h2 .dot{width:14px;height:14px}
+.makers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.maker{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;transition:.2s}
+.maker::after{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;background:var(--c);filter:blur(70px);opacity:.25;transition:.2s}
+.maker:hover{transform:translateY(-4px);border-color:var(--c)}
+.maker:hover::after{opacity:.45}
+.maker .n{font-family:var(--px);font-size:26px;color:var(--c)}
+.maker .k{color:var(--muted);font-size:14px;margin-top:4px}
+.maker .go{margin-top:16px;font-family:var(--px);color:var(--text);font-size:15px}
+.pagehead{padding:40px 0 6px}
+.pagehead h1{font-family:var(--px);font-size:clamp(34px,6vw,56px);margin:0;color:var(--c);text-shadow:0 0 30px color-mix(in srgb,var(--c) 45%,transparent)}
+.pagehead p{color:var(--muted);margin:8px 0 0}
+.tools{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}
+.tools input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:13px 15px;border-radius:10px;font:inherit}
+.tools input:focus{outline:2px solid var(--c,var(--silver));border-color:transparent}
+.tools select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:0 14px;border-radius:10px;font:inherit}
+/* ---------- pack cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{--c:var(--silver);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 70%,var(--line));box-shadow:0 12px 30px -12px color-mix(in srgb,var(--c) 50%,transparent)}
+.banner{aspect-ratio:16/9;background:#07070a center/cover no-repeat;position:relative;display:grid;place-items:center}
+.banner .bigicon{width:46%;max-width:120px;image-rendering:pixelated;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7))}
+.banner .blur{position:absolute;inset:0;background:center/cover;filter:blur(18px) brightness(.45);transform:scale(1.2)}
+.badge{position:absolute;top:10px;left:10px;font-family:var(--px);font-size:13px;background:var(--c);color:#0b0b0f;padding:3px 8px;border-radius:5px}
+.new{position:absolute;top:10px;right:10px;font-family:var(--px);font-size:13px;background:#ffd23f;color:#0b0b0f;padding:3px 8px;border-radius:5px;box-shadow:0 0 14px #ffd23f88}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.title{display:flex;gap:10px;align-items:center}
+.title img{width:40px;height:40px;border-radius:8px;image-rendering:pixelated;border:1px solid var(--line);background:#07070a}
+.title b{font-size:16px;line-height:1.25;word-break:break-word}
+.title small{display:block;color:var(--muted);font-weight:500}
+.desc{color:#c3c8d4;font-size:14px;margin:0;line-height:1.45;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:var(--muted);font-size:12.5px;margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.meta i{font-style:normal;opacity:.5}
+.card .btn{width:100%;margin-top:6px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:70px 20px;border:1px dashed var(--line);border-radius:14px}
+.empty b{display:block;font-family:var(--px);font-size:22px;color:var(--text);margin-bottom:6px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;padding:26px 20px}
+footer img{height:22px;opacity:.7;vertical-align:middle;margin-right:8px}
+@media (max-width:760px){
+  .tabs{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px}
+  .tabs.open{display:flex}
+  .menu{display:block}
+  .hero{padding-top:44px}
+}
+</style>
+</head>
+<body>
+<nav><div class="navin">
+  <a class="brand" href="#home"><img src="assets/logo.png" alt="BMR"><span>PACKS</span></a>
+  <button class="menu" onclick="document.querySelector('.tabs').classList.toggle('open')">Menu</button>
+  <div class="tabs" id="tabs"></div>
+</div></nav>
+<div id="app"></div>
+<footer><img src="assets/logo.png" alt="">BMR Packs · updates automatically from the Discord · Not affiliated with Mojang or Microsoft.</footer>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const size=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';if(s<2592000)const n=Math.round(s/86400);return n+(n==1?' day ago':' days ago');return new Date(d).toLocaleDateString()};
+let CFG={tabs:[]},PACKS=[];
+const tabOf=id=>CFG.tabs.find(t=>t.id===id)||{name:'Pack',color:'#d9dde6'};
+
+function card(p){
+  const t=tabOf(p.tab), isNew=Date.now()-new Date(p.posted)<7*864e5;
+  const bg=p.shot||p.icon||'assets/favicon.png';
+  return `<article class="card" style="--c:${t.color}">
+    <div class="banner" ${p.shot?`style="background-image:url('${esc(p.shot)}')"`:''}>
+      ${p.shot?'':`<div class="blur" style="background-image:url('${esc(bg)}')"></div><img class="bigicon" src="${esc(p.icon||'assets/favicon.png')}" alt="" loading="lazy">`}
+      <span class="badge">${esc(t.name)}</span>${isNew?'<span class="new">NEW</span>':''}
+    </div>
+    <div class="body">
+      <div class="title">${p.shot&&p.icon?`<img src="${esc(p.icon)}" alt="">`:''}<div><b>${esc(p.name)}</b>${p.version?`<small>v${esc(p.version)}</small>`:''}</div></div>
+      ${p.description?`<p class="desc">${esc(p.description)}</p>`:''}
+      ${p.note&&p.note!==p.description?`<p class="desc" style="color:var(--muted)">${esc(p.note)}</p>`:''}
+      <div class="meta"><span>by ${esc(p.author)}</span><i>•</i><span>${ago(p.posted)}</span><i>•</i><span>${size(p.size)}</span></div>
+      <a class="btn" href="${esc(p.file)}" download="${esc(p.filename)}">⬇ Download</a>
+    </div></article>`;
+}
+function grid(list,emptyMsg){return `<div class="grid">${list.length?list.map(card).join(''):`<div class="empty"><b>Nothing here yet</b>${emptyMsg}</div>`}</div>`}
+
+function home(){
+  document.documentElement.style.setProperty('--accent','#d9dde6');
+  const latest=PACKS.slice(0,6);
+  return `<section class="hero">
+      <img src="assets/logo.png" alt="BMR">
+      <p>${esc(CFG.tagline||'')}</p>
+      <div class="row">
+        <a class="btn" href="#${CFG.tabs[0]?.id||'home'}">Browse packs</a>
+        ${CFG.discord_invite?`<a class="btn discord" href="${esc(CFG.discord_invite)}" target="_blank" rel="noopener">Join the Discord</a>`:''}
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${CFG.tabs.filter(t=>t.id!=='creators').length}</b><span>Creators</span></div>
+      </div>
+    </section>
+    <div class="wrap">
+      <h2>Pack makers</h2>
+      <div class="makers">${CFG.tabs.map(t=>{const n=PACKS.filter(p=>p.tab===t.id).length;
+        return `<a class="maker" href="#${t.id}" style="--c:${t.color}"><div class="n">${esc(t.name)}</div>
+          <div class="k">${t.about?esc(t.about):''} ${n} pack${n==1?'':'s'}</div><div class="go">View packs →</div></a>`}).join('')}</div>
+      <h2>Latest drops</h2>
+      ${grid(latest,'Packs show up here as soon as they are posted in the Discord.')}
+    </div>`;
+}
+function page(t){
+  document.documentElement.style.setProperty('--accent',t.color);
+  return `<div class="wrap" style="--c:${t.color}">
+    <div class="pagehead"><h1>${esc(t.name)}${t.id==='creators'?'':"'s Packs"}</h1><p>${t.about?esc(t.about):`Every pack ${esc(t.name)} has posted in the Discord.`}</p></div>
+    <div class="tools"><input id="q" type="search" placeholder="Search ${esc(t.name)}'s packs..." autocomplete="off">
+      <select id="sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A → Z</option></select></div>
+    <div id="list"></div></div>`;
+}
+function fill(t){
+  const q=(document.getElementById('q').value||'').toLowerCase(), s=document.getElementById('sort').value;
+  let l=PACKS.filter(p=>p.tab===t.id&&[p.name,p.description,p.note,p.author].join(' ').toLowerCase().includes(q));
+  if(s==='old')l=l.slice().reverse(); if(s==='az')l=l.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById('list').innerHTML=grid(l,q?'No packs match your search.':`When ${esc(t.name)} posts a pack in the Discord it appears here automatically.`);
+}
+function route(){
+  const id=location.hash.slice(1)||'home', t=CFG.tabs.find(x=>x.id===id);
+  document.getElementById('tabs').innerHTML=`<a class="tab ${!t?'on':''}" href="#home">Home</a>`+
+    CFG.tabs.map(x=>`<a class="tab ${t&&t.id===x.id?'on':''}" href="#${x.id}" style="--c:${x.color}"><span class="dot"></span>${esc(x.name)}</a>`).join('')+
+    (CFG.discord_invite?`<a class="tab" href="${esc(CFG.discord_invite)}" target="_blank" rel="noopener">Discord</a>`:'');
+  document.querySelector('.tabs').classList.remove('open');
+  const app=document.getElementById('app');
+  if(t){app.innerHTML=page(t);fill(t);document.getElementById('q').oninput=()=>fill(t);document.getElementById('sort').onchange=()=>fill(t);document.title=`${t.name} · ${CFG.site_name}`}
+  else{app.innerHTML=home();document.title=CFG.site_name}
+  window.scrollTo({top:0});
+}
+(async()=>{
+  try{CFG=await (await fetch('config.json',{cache:'no-store'})).json()}catch(e){}
+  try{PACKS=await (await fetch('packs.json',{cache:'no-store'})).json()}catch(e){PACKS=[]}
+  PACKS.sort((a,b)=>new Date(b.posted)-new Date(a.posted));
+  window.addEventListener('hashchange',route); route();
+})();
+</script>
+</body>
+</html>
