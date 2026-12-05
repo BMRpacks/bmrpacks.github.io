@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -42,6 +44,7 @@ jobs:
             echo "nothing new"
           else
             git commit -m "New packs from Discord"
+            git pull --rebase origin main
             git push
           fi
 
