@@ -162,6 +162,95 @@ footer img{height:22px;opacity:.7;vertical-align:middle;margin-right:8px}
 .ticker div{display:flex;gap:40px;white-space:nowrap;padding:10px 0;font-family:var(--px);color:var(--muted);animation:tick 30s linear infinite;width:max-content}
 .ticker b{color:var(--c)}
 @keyframes tick{to{transform:translateX(-50%)}}
+/* ===== v3: stats, tags, details, profiles ===== */
+a.banner,a.title{text-decoration:none;color:inherit}
+.star{position:absolute;bottom:10px;right:10px;font-family:var(--px);font-size:13px;background:rgba(0,0,0,.65);color:#ffd23f;padding:3px 8px;border-radius:5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--px);font-size:12.5px;background:var(--panel2);color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:5px;cursor:pointer}
+button.chip{font-size:14px;padding:6px 11px}
+.chip:hover,.chip.on{color:#0b0b0f;background:var(--c,var(--silver));border-color:transparent}
+.filters{margin:-8px 0 18px}
+.counts{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}
+.counts b{color:var(--text)}
+.like{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:8px 12px;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;transition:.15s}
+.like.small{padding:4px 9px;font-size:13px}
+.like .h{transition:transform .2s}
+.like:hover{color:var(--text)}
+.like.on{color:#ff5470;border-color:#ff547066;background:#ff54701a}
+.like.on .h{transform:scale(1.2)}
+.maker .av{width:52px;height:52px;border-radius:10px;margin-bottom:10px;image-rendering:pixelated;border:2px solid var(--c)}
+.plink{color:var(--c);text-decoration:none;font-weight:600;margin-left:6px}
+/* pack of the week */
+.feat{display:grid;grid-template-columns:1.2fr 1fr;background:var(--panel);border:1px solid color-mix(in srgb,var(--c) 60%,var(--line));border-radius:16px;overflow:hidden;margin-top:34px;box-shadow:0 20px 60px -30px var(--c)}
+.fimg{min-height:260px;background:#07070a center/cover no-repeat}
+.finfo{padding:24px;display:flex;flex-direction:column;gap:10px}
+.flabel{font-family:var(--px);color:#ffd23f;font-size:16px;letter-spacing:1px}
+.finfo h3{font-family:var(--px);font-size:30px;margin:0}.finfo h3 a{text-decoration:none}
+.finfo p{color:#c3c8d4;margin:0;line-height:1.5;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.finfo .meta{margin-top:0}
+.finfo .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+/* details page */
+.back{display:inline-block;margin:26px 0 6px;color:var(--text);text-shadow:0 2px 0 #000,0 0 10px #000;text-decoration:none;font-family:var(--px)}
+.back:hover{color:var(--c)}
+.dhead{display:flex;gap:16px;align-items:center;margin:8px 0 22px}
+.dhead h1{text-shadow:0 2px 0 #000,0 0 20px #000;font-family:var(--px);font-size:clamp(28px,5vw,46px);margin:0;color:var(--c)}
+.dicon{width:72px;height:72px;border-radius:12px;image-rendering:pixelated;border:1px solid var(--line);background:#07070a}
+.who{display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--text)}
+.who img{width:20px;height:20px;border-radius:50%}
+.tabname{color:var(--c)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.dmain,.dside{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font-family:var(--px);font-size:20px;margin:0 0 10px}
+.box p{margin:0 0 8px;line-height:1.55;white-space:pre-line;color:#c3c8d4}.muted{color:var(--muted)!important}
+.gmain{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#07070a}
+.gmain img{display:block;width:100%}
+.gmain.noshot{display:grid;place-items:center;aspect-ratio:16/9}.gmain.noshot img{width:30%;image-rendering:pixelated}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.thumbs img{height:70px;border-radius:8px;border:1px solid var(--line);cursor:pointer;flex:none}
+.thumbs img:hover{border-color:var(--c)}
+.compare{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);user-select:none;background:#07070a}
+.compare>img{display:block;width:100%}
+.compare .after{position:absolute;inset:0;background:center/cover no-repeat}
+.compare .handle{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 12px #000;pointer-events:none}
+.compare .handle::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#0b0b0f;font-size:11px;padding:6px 8px;border-radius:20px;white-space:nowrap}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare .lb{position:absolute;top:10px;font-family:var(--px);font-size:13px;background:rgba(0,0,0,.7);padding:3px 8px;border-radius:5px;pointer-events:none}
+.compare .lb.l{left:10px}.compare .lb.r{right:10px;color:var(--c)}
+.inside{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.inside div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.inside span{font-size:20px}.inside small{color:var(--muted)}
+.act{display:flex;flex-direction:column;gap:8px}
+.btn.big{font-size:20px;padding:15px}
+.row2{display:grid;grid-template-columns:auto 1fr;gap:8px}.row2 .like{padding:0 14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:14px}
+dt{color:var(--muted)}dd{margin:0;text-align:right}dd.fn{word-break:break-all;font-size:12.5px}
+/* maker profile */
+.prof{display:flex;gap:24px;align-items:center;padding:40px 0 10px}
+.pav{width:120px;height:120px;border-radius:18px;border:3px solid var(--c);box-shadow:0 0 40px -10px var(--c);flex:none;object-fit:cover}
+.pav.ph{display:grid;place-items:center;font-family:var(--px);font-size:60px;background:var(--panel);color:var(--c)}
+.prof h1{font-family:var(--px);font-size:clamp(34px,6vw,56px);margin:0;color:var(--c)}
+.prof p{color:var(--muted);margin:6px 0 14px;max-width:560px;line-height:1.5}
+.pstats{display:flex;gap:26px;margin-bottom:16px}
+.pstats b{display:block;font-family:var(--px);font-size:28px}.pstats span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
+/* mobile polish */
+@media (max-width:860px){.dgrid{display:flex;flex-direction:column;gap:16px}.dmain,.dside{display:contents}.dgrid .box{order:2}.dgrid .box.act{order:1}.feat{grid-template-columns:1fr}.fimg{min-height:190px}}
+@media (max-width:560px){
+  .wrap{padding:14px 12px 50px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  h2{font-size:23px;margin:26px 0 12px}
+  .hero{padding:34px 14px 20px}.hero p{font-size:16px}
+  .tools{gap:8px}.tools input{min-width:0;width:100%}.tools select{padding:12px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.filters .chip{flex:none}
+  .prof{flex-direction:column;text-align:center;padding-top:26px}.pstats{justify-content:center}
+  .pav{width:96px;height:96px}
+  .dhead{gap:12px}.dicon{width:54px;height:54px}
+  .finfo{padding:18px}.finfo h3{font-size:24px}
+  .btn{padding:12px 14px}
+  .navin{padding:10px 14px}
+  .card:hover{transform:none}
+}
+@media (hover:none){.card{transform:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -191,27 +280,57 @@ const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<3600)return Math.max(1,
 let CFG={tabs:[]},PACKS=[];
 const tabOf=id=>CFG.tabs.find(t=>t.id===id)||{name:'Pack',color:'#d9dde6'};
 
+/* ---------- stats (downloads + likes, stored on the Cloudflare worker) ---------- */
+let STATS={};
+const API=()=>(CFG.api||'').replace(/\/$/,'');
+let LIKED=new Set();try{LIKED=new Set(JSON.parse(localStorage.getItem('bmr_likes')||'[]'))}catch(e){}
+const dls=id=>(STATS[id]&&STATS[id].d)||0, lks=id=>(STATS[id]&&STATS[id].l)||0;
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':String(n);
+async function loadStats(){if(!API())return;try{STATS=await (await fetch(API()+'/api/stats',{cache:'no-store'})).json()||{}}catch(e){}}
+function countDl(id){STATS[id]={...(STATS[id]||{}),d:dls(id)+1};refreshCounts(id);
+  if(API()){try{fetch(API()+'/api/dl/'+encodeURIComponent(id),{method:'POST',keepalive:true}).catch(()=>{})}catch(e){}}}
+function toggleLike(id){const on=!LIKED.has(id);on?LIKED.add(id):LIKED.delete(id);
+  try{localStorage.setItem('bmr_likes',JSON.stringify([...LIKED]))}catch(e){}
+  STATS[id]={...(STATS[id]||{}),l:Math.max(0,lks(id)+(on?1:-1))};refreshCounts(id);
+  if(API())fetch(API()+'/api/like/'+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({on})}).catch(()=>{});}
+function refreshCounts(id){document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',LIKED.has(id));const n=b.querySelector('.n');if(n)n.textContent=fmt(lks(id))});
+  document.querySelectorAll(`[data-dlc="${CSS.escape(id)}"]`).forEach(e=>e.textContent=fmt(dls(id)))}
+document.addEventListener('click',e=>{const l=e.target.closest('[data-like]');if(l){e.preventDefault();toggleLike(l.dataset.like);return}
+  const d=e.target.closest('[data-dl]');if(d)countDl(d.dataset.dl);
+  const tg=e.target.closest('[data-tag]');if(tg&&tg.dataset.tag){TAGF=TAGF===tg.dataset.tag?'':tg.dataset.tag;const t=CFG.tabs.find(x=>x.id===location.hash.slice(1));if(t)fill(t)}});
+
+/* ---------- small building blocks ---------- */
+const INSIDE_ICON={'Swords':'⚔️','Tools':'⛏️','Armor':'🛡️','3D models':'🧊','Sky':'🌌','Hearts':'❤️','UI':'🖥️','Glint':'✨','Blocks':'🧱','Items':'🎒','Mobs':'🐷','Particles':'💫','Sounds':'🔊','Font':'🔤','Skins':'🧍'};
+const tagsHtml=(p,max=3)=>(p.tags||[]).slice(0,max).map(t=>`<span class="chip">${esc(t)}</span>`).join('');
+const likeBtn=(p,cls='')=>`<button class="like ${cls} ${LIKED.has(p.id)?'on':''}" data-like="${esc(p.id)}" title="Like"><span class="h">❤</span><span class="n">${fmt(lks(p.id))}</span></button>`;
+const dlBtn=(p,cls='')=>`<a class="btn ${cls}" href="${esc(p.file)}" download="${esc(p.filename)}" data-dl="${esc(p.id)}">⬇ Download</a>`;
+const tryBtn=p=>`<button class="btn ghost try" data-file="${esc(p.file)}" data-name="${esc(p.name)}">👁 Try on</button>`;
+
 function card(p){
   const t=tabOf(p.tab), isNew=Date.now()-new Date(p.posted)<7*864e5;
-  const bg=p.shot||p.icon||'assets/favicon.png';
+  const bg=p.shot||p.icon||'assets/favicon.png', link=`#pack/${encodeURIComponent(p.id)}`;
   return `<article class="card" style="--c:${t.color}">
-    <div class="banner" ${p.shot?`style="background-image:url('${esc(p.shot)}')"`:''}>
+    <a class="banner" href="${link}" ${p.shot?`style="background-image:url('${esc(p.shot)}')"`:''}>
       ${p.shot?'':`<div class="blur" style="background-image:url('${esc(bg)}')"></div><img class="bigicon" src="${esc(p.icon||'assets/favicon.png')}" alt="" loading="lazy">`}
-      <span class="badge">${esc(t.name)}</span>${isNew?'<span class="new">NEW</span>':''}
-    </div>
+      <span class="badge">${esc(t.name)}</span>${isNew?'<span class="new">NEW</span>':''}${p.stars?`<span class="star">⭐ ${p.stars}</span>`:''}
+    </a>
     <div class="body">
-      <div class="title">${p.shot&&p.icon?`<img src="${esc(p.icon)}" alt="">`:''}<div><b>${esc(p.name)}</b>${p.version?`<small>v${esc(p.version)}</small>`:''}</div></div>
+      <a class="title" href="${link}">${p.shot&&p.icon?`<img src="${esc(p.icon)}" alt="">`:''}<div><b>${esc(p.name)}</b>${p.version?`<small>v${esc(p.version)}</small>`:''}</div></a>
+      ${p.tags&&p.tags.length?`<div class="chips">${tagsHtml(p)}</div>`:''}
       ${p.description?`<p class="desc">${esc(p.description)}</p>`:''}
       ${p.note&&p.note!==p.description?`<p class="desc" style="color:var(--muted)">${esc(p.note)}</p>`:''}
       <div class="meta"><span>by ${esc(p.author)}</span><i>•</i><span>${ago(p.posted)}</span><i>•</i><span>${size(p.size)}</span></div>
-      <div class="cardbtns"><a class="btn" href="${esc(p.file)}" download="${esc(p.filename)}">⬇ Download</a><button class="btn ghost try" data-file="${esc(p.file)}" data-name="${esc(p.name)}">👁 Try on</button></div>
+      <div class="counts"><span title="Downloads">⬇ <b data-dlc="${esc(p.id)}">${fmt(dls(p.id))}</b></span>${likeBtn(p,'small')}</div>
+      <div class="cardbtns">${dlBtn(p)}${tryBtn(p)}</div>
     </div></article>`;
 }
 function grid(list,emptyMsg){return `<div class="grid">${list.length?list.map(card).join(''):`<div class="empty"><b>Nothing here yet</b>${emptyMsg}</div>`}</div>`}
+const popular=()=>PACKS.filter(p=>dls(p.id)+lks(p.id)>0).sort((a,b)=>(lks(b.id)*5+dls(b.id))-(lks(a.id)*5+dls(a.id)));
+const featured=()=>PACKS.filter(p=>p.stars>0).sort((a,b)=>b.stars-a.stars||new Date(b.posted)-new Date(a.posted))[0];
 
 function home(){
   document.documentElement.style.setProperty('--accent','#d9dde6');
-  const latest=PACKS.slice(0,6);
+  const latest=PACKS.slice(0,6), top=popular().slice(0,6), f=featured();
   return `<section class="hero">
       <div class="shine" style="--m:url(assets/logo.png)"><img src="assets/logo.png" alt="BMR"></div>
       <p>${esc(CFG.tagline||'')}</p>
@@ -225,37 +344,120 @@ function home(){
     </section>
     <div class="ticker"><div>${Array(2).fill(CFG.tabs.map(t=>`<span style="--c:${t.color}">✦ <b>${esc(t.name)}</b> ${PACKS.filter(p=>p.tab===t.id).length} packs</span>`).join('')+'<span>✦ new packs drop straight from the Discord</span>').join('')}</div></div>
     <div class="wrap">
+      ${f?featuredBox(f):''}
       <h2 class="rv">Pack makers</h2>
-      <div class="makers rv">${CFG.tabs.map(t=>{const n=PACKS.filter(p=>p.tab===t.id).length;
-        return `<a class="maker" href="#${t.id}" style="--c:${t.color}"><div class="n">${esc(t.name)}</div>
-          <div class="k">${t.about?esc(t.about):''} ${n} pack${n==1?'':'s'}</div><div class="go">View packs →</div></a>`}).join('')}</div>
+      <div class="makers rv">${CFG.tabs.map(t=>{const n=PACKS.filter(p=>p.tab===t.id).length,av=makerAvatar(t);
+        return `<a class="maker" href="#maker/${t.id}" style="--c:${t.color}">${av?`<img class="av" src="${esc(av)}" alt="" loading="lazy">`:''}<div class="n">${esc(t.name)}</div>
+          <div class="k">${t.about?esc(t.about):''} ${n} pack${n==1?'':'s'}</div><div class="go">View profile →</div></a>`}).join('')}</div>
+      ${top.length?`<h2 class="rv">🔥 Top packs</h2><div class="rv">${grid(top,'')}</div>`:''}
       <h2 class="rv">Latest drops</h2>
       <div class="rv">${grid(latest,'Packs show up here as soon as they are posted in the Discord.')}</div>
     </div>`;
 }
+function featuredBox(p){const t=tabOf(p.tab);
+  return `<section class="feat rv" style="--c:${t.color}">
+    <a class="fimg" href="#pack/${encodeURIComponent(p.id)}" style="background-image:url('${esc(p.shot||p.icon||'assets/favicon.png')}')"></a>
+    <div class="finfo"><div class="flabel">⭐ Pack of the week</div>
+      <h3><a href="#pack/${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>
+      <p>${esc(p.note||p.description||'')}</p>
+      <div class="chips">${tagsHtml(p,5)}</div>
+      <div class="meta"><span>by ${esc(p.author)}</span><i>•</i><span style="color:${t.color}">${esc(t.name)}</span><i>•</i><span>⬇ <b data-dlc="${esc(p.id)}">${fmt(dls(p.id))}</b></span></div>
+      <div class="row">${dlBtn(p)}${tryBtn(p)}${likeBtn(p)}</div></div></section>`}
+function makerAvatar(t){if(t.avatar)return t.avatar;const p=PACKS.find(p=>p.tab===t.id&&p.avatar);return p?p.avatar:''}
+
+let TAGF='';
 function page(t){
   document.documentElement.style.setProperty('--accent',t.color);
+  const tags=[...new Set(PACKS.filter(p=>p.tab===t.id).flatMap(p=>p.tags||[]))].slice(0,16);
   return `<div class="wrap" style="--c:${t.color}">
-    <div class="pagehead"><h1>${esc(t.name)}${t.id==='creators'?'':"'s Packs"}</h1><p>${t.about?esc(t.about):`Every pack ${esc(t.name)} has posted in the Discord.`}</p></div>
+    <div class="pagehead"><h1>${esc(t.name)}${t.id==='creators'?'':"'s Packs"}</h1><p>${t.about?esc(t.about):`Every pack ${esc(t.name)} has posted in the Discord.`} <a class="plink" href="#maker/${t.id}">View profile →</a></p></div>
     <div class="tools"><input id="q" type="search" placeholder="Search ${esc(t.name)}'s packs..." autocomplete="off">
-      <select id="sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A → Z</option></select></div>
+      <select id="sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="dl">Most downloaded</option><option value="like">Most liked</option><option value="az">A → Z</option></select></div>
+    ${tags.length?`<div class="chips filters" id="tagbar">${tags.map(x=>`<button class="chip" data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
     <div id="list"></div></div>`;
 }
 function fill(t){
   const q=(document.getElementById('q').value||'').toLowerCase(), s=document.getElementById('sort').value;
-  let l=PACKS.filter(p=>p.tab===t.id&&[p.name,p.description,p.note,p.author].join(' ').toLowerCase().includes(q));
+  let l=PACKS.filter(p=>p.tab===t.id&&[p.name,p.description,p.note,p.author,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)&&(!TAGF||(p.tags||[]).includes(TAGF)));
   if(s==='old')l=l.slice().reverse(); if(s==='az')l=l.slice().sort((a,b)=>a.name.localeCompare(b.name));
-  document.getElementById('list').innerHTML=grid(l,q?'No packs match your search.':`When ${esc(t.name)} posts a pack in the Discord it appears here automatically.`);
+  if(s==='dl')l=l.slice().sort((a,b)=>dls(b.id)-dls(a.id)); if(s==='like')l=l.slice().sort((a,b)=>lks(b.id)-lks(a.id));
+  document.querySelectorAll('#tagbar .chip').forEach(c=>c.classList.toggle('on',c.dataset.tag===TAGF));
+  document.getElementById('list').innerHTML=grid(l,q||TAGF?'No packs match.':`When ${esc(t.name)} posts a pack in the Discord it appears here automatically.`);
   fxAfterRender();
 }
+
+/* ---------- pack details page ---------- */
+function details(p){
+  const t=tabOf(p.tab); document.documentElement.style.setProperty('--accent',t.color);
+  const shots=(p.shots&&p.shots.length?p.shots:(p.shot?[p.shot]:[])).filter(s=>s!==p.before);
+  const inside=Object.entries(p.inside||{});
+  const more=PACKS.filter(x=>x.tab===p.tab&&x.id!==p.id).slice(0,3);
+  return `<div class="wrap det" style="--c:${t.color}">
+    <a class="back" href="#${p.tab}">← ${esc(t.name)}${t.id==='creators'?'':"'s Packs"}</a>
+    <div class="dhead">${p.icon?`<img class="dicon" src="${esc(p.icon)}" alt="">`:''}
+      <div><h1>${esc(p.name)}</h1><div class="meta"><a class="who" href="#maker/${p.tab}">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:''}${esc(p.author)}</a><i>•</i><span>${ago(p.posted)}</span>${p.version?`<i>•</i><span>v${esc(p.version)}</span>`:''}<i>•</i><span class="tabname">${esc(t.name)}</span></div></div></div>
+    <div class="dgrid">
+      <div class="dmain">
+        ${p.before&&shots[0]?`<div class="compare" id="cmp"><img src="${esc(p.before)}" alt="Before"><div class="after" style="background-image:url('${esc(shots[0])}')"></div><div class="handle"></div><span class="lb l">Before</span><span class="lb r">With pack</span><input type="range" min="0" max="100" value="50" aria-label="Compare"></div>`:
+          shots.length?`<div class="gmain"><img id="gimg" src="${esc(shots[0])}" alt=""></div>`:`<div class="gmain noshot"><img src="${esc(p.icon||'assets/favicon.png')}" alt=""></div>`}
+        ${shots.length>1||(p.before&&shots.length)?`<div class="thumbs">${shots.map((s,i)=>`<img src="${esc(s)}" data-g="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
+        ${p.description||p.note?`<div class="box"><h3>About</h3>${p.description?`<p>${esc(p.description)}</p>`:''}${p.note&&p.note!==p.description?`<p class="muted">${esc(p.note)}</p>`:''}</div>`:''}
+        ${inside.length?`<div class="box"><h3>What's inside</h3><div class="inside">${inside.map(([k,v])=>`<div><span>${INSIDE_ICON[k]||'📦'}</span><b>${esc(k)}</b><small>${v} file${v==1?'':'s'}</small></div>`).join('')}</div></div>`:''}
+      </div>
+      <aside class="dside">
+        <div class="box act">${dlBtn(p,'big')}${tryBtn(p)}
+          <div class="row2">${likeBtn(p)}<button class="btn ghost" id="share">🔗 Copy link</button></div></div>
+        <div class="box"><h3>Info</h3><dl>
+          <dt>Downloads</dt><dd data-dlc="${esc(p.id)}">${fmt(dls(p.id))}</dd>
+          <dt>Size</dt><dd>${size(p.size)}</dd>
+          ${p.res?`<dt>Resolution</dt><dd>${esc(p.res)}</dd>`:''}
+          ${p.textures?`<dt>Textures</dt><dd>${p.textures}</dd>`:''}
+          ${p.settings?`<dt>Settings</dt><dd>${p.settings} options (gear icon)</dd>`:''}
+          <dt>Type</dt><dd>${esc((p.types||[]).join(', '))}</dd>
+          <dt>File</dt><dd class="fn">${esc(p.filename)}</dd></dl>
+          ${p.tags&&p.tags.length?`<div class="chips">${tagsHtml(p,10)}</div>`:''}</div>
+      </aside>
+    </div>
+    ${more.length?`<h2>More from ${esc(t.name)}</h2>${grid(more,'')}`:''}
+  </div>`;
+}
+function wireDetails(p){
+  const cmp=document.getElementById('cmp');
+  if(cmp){const r=cmp.querySelector('input'),a=cmp.querySelector('.after'),h=cmp.querySelector('.handle');const set=()=>{a.style.clipPath=`inset(0 0 0 ${r.value}%)`;h.style.left=r.value+'%'};r.oninput=set;set()}
+  document.querySelectorAll('[data-g]').forEach(th=>th.onclick=()=>{const g=document.getElementById('gimg');if(g)g.src=th.dataset.g;else if(cmp)cmp.querySelector('.after').style.backgroundImage=`url('${th.dataset.g}')`});
+  const sh=document.getElementById('share');if(sh)sh.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);sh.textContent='✔ Copied'}catch(e){sh.textContent=location.href}};
+}
+
+/* ---------- maker profile ---------- */
+function maker(t){
+  document.documentElement.style.setProperty('--accent',t.color);
+  const list=PACKS.filter(p=>p.tab===t.id), av=makerAvatar(t);
+  const D=list.reduce((s,p)=>s+dls(p.id),0), L=list.reduce((s,p)=>s+lks(p.id),0);
+  const best=list.slice().sort((a,b)=>(lks(b.id)*5+dls(b.id))-(lks(a.id)*5+dls(a.id)))[0];
+  return `<div class="wrap" style="--c:${t.color}">
+    <div class="prof">${av?`<img class="pav" src="${esc(av)}" alt="">`:`<div class="pav ph">${esc(t.name[0]||'?')}</div>`}
+      <div><h1>${esc(t.name)}</h1><p>${esc(t.bio||t.about||`Texture pack maker in the BMR Discord.`)}</p>
+      <div class="pstats"><div><b>${list.length}</b><span>Packs</span></div><div><b>${fmt(D)}</b><span>Downloads</span></div><div><b>${fmt(L)}</b><span>Likes</span></div></div>
+      <a class="btn ghost" href="#${t.id}">See all packs →</a></div></div>
+    ${best&&(D+L)?`<h2>Most popular</h2>${grid([best],'')}`:''}
+    <h2>All packs</h2>${grid(list,`When ${esc(t.name)} posts a pack in the Discord it appears here automatically.`)}
+  </div>`;
+}
+
 function route(){
-  const id=location.hash.slice(1)||'home', t=CFG.tabs.find(x=>x.id===id);
-  document.getElementById('tabs').innerHTML=`<a class="tab ${!t?'on':''}" href="#home">Home</a>`+
-    CFG.tabs.map(x=>`<a class="tab ${t&&t.id===x.id?'on':''}" href="#${x.id}" style="--c:${x.color}"><span class="dot"></span>${esc(x.name)}</a>`).join('')+
+  const h=decodeURIComponent(location.hash.slice(1)||'home');
+  const [kind,arg]=h.includes('/')?[h.split('/')[0],h.slice(h.indexOf('/')+1)]:[h,''];
+  const t=CFG.tabs.find(x=>x.id===kind), mk=kind==='maker'&&CFG.tabs.find(x=>x.id===arg), pk=kind==='pack'&&PACKS.find(p=>p.id===arg);
+  const cur=t||mk||(pk&&tabOf(pk.tab));
+  document.getElementById('tabs').innerHTML=`<a class="tab ${!cur?'on':''}" href="#home">Home</a>`+
+    CFG.tabs.map(x=>`<a class="tab ${cur&&cur.id===x.id?'on':''}" href="#${x.id}" style="--c:${x.color}"><span class="dot"></span>${esc(x.name)}</a>`).join('')+
     (CFG.discord_invite?`<a class="tab" href="${esc(CFG.discord_invite)}" target="_blank" rel="noopener">Discord</a>`:'');
   document.querySelector('.tabs').classList.remove('open');
   const app=document.getElementById('app');
-  if(t){app.innerHTML=page(t);fill(t);document.getElementById('q').oninput=()=>fill(t);document.getElementById('sort').onchange=()=>fill(t);document.title=`${t.name} · ${CFG.site_name}`}
+  if(t){TAGF='';app.innerHTML=page(t);fill(t);document.getElementById('q').oninput=()=>fill(t);document.getElementById('sort').onchange=()=>fill(t);document.title=`${t.name} · ${CFG.site_name}`}
+  else if(pk){app.innerHTML=details(pk);wireDetails(pk);document.title=`${pk.name} · ${CFG.site_name}`}
+  else if(mk){app.innerHTML=maker(mk);document.title=`${mk.name} · ${CFG.site_name}`}
+  else if(kind==='pack'){app.innerHTML=`<div class="wrap"><div class="empty"><b>Pack not found</b>It may have been removed from the Discord. <a href="#home">Back home</a></div></div>`}
   else{app.innerHTML=home();document.title=CFG.site_name}
   window.scrollTo({top:0});
   fxAfterRender();
@@ -335,6 +537,9 @@ function fxAfterRender(){document.querySelectorAll('.rv:not(.in)').forEach(el=>i
   PACKS.sort((a,b)=>new Date(b.posted)-new Date(a.posted));
   const sm=document.getElementById('splashmakers'); if(sm) sm.innerHTML=CFG.tabs.filter(t=>t.id!=='creators').map(t=>`<span style="--c:${t.color}">${esc(t.name)}</span>`).join('<span style="--c:#555;text-shadow:none">·</span>');
   window.addEventListener('hashchange',route); route();
+  await loadStats();
+  const h=location.hash.slice(1);
+  if(!h||h==='home'||h.startsWith('maker/')){const y=scrollY;route();scrollTo({top:y})} else PACKS.forEach(p=>refreshCounts(p.id));
 })();
 </script>
 <!-- ===== Try-it-on 3D preview ===== -->
@@ -342,7 +547,7 @@ function fxAfterRender(){document.querySelectorAll('.rv:not(.in)').forEach(el=>i
   <div class="to-panel">
     <div class="to-head"><b id="to-title">Try it on</b><button class="to-x" id="to-close" aria-label="Close">✕</button></div>
     <div class="to-body">
-      <div class="to-stage"><canvas id="to-canvas"></canvas><div class="to-hint">drag to spin</div><div class="to-msg" id="to-msg"></div></div>
+      <div class="to-stage"><canvas id="to-canvas"></canvas><canvas id="to-hudc" width="182" height="50" hidden></canvas><div class="to-hint">drag to spin</div><div class="to-msg" id="to-msg"></div></div>
       <div class="to-side">
         <label>Skin<select id="to-skin"></select></label>
         <div class="to-row to-user"><input id="to-name" placeholder="Minecraft name" maxlength="32" autocomplete="off"><select id="to-ed"><option value="java">Java</option><option value="bedrock">Bedrock</option></select><button class="btn ghost" id="to-load">Load</button></div>
@@ -352,8 +557,10 @@ function fxAfterRender(){document.querySelectorAll('.rv:not(.in)').forEach(el=>i
         <label>Armor<select id="to-armor"></select></label>
         <label>In hand<select id="to-item"></select></label>
         <div class="to-row"><button class="btn ghost" id="to-ench">✨ Enchanted: off</button></div>
-        <div class="to-row"><button class="btn ghost" id="to-walk">Walk</button><button class="btn ghost" id="to-spin">Spin: on</button></div>
-        <p class="to-note">Shows this pack's armor (3D helmets too), items, glint and settings on a player. Type a Minecraft name to see your own skin.</p>
+        <label>Pose<select id="to-pose"><option value="idle">Stand</option><option value="walk">Walk</option><option value="block">Sword block</option><option value="bow">Draw bow</option><option value="totem">Totem in offhand</option><option value="fp">First person</option></select></label>
+        <div class="to-row"><button class="btn ghost" id="to-hud">🖥 HUD: off</button><button class="btn ghost" id="to-sky">🌌 Sky: off</button></div>
+        <div class="to-row"><button class="btn ghost" id="to-spin">Spin: on</button></div>
+        <p class="to-note">Shows this pack's armor (3D helmets too), items, glint, HUD, sky and settings on a player. Type a Minecraft name to see your own skin.</p>
       </div>
     </div>
   </div>
@@ -369,6 +576,8 @@ function fxAfterRender(){document.querySelectorAll('.rv:not(.in)').forEach(el=>i
 .to-stage{position:relative;min-height:470px;background:radial-gradient(500px 340px at 50% 40%,#2a2350,#0d0d18 75%);cursor:grab}
 .to-stage:active{cursor:grabbing}
 .to-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#to-hudc,.to-stage #to-hudc{position:absolute;inset:auto auto 30px 50%;height:auto;transform:translateX(-50%);width:min(88%,546px);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+#to-hudc[hidden]{display:none}
 .to-hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:#8a8fa8;pointer-events:none}
 .to-msg{position:absolute;left:0;right:0;top:14px;text-align:center;font-family:var(--px);color:var(--text);pointer-events:none;text-shadow:0 2px 0 #000}
 .to-side{padding:16px;display:flex;flex-direction:column;gap:11px;border-left:1px solid var(--line);overflow:auto}
@@ -539,11 +748,12 @@ async function scanPack(P, sub) {
   const glint = files.get('textures/misc/enchanted_item_glint.png') || null, aglint = files.get('textures/misc/enchanted_actor_glint.png') || null;
   const sj = files.get('skins.json');
   if (sj) { try { const j = stripJson(await textOf(sj)); for (const s of j.skins || []) { const e = files.get(String(s.texture).toLowerCase()); if (e) skins.push({ name: s.localization_name || s.texture, entry: e, slim: /slim/i.test(s.geometry || '') }); } } catch (er) {} }
-  return { files, armorSets, items, skins, att, geos, glint, aglint };
+  const cube = [0, 1, 2, 3, 4, 5].map(i => files.get(`textures/environment/overworld_cubemap/cubemap_${i}.png`));
+  return { files, armorSets, items, skins, att, geos, glint, aglint, cube: cube.every(Boolean) ? cube : null };
 }
 
 /* ---------- scene ---------- */
-let renderer, scene, camera, root, parts = {}, S = null, raf = 0, dragging = false, lastX = 0, rotY = 0.5, spin = true, walk = false, t0 = performance.now(), buildId = 0;
+let renderer, scene, camera, root, parts = {}, S = null, raf = 0, dragging = false, lastX = 0, rotY = 0.5, spin = true, pose = 'idle', hud = false, sky = false, skyBox = null, skyKey = '', t0 = performance.now(), buildId = 0;
 function initScene() {
   if (renderer) return;
   const cv = $('to-canvas');
@@ -562,9 +772,10 @@ function initScene() {
   }
   scene.add(plat);
   root = new THREE.Group(); scene.add(root);
+  skyBox = new THREE.Mesh(new THREE.BoxGeometry(320, 320, 320), new THREE.MeshBasicMaterial()); skyBox.position.y = 20; skyBox.visible = false; skyBox.renderOrder = -1; scene.add(skyBox);
   const st = cv.parentElement;
   st.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; spin = false; $('to-spin').textContent = 'Spin: off'; st.setPointerCapture(e.pointerId); });
-  st.addEventListener('pointermove', e => { if (dragging) { rotY += (e.clientX - lastX) * 0.012; lastX = e.clientX; } });
+  st.addEventListener('pointermove', e => { if (dragging) { rotY += (e.clientX - lastX) * (pose === 'fp' ? -0.008 : 0.012); lastX = e.clientX; } });
   st.addEventListener('pointerup', () => dragging = false);
   new ResizeObserver(resize).observe(st);
 }
@@ -653,37 +864,103 @@ async function buildPlayer() {
   }
   for (const [sl, a] of Object.entries(atts)) { const g = s.pack.geos[a.geo]; if (g && attTex[sl]) buildGeo(g, texOf(attTex[sl]), ench); }
 
-  if (itemImg) {
-    const n = itemImg.width, cv = document.createElement('canvas'); cv.width = n; cv.height = itemImg.height;
-    const g = cv.getContext('2d'); g.drawImage(itemImg, 0, 0); const data = g.getImageData(0, 0, n, n).data;
-    const px = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; if (data[i + 3] > 40) px.push([x, y, data[i], data[i + 1], data[i + 2]]); }
-    const k = 16 / n, inst = new THREE.InstancedMesh(new THREE.BoxGeometry(k, k, 1), new THREE.MeshLambertMaterial(), px.length);
-    const m4 = new THREE.Matrix4(), col = new THREE.Color();
-    px.forEach(([x, y, r, gg, b], i) => { m4.makeTranslation((x + 0.5) * k - 8, 8 - (y + 0.5) * k, 0); inst.setMatrixAt(i, m4); inst.setColorAt(i, col.setRGB(r / 255, gg / 255, b / 255, THREE.SRGBColorSpace)); });
-    const holder = new THREE.Group(); holder.add(inst);
-    inst.position.set(5, 5, 0); holder.scale.setScalar(0.62); holder.rotation.set(0, -Math.PI / 2, -Math.PI / 4);
-    const hand = new THREE.Group(); hand.position.set(-(ax - 5), -10.5, -0.5); hand.add(holder); parts.rArm.add(hand);
-    parts.rArm.userData.hold = true;
-    if (ench) addGlint(inst);
-  }
+  const rImg = pose === 'bow' ? await imgFrom(s.pack.items.bow_pulling_2 || { url: VAN + 'items/bow_pulling_2.png' }) : itemImg;
+  const lImg = pose === 'totem' ? await imgFrom(s.pack.items.totem || { url: VAN + 'items/totem.png' }) : null;
+  if (my !== buildId) return;
+  parts.rArm.userData.hold = !!rImg;
+  if (rImg) { const hand = new THREE.Group(); hand.position.set(-(ax - 5), -10.5, -0.5); hand.add(itemMesh(rImg, ench)); parts.rArm.add(hand); parts.rHand = hand; }
+  if (lImg) { const hand = new THREE.Group(); hand.position.set(ax - 5, -10.5, -0.5); const h = itemMesh(lImg, false); hand.add(h); parts.lArm.add(hand); parts.lArm.userData.hold = true; }
+  drawHud();
+}
+function itemMesh(img, ench) {
+  const n = img.width, cv = document.createElement('canvas'); cv.width = n; cv.height = img.height;
+  const g = cv.getContext('2d'); g.drawImage(img, 0, 0); const data = g.getImageData(0, 0, n, n).data;
+  const px = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; if (data[i + 3] > 40) px.push([x, y, data[i], data[i + 1], data[i + 2]]); }
+  const k = 16 / n, inst = new THREE.InstancedMesh(new THREE.BoxGeometry(k, k, 1), new THREE.MeshLambertMaterial(), Math.max(1, px.length));
+  const m4 = new THREE.Matrix4(), col = new THREE.Color();
+  px.forEach(([x, y, r, gg, b], i) => { m4.makeTranslation((x + 0.5) * k - 8, 8 - (y + 0.5) * k, 0); inst.setMatrixAt(i, m4); inst.setColorAt(i, col.setRGB(r / 255, gg / 255, b / 255, THREE.SRGBColorSpace)); });
+  inst.count = px.length;
+  const holder = new THREE.Group(); holder.add(inst);
+  inst.position.set(5, 5, 0); holder.scale.setScalar(0.62); holder.rotation.set(0, -Math.PI / 2, -Math.PI / 4);
+  if (ench) addGlint(inst);
+  return holder;
 }
 
 function frame(now) {
   raf = requestAnimationFrame(frame);
   const t = (now - t0) / 1000; glintU.time.value = t;
-  if (spin && !dragging) rotY += 0.006;
+  if (spin && !dragging && pose !== 'fp') rotY += 0.006;
   root.rotation.y = rotY;
-  const sw = walk ? Math.sin(t * 6) * 0.6 : 0, idle = Math.sin(t * 1.6) * 0.05;
+  const walking = pose === 'walk', sw = walking ? Math.sin(t * 6) * 0.6 : 0, idle = Math.sin(t * 1.6) * 0.05;
   if (parts.rArm) {
-    parts.rArm.rotation.x = (parts.rArm.userData.hold ? -0.35 : 0) + sw * (parts.rArm.userData.hold ? 0.4 : 1);
-    parts.rArm.rotation.z = -idle; parts.lArm.rotation.x = -sw; parts.lArm.rotation.z = idle;
-    parts.rLeg.rotation.x = -sw; parts.lLeg.rotation.x = sw;
-    parts.head.rotation.y = Math.sin(t * 0.7) * 0.15;
-    root.position.y = walk ? Math.abs(Math.cos(t * 6)) * 0.6 : 0;
+    const P = parts, hold = P.rArm.userData.hold;
+    for (const k of ['rArm', 'lArm', 'rLeg', 'lLeg', 'head']) P[k].rotation.set(0, 0, 0);
+    if (P.rHand) P.rHand.rotation.set(0, 0, 0);
+    P.rArm.rotation.x = (hold ? -0.35 : 0) + sw * (hold ? 0.4 : 1);
+    P.rArm.rotation.z = -idle; P.lArm.rotation.x = -sw + (P.lArm.userData.hold ? -0.35 : 0); P.lArm.rotation.z = idle;
+    P.rLeg.rotation.x = -sw; P.lLeg.rotation.x = sw;
+    P.head.rotation.y = Math.sin(t * 0.7) * 0.15;
+    if (pose === 'block') { P.rArm.rotation.set(-0.95, -0.45, 0.1); if (P.rHand) P.rHand.rotation.set(-0.2, 0.9, 1.25); P.head.rotation.y = 0; }
+    if (pose === 'bow') { const pull = 0.04 * Math.sin(t * 2); P.rArm.rotation.set(-Math.PI / 2 + 0.1, -0.1 + pull, 0); P.lArm.rotation.set(-Math.PI / 2 + 0.1, 0.55, 0); if (P.rHand) P.rHand.rotation.set(0, 0, 0); P.head.rotation.y = 0; }
+    if (pose === 'fp') { const bob = Math.sin(t * 1.6) * 0.03; P.rArm.rotation.set(-1.25 + bob, 0.3, 0.3); P.lArm.rotation.set(0, 0, 0); }
+    for (const k of ['head', 'body', 'lArm', 'rLeg', 'lLeg']) P[k].visible = pose !== 'fp';
+    root.position.y = walking ? Math.abs(Math.cos(t * 6)) * 0.6 : 0;
   }
+  if (pose === 'fp') {
+    const f = new THREE.Vector3(Math.sin(rotY), 0, Math.cos(rotY));
+    camera.fov = 70; camera.position.set(-f.x * 7, 27, -f.z * 7); camera.lookAt(f.x * 40, 23.5, f.z * 40);
+    skyBox.rotation.y = 0;
+  } else {
+    camera.fov = 32; camera.position.set(0, 21, 104); camera.lookAt(0, 18, 0);
+    skyBox.rotation.y = rotY;
+  }
+  camera.updateProjectionMatrix();
   renderer.render(scene, camera);
 }
 
+/* ---------- sky + HUD ---------- */
+function genSky(i) {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  if (i === 4) { g.fillStyle = '#78a7ff'; g.fillRect(0, 0, 64, 64); }
+  else if (i === 5) { g.fillStyle = '#1b2440'; g.fillRect(0, 0, 64, 64); }
+  else { const gr = g.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, '#78a7ff'); gr.addColorStop(.5, '#c4dcff'); gr.addColorStop(.52, '#1b2440'); gr.addColorStop(1, '#1b2440'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+  return c;
+}
+async function applySky() {
+  skyBox.visible = sky; $('to-sky').textContent = '🌌 Sky: ' + (sky ? 'on' : 'off'); $('to-sky').classList.toggle('on', sky);
+  if (!sky || !S) return;
+  const cube = S.pack.cube, key = cube ? S.sub + '|' + (S.P[0] ? S.P[0].root : '') + JSON.stringify(S.pack.cube.map(e => e[1])) : 'gen';
+  if (key === skyKey) return; skyKey = key;
+  const imgs = cube ? await Promise.all(cube.map(imgFrom)) : [0, 1, 2, 3, 4, 5].map(genSky);
+  // Bedrock: 0 front, 1 right, 2 back, 3 left, 4 up, 5 down  ->  three: +x, -x, +y, -y, +z, -z
+  const order = [1, 3, 4, 5, 2, 0];
+  skyBox.material = order.map(i => { const t = new THREE.Texture(imgs[i] || genSky(i)); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.needsUpdate = true;
+    if (i < 4) { t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; } return new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, depthWrite: false, fog: false }); });
+  if (!cube) flash('This pack has no custom sky, showing a plain one', 2500);
+}
+const ARMOR_PTS = { netherite: 20, diamond: 20, iron: 15, chain: 12, gold: 11, leather: 7, turtle: 2 };
+async function drawHud() {
+  const cv = $('to-hudc'); cv.hidden = !hud; $('to-hud').textContent = '🖥 HUD: ' + (hud ? 'on' : 'off'); $('to-hud').classList.toggle('on', hud);
+  if (!hud || !S) return;
+  const f = S.pack.files || new Map(), ui = n => imgFrom(f.get('textures/ui/' + n + '.png') || { url: VAN + 'ui/' + n + '.png' });
+  const names = ['hotbar_start_cap', 'hotbar_end_cap', 'selected_hotbar_slot', 'heart', 'heart_half', 'heart_background', 'armor_full', 'armor_half', 'armor_empty', 'hunger_full', 'hunger_background', 'experiencebarempty', 'experiencebarfull', ...Array.from({ length: 9 }, (_, i) => 'hotbar_' + i)];
+  const I = Object.fromEntries(await Promise.all(names.map(async n => [n, await ui(n)])));
+  const items = Object.keys(S.pack.items).filter(k => !/^bow_pulling|^broken_|_(helmet|chestplate|leggings|boots)$/.test(k));
+  const bar = [S.item || '', ...items.filter(k => k !== S.item)].filter(Boolean).slice(0, 9);
+  const icons = await Promise.all(bar.map(k => imgFrom(S.pack.items[k])));
+  const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, 182, 50);
+  const d = (im, x, y, w, h) => { if (im) w ? g.drawImage(im, x, y, w, h) : g.drawImage(im, x, y); };
+  const base = (S.armor || '').replace('_vanilla', ''), pts = S.armor ? ARMOR_PTS[base] || 10 : 0;
+  for (let i = 0; i < 10; i++) {
+    if (pts) d(pts >= i * 2 + 2 ? I.armor_full : pts === i * 2 + 1 ? I.armor_half : I.armor_empty, i * 8, 0);
+    d(I.heart_background, i * 8, 11); d(I.heart, i * 8, 11);
+    d(I.hunger_background, 173 - i * 8, 11); d(I.hunger_full, 173 - i * 8, 11);
+  }
+  d(I.experiencebarempty, 0, 22, 182, 5); d(I.experiencebarfull, 0, 22, 118, 5);
+  d(I.hotbar_start_cap, 0, 28); for (let i = 0; i < 9; i++) d(I['hotbar_' + i], 1 + i * 20, 28); d(I.hotbar_end_cap, 181, 28);
+  icons.forEach((im, i) => d(im, 3 + i * 20, 31, 16, 16));
+  d(I.selected_hotbar_slot, -1, 27);
+}
 /* ---------- UI ---------- */
 const nice = s => s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 const ITEM_ORDER = ['netherite_sword', 'diamond_sword', 'iron_sword', 'gold_sword', 'stone_sword', 'wood_sword', 'mace', 'totem', 'apple_golden', 'ender_pearl', 'bow_standby'];
@@ -719,7 +996,7 @@ async function rescan() {
   S.pack = await scanPack(S.P, S.sub); addDemo(S.pack);
   if (S.armor && !S.pack.armorSets[S.armor]) S.armor = '';
   if (S.item && !S.pack.items[S.item]) S.item = '';
-  await applyGlint(); fillSelects(); await buildPlayer();
+  await applyGlint(); fillSelects(); await buildPlayer(); skyKey = ''; await applySky();
 }
 
 async function open(p) {
@@ -740,12 +1017,12 @@ async function open(p) {
     S.item = ITEM_ORDER.find(k => P.items[k]) || Object.keys(P.items)[0] || '';
     S.ench = !!((P.glint && !P.glint.url) || P.aglint);
     if (P.skins.length && !custom) { S.skinSel = '0'; S.skinImg = await imgFrom(P.skins[0].entry); S.slim = P.skins[0].slim; }
-    await applyGlint(); fillSelects(); await buildPlayer();
+    await applyGlint(); fillSelects(); await buildPlayer(); skyKey = ''; await applySky();
     const nothing = false;
     flash(nothing ? 'Nothing to show for this pack — try your own skin' : '', nothing ? 3500 : 1);
   } catch (e) { flash('Could not open this pack'); console.error(e); }
 }
-function close() { $('tryon').hidden = true; document.body.style.overflow = ''; cancelAnimationFrame(raf); }
+function close() { pose = 'idle'; $('to-pose').value = 'idle';  $('tryon').hidden = true; document.body.style.overflow = ''; cancelAnimationFrame(raf); }
 
 // glint-only packs: show the glint on a plain built-in sword + armor drawn in code
 function demoGear() {
@@ -812,7 +1089,9 @@ $('to-skin').onchange = async e => {
   fillSelects(); buildPlayer();
 };
 $('to-slim').onclick = () => { S.slim = !S.slim; if (S.skinSel === 'custom') S.custom.slim = S.slim; fillSelects(); buildPlayer(); };
-$('to-walk').onclick = () => { walk = !walk; $('to-walk').textContent = walk ? 'Stand' : 'Walk'; };
+$('to-pose').onchange = e => { pose = e.target.value; if (pose === 'fp' && !hud) hud = true; if (pose === 'fp') { spin = false; $('to-spin').textContent = 'Spin: off'; rotY = 0; } buildPlayer(); };
+$('to-hud').onclick = () => { hud = !hud; drawHud(); };
+$('to-sky').onclick = () => { sky = !sky; applySky(); };
 $('to-spin').onclick = () => { spin = !spin; $('to-spin').textContent = 'Spin: ' + (spin ? 'on' : 'off'); };
 const isSlim = img => { const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g = c.getContext('2d'); g.drawImage(img, 0, 0); return img.height === 64 && g.getImageData(55, 20, 1, 1).data[3] === 0; };
 function useSkin(img, label, slim) {

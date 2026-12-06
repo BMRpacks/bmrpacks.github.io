@@ -2,6 +2,8 @@
   "site_name": "BMR Packs",
   "tagline": "Texture packs by Mucuh, Bass, Rose and the community. Always fresh from the Discord.",
   "discord_invite": "",
+  "site_url": "https://bmrpacks.github.io",
+  "api": "https://bmr-packs-watcher.codeyvdwal2602.workers.dev",
   "tabs": [
     {
       "id": "mucuh",
