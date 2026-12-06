@@ -33,8 +33,14 @@ DATA_FILE = os.path.join(SITE, "packs.json")
 PACK_DIR = os.path.join(SITE, "packs")
 ICON_DIR = os.path.join(SITE, "icons")
 SHOT_DIR = os.path.join(SITE, "shots")
+VID_DIR = os.path.join(SITE, "videos")
 EXTS = (".mcpack", ".mcaddon", ".zip")
 IMG_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+VID_EXTS = (".mp4", ".mov", ".webm", ".m4v", ".mkv")
+MAX_VIDEOS = 2
+VID_SECONDS = 60
+import shutil as _sh
+HAVE_FFMPEG = bool(_sh.which("ffmpeg"))
 MAX_BYTES = 95 * 1024 * 1024  # GitHub refuses files over 100 MB
 MAX_SHOTS = 6
 
@@ -223,6 +229,55 @@ def save_shots(att_id, images):
     if before is None and len(paths) >= 2:
         before = paths[1]
     return paths, before
+
+
+def save_videos(att_id, vids):
+    """Shrink up to MAX_VIDEOS video attachments to small 720p MP4s (max VID_SECONDS) with a poster picture."""
+    import shutil, subprocess, tempfile
+    out = []
+    if not vids or not shutil.which("ffmpeg"):
+        return out
+    for i, v in enumerate(vids[:MAX_VIDEOS]):
+        if v.get("size", 0) > 300 * 1024 * 1024:
+            print("video too big, skipped:", v.get("filename"))
+            continue
+        base = f"videos/{att_id}{'' if i == 0 else '_' + str(i)}"
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                src = os.path.join(tmp, "in" + os.path.splitext(v["filename"])[1].lower())
+                open(src, "wb").write(download(v["url"]))
+                dst = os.path.join(SITE, base + ".mp4")
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-t", str(VID_SECONDS),
+                                "-vf", "scale='min(1280,iw)':-2:flags=bicubic,fps=30,format=yuv420p",
+                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-maxrate", "2500k", "-bufsize", "5000k",
+                                "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-movflags", "+faststart", dst], check=True, timeout=600)
+                poster = os.path.join(SITE, base + ".jpg")
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "1", "-i", dst, "-frames:v", "1",
+                                "-vf", "scale='min(960,iw)':-2", "-q:v", "4", poster], check=True, timeout=120)
+                if not os.path.exists(poster):
+                    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", dst, "-frames:v", "1", "-vf", "scale='min(960,iw)':-2", "-q:v", "4", poster], check=True, timeout=120)
+                if os.path.getsize(dst) > MAX_BYTES:
+                    os.remove(dst); os.remove(poster); continue
+                out.append({"src": base + ".mp4", "poster": base + ".jpg"})
+                print("video saved:", base, os.path.getsize(dst) // 1024, "KB")
+        except Exception as e:
+            print("video failed:", v.get("filename"), e)
+    return out
+
+
+def links_of(msg):
+    """YouTube and TikTok links in the message, as embeddable players."""
+    text = msg.get("content", "") or ""
+    out = []
+    for m in re.finditer(r"(?:youtube\.com/(?:watch\?[^ ]*?v=|shorts/|embed/)|youtu\.be/)([A-Za-z0-9_-]{11})", text):
+        e = {"type": "youtube", "id": m.group(1)}
+        if e not in out:
+            out.append(e)
+    for m in re.finditer(r"tiktok\.com/@[^/\s]+/video/(\d{6,25})", text):
+        e = {"type": "tiktok", "id": m.group(1)}
+        if e not in out:
+            out.append(e)
+    return out[:4]
 
 
 def note_of(msg):
@@ -537,7 +592,7 @@ def shrink_pack_images(p):
 def main():
     if not TOKEN or not CHANNELS:
         sys.exit("Missing DISCORD_TOKEN secret or no channel IDs filled in site/config.json")
-    for d in (PACK_DIR, ICON_DIR, SHOT_DIR):
+    for d in (PACK_DIR, ICON_DIR, SHOT_DIR, VID_DIR):
         os.makedirs(d, exist_ok=True)
     packs = json.load(open(DATA_FILE)) if os.path.exists(DATA_FILE) else []
     by_id = {p["id"]: p for p in packs}
@@ -561,6 +616,7 @@ def main():
             for msg in msgs:
                 author = msg.get("author", {})
                 images = [a for a in msg.get("attachments", []) if a.get("filename", "").lower().endswith(IMG_EXTS)]
+                vids = [a for a in msg.get("attachments", []) if a.get("filename", "").lower().endswith(VID_EXTS)]
                 for att in msg.get("attachments", []):
                     fname = att.get("filename", "")
                     if not fname.lower().endswith(EXTS):
@@ -575,6 +631,10 @@ def main():
                         p["tab"] = tab
                         if msg.get("edited_timestamp"):
                             p["edited"] = msg["edited_timestamp"]
+                        p["links"] = links_of(msg)
+                        if p.get("vid_v") != 1 and HAVE_FFMPEG:  # older packs: add their videos once
+                            p["videos"] = save_videos(att["id"], vids)
+                            p["vid_v"] = 1
                         continue
                     if att.get("size", 0) > MAX_BYTES:
                         print("skip (too big):", fname)
@@ -593,6 +653,7 @@ def main():
                         rel_icon = f"icons/{att['id']}.png"
                         open(os.path.join(SITE, rel_icon), "wb").write(info["icon"])
                     shots, before_shot = save_shots(att["id"], images)
+                    videos = save_videos(att["id"], vids)
                     p = {
                         "id": pid,
                         "name": info["name"] or os.path.splitext(fname)[0],
@@ -607,6 +668,7 @@ def main():
                         "shot": shots[0] if shots else None,
                         "shots": shots,
                         "before": before_shot,
+                        "videos": videos, "vid_v": 1 if HAVE_FFMPEG else 0, "links": links_of(msg),
                         "tab": tab,
                         "author": author.get("global_name") or author.get("username", ""),
                         "author_id": author.get("id", ""),
@@ -633,7 +695,7 @@ def main():
                 keep.append(p)
             else:
                 removed += 1
-                for f in [p.get("file"), p.get("icon"), p.get("thumb")] + list(p.get("shots") or []):
+                for f in [p.get("file"), p.get("icon"), p.get("thumb")] + list(p.get("shots") or []) + [x for v in p.get("videos") or [] for x in (v["src"], v["poster"])]:
                     if f and os.path.exists(os.path.join(SITE, f)):
                         os.remove(os.path.join(SITE, f))
         packs = keep
