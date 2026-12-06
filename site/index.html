@@ -485,6 +485,15 @@ footer a{color:inherit}
 .game canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
 .gover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(0,0,0,.45);font-family:var(--px);cursor:pointer;text-align:center}
 .gover[hidden]{display:none}.gover b{font-size:36px;font-weight:400;text-shadow:0 3px 0 #000}.gover span{font-size:16px;color:#e9ecf3}
+/* ===== v8: pack videos ===== */
+.vgrid{display:grid;gap:12px}.vgrid video,.vframe,.vlink{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;border:1px solid var(--line);display:block}
+.vframe.tall,.vlink.tt{aspect-ratio:9/16;max-height:560px;width:auto;justify-self:center}
+.vlink{position:relative;cursor:pointer;background-size:cover;background-position:center;padding:0;font:inherit;color:#fff}
+.vlink.tt{min-width:240px;background:linear-gradient(135deg,#111,#25f4ee33 40%,#fe2c5533)}
+.vlink span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);display:grid;place-items:center;font-size:26px;transition:.15s}
+.vlink:hover span{background:var(--c,#e33);transform:translate(-50%,-50%) scale(1.08)}
+.vlink small{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:5px;font-size:12px}
+.vbadge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;font-size:18px!important;pointer-events:none;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;display:grid;place-items:center;font-size:13px;border:1px solid rgba(255,255,255,.3)}
 /* ===== v7: hamburger menu ===== */
 .mchead{display:inline-block;width:var(--p);height:var(--p);flex:none;border-radius:4px;image-rendering:pixelated;
   background-image:var(--s),var(--s);background-size:calc(var(--p)*8) auto,calc(var(--p)*8) auto;background-repeat:no-repeat;
@@ -570,12 +579,13 @@ const tryBtn=p=>`<button class="btn ghost try" data-file="${esc(p.file)}" data-n
 
 function card(p){
   const t=tabOf(p.tab), isNew=Date.now()-new Date(p.posted)<7*864e5;
-  const bg=p.shot||p.icon||'assets/favicon.png', link=`#pack/${encodeURIComponent(p.id)}`, sh=p.thumb||p.shot;
+  const vp=(p.videos&&p.videos[0]&&p.videos[0].poster)||'', hasV=!!((p.videos&&p.videos.length)||(p.links&&p.links.length));
+  const bg=p.shot||vp||p.icon||'assets/favicon.png', link=`#pack/${encodeURIComponent(p.id)}`, sh=p.thumb||p.shot||vp;
   const rr=rarity(p);
   return `<article class="card${rr?' r-'+rr.k:''}" data-id="${esc(p.id)}" style="--c:${t.color}">
     <a class="banner" href="${link}" ${sh?`style="background-image:url('${esc(sh)}')"`:''}>
-      ${p.shot?'':`<div class="blur" style="background-image:url('${esc(bg)}')"></div><img class="bigicon" src="${esc(p.icon||'assets/favicon.png')}" alt="" loading="lazy">`}
-      ${p.shot&&p.icon?`<img class="drop" src="${esc(p.icon)}" alt="">`:''}${rr?`<span class="rar" style="--rc:${rr.col}">${rr.name}</span>`:''}
+      ${p.shot||vp?'':`<div class="blur" style="background-image:url('${esc(bg)}')"></div><img class="bigicon" src="${esc(p.icon||'assets/favicon.png')}" alt="" loading="lazy">`}
+      ${(p.shot||vp)&&p.icon?`<img class="drop" src="${esc(p.icon)}" alt="">`:''}${hasV?'<span class="vbadge" title="Has a video">▶</span>':''}${rr?`<span class="rar" style="--rc:${rr.col}">${rr.name}</span>`:''}
       <span class="badge">${esc(t.name)}</span>${isNew?'<span class="new">NEW</span>':''}${p.stars?`<span class="star">⭐ ${p.stars}</span>`:''}${p.check&&p.check.errors&&p.check.errors.length?'<span class="warnb" title="The pack check found problems">⚠</span>':''}
     </a>
     <div class="body">
@@ -652,6 +662,15 @@ function fill(t){
   fxAfterRender();
 }
 
+/* ---------- pack videos: uploaded clips + YouTube / TikTok links (players load only when clicked) ---------- */
+function vidBox(p){const v=p.videos||[],l=p.links||[];if(!v.length&&!l.length)return'';
+  return`<div class="box vids"><h3>🎬 ${v.length+l.length>1?'Videos':'Video'}</h3><div class="vgrid">${v.map(x=>`<video controls preload="none" playsinline poster="${esc(x.poster)}" src="${esc(x.src)}"></video>`).join('')}
+    ${l.map(x=>x.type==='youtube'?`<button class="vlink yt" data-yt="${esc(x.id)}" style="background-image:url('https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg')" aria-label="Play YouTube video"><span>▶</span><small>YouTube</small></button>`
+      :`<button class="vlink tt" data-tt="${esc(x.id)}" aria-label="Play TikTok video"><span>▶</span><small>TikTok</small></button>`).join('')}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.vlink');if(!b)return;const f=document.createElement('iframe');
+  f.src=b.dataset.yt?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1`:`https://www.tiktok.com/embed/v2/${encodeURIComponent(b.dataset.tt)}`;
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.className='vframe'+(b.dataset.tt?' tall':'');b.replaceWith(f)});
+
 /* ---------- pack details page ---------- */
 function details(p){
   const t=tabOf(p.tab); document.documentElement.style.setProperty('--accent',t.color);
@@ -671,8 +690,9 @@ function details(p){
           <div class="st-body"><div class="st-stage"><canvas></canvas><span class="st-hint">drag to spin</span></div><div class="st-tex"><div class="st-cap">Loading pack…</div><div class="st-grid"></div></div></div>
           <div class="sv-bar"><button class="sv-prev" aria-label="Previous setting">◀</button><input type="range" min="0" max="0" value="0" aria-label="Choose setting" disabled><button class="sv-next" aria-label="Next setting">▶</button><span class="sv-name">Loading…</span></div></div>`:''}
         ${p.before&&shots[0]?`<div class="compare" id="cmp"><img src="${esc(p.before)}" alt="Before"><div class="after" style="background-image:url('${esc(shots[0])}')"></div><div class="handle"></div><span class="lb l">Before</span><span class="lb r">With pack</span><input type="range" min="0" max="100" value="50" aria-label="Compare"></div>`:
-          shots.length?`<div class="gmain"><img id="gimg" src="${esc(shots[0])}" alt=""></div>`:(hasSky||hasSet?'':`<div class="gmain noshot"><img src="${esc(p.icon||'assets/favicon.png')}" alt=""></div>`)}
+          shots.length?`<div class="gmain"><img id="gimg" src="${esc(shots[0])}" alt=""></div>`:(hasSky||hasSet||(p.videos&&p.videos.length)?'':`<div class="gmain noshot"><img src="${esc(p.icon||'assets/favicon.png')}" alt=""></div>`)}
         ${shots.length>1||(p.before&&shots.length)?`<div class="thumbs">${shots.map((s,i)=>`<img src="${esc(s)}" data-g="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
+        ${vidBox(p)}
         ${p.description||p.note?`<div class="box"><h3>About</h3>${p.description?`<p>${esc(p.description)}</p>`:''}${p.note&&p.note!==p.description?`<p class="muted">${esc(p.note)}</p>`:''}</div>`:''}
         ${inside.length?`<div class="box"><h3>What's inside</h3><div class="inside">${inside.map(([k,v])=>`<div><span>${INSIDE_ICON[k]||'📦'}</span><b>${esc(k)}</b><small>${v} file${v==1?'':'s'}</small></div>`).join('')}</div></div>`:''}
         ${versionsBox(p)}
