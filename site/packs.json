@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "id": "1579266503159578786-1579266502870302871",
+  "name": "n8xz christmas pack",
+  "description": "n8xz christmas pack - createtextures.com",
+  "note": "",
+  "version": "1.0.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1579266502870302871_N8XZ_christmas_pack.mcpack",
+  "filename": "N8XZ_christmas_pack.mcpack",
+  "size": 15976113,
+  "icon": "icons/1579266502870302871.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "tab": "mucuh",
+  "author": "n8xz.",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/5f18d83a2a5bb4e087d0044bbca13c54.png?size=128",
+  "posted": "2026-12-06T22:41:15.706000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 4,
+   "Armor": 14,
+   "3D models": 8,
+   "Sky": 6,
+   "UI": 7,
+   "Blocks": 11,
+   "Items": 31,
+   "Mobs": 3,
+   "Particles": 7
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Sky",
+   "UI",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 69,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1578878141877719091",
+  "img_v": 2
+ }
+]
