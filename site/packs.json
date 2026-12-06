@@ -1,1 +1,35 @@
-[]
+[
+ {
+  "id": "1579167555027865816-1579167554750914580",
+  "name": "N8XZ Custom Sky",
+  "description": "Custom skies by N8XZ",
+  "note": "",
+  "version": "1.1.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1579167554750914580_N8XZ_Custom_Sky_1.mcpack",
+  "filename": "N8XZ_Custom_Sky_1.mcpack",
+  "size": 4458545,
+  "icon": "icons/1579167554750914580.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "tab": "mucuh",
+  "author": "n8xz.",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/5f18d83a2a5bb4e087d0044bbca13c54.png?size=128",
+  "posted": "2026-12-06T16:08:04.633000+00:00",
+  "stars": 0,
+  "inside": {
+   "Sky": 132
+  },
+  "res": "",
+  "tags": [
+   "Sky",
+   "Settings"
+  ],
+  "textures": 133,
+  "settings": 22
+ }
+]
