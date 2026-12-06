@@ -31,6 +31,9 @@ jobs:
       - name: Install Pillow (shrinks pictures)
         run: pip install --quiet pillow
 
+      - name: Install ffmpeg (shrinks videos)
+        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
       - name: Check Discord for new packs
         continue-on-error: true
         env:
