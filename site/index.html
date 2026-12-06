@@ -321,6 +321,21 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}dd.fn{word-break:break-all;fo
 .boomflash{position:fixed;inset:0;z-index:175;background:#fff;pointer-events:none;animation:fadeout .6s both}
 .frag{position:fixed;z-index:176;width:14px;height:14px;pointer-events:none;animation:frag 1.6s cubic-bezier(.2,.6,.4,1) both}
 @keyframes frag{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+/* sky preview on pack pages */
+.skyv{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#07070a;user-select:none}
+.skyv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.skyv canvas:active{cursor:grabbing}
+.sv-top{position:absolute;top:10px;left:12px;display:flex;gap:10px;align-items:baseline;pointer-events:none;text-shadow:0 2px 0 #000}
+.sv-top b{font-family:var(--px);font-weight:400;font-size:16px}.sv-top span{font-size:12px;color:#c9cfdd}
+.sv-fs{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:#fff;border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:16px}
+.sv-bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;align-items:center;background:rgba(10,10,16,.72);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sv-bar button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;width:34px;height:30px;cursor:pointer;flex:none}
+.sv-bar button:hover{border-color:var(--c)}
+.sv-bar input{flex:1;accent-color:var(--c);min-width:60px}
+.sv-name{font-family:var(--px);font-size:15px;min-width:0;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.sv-name small{color:var(--muted);font-family:Inter,sans-serif;font-size:12px;margin-right:6px}
+.skyv:fullscreen{border-radius:0;aspect-ratio:auto}
+@media (max-width:560px){.skyv{aspect-ratio:4/5}.sv-top span{display:none}.sv-name{max-width:40%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -467,6 +482,7 @@ function fill(t){
 function details(p){
   const t=tabOf(p.tab); document.documentElement.style.setProperty('--accent',t.color);
   const shots=(p.shots&&p.shots.length?p.shots:(p.shot?[p.shot]:[])).filter(s=>s!==p.before);
+  const hasSky=!!(p.inside&&p.inside.Sky);
   const inside=Object.entries(p.inside||{});
   const more=PACKS.filter(x=>x.tab===p.tab&&x.id!==p.id).slice(0,3);
   return `<div class="wrap det" style="--c:${t.color}">
@@ -475,8 +491,10 @@ function details(p){
       <div><h1>${esc(p.name)}</h1><div class="meta"><a class="who" href="#maker/${p.tab}">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:''}${esc(p.author)}</a><i>•</i><span>${ago(p.posted)}</span>${p.version?`<i>•</i><span>v${esc(p.version)}</span>`:''}<i>•</i><span class="tabname">${esc(t.name)}</span></div></div></div>
     <div class="dgrid">
       <div class="dmain">
+        ${hasSky?`<div class="skyv" id="skyv"><canvas></canvas><div class="sv-top"><b>🌌 Sky preview</b><span>drag to look around</span></div><button class="sv-fs" title="Full screen">⛶</button>
+          <div class="sv-bar"><button class="sv-prev" aria-label="Previous sky">◀</button><input type="range" min="0" max="0" value="0" aria-label="Choose sky" disabled><button class="sv-next" aria-label="Next sky">▶</button><span class="sv-name">Loading skies…</span></div></div>`:''}
         ${p.before&&shots[0]?`<div class="compare" id="cmp"><img src="${esc(p.before)}" alt="Before"><div class="after" style="background-image:url('${esc(shots[0])}')"></div><div class="handle"></div><span class="lb l">Before</span><span class="lb r">With pack</span><input type="range" min="0" max="100" value="50" aria-label="Compare"></div>`:
-          shots.length?`<div class="gmain"><img id="gimg" src="${esc(shots[0])}" alt=""></div>`:`<div class="gmain noshot"><img src="${esc(p.icon||'assets/favicon.png')}" alt=""></div>`}
+          shots.length?`<div class="gmain"><img id="gimg" src="${esc(shots[0])}" alt=""></div>`:(hasSky?'':`<div class="gmain noshot"><img src="${esc(p.icon||'assets/favicon.png')}" alt=""></div>`)}
         ${shots.length>1||(p.before&&shots.length)?`<div class="thumbs">${shots.map((s,i)=>`<img src="${esc(s)}" data-g="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
         ${p.description||p.note?`<div class="box"><h3>About</h3>${p.description?`<p>${esc(p.description)}</p>`:''}${p.note&&p.note!==p.description?`<p class="muted">${esc(p.note)}</p>`:''}</div>`:''}
         ${inside.length?`<div class="box"><h3>What's inside</h3><div class="inside">${inside.map(([k,v])=>`<div><span>${INSIDE_ICON[k]||'📦'}</span><b>${esc(k)}</b><small>${v} file${v==1?'':'s'}</small></div>`).join('')}</div></div>`:''}
@@ -499,6 +517,7 @@ function details(p){
   </div>`;
 }
 function wireDetails(p){
+  const sv=document.getElementById('skyv');if(sv){if(window.skyViewer)skyViewer(sv,p);else window.__skyPending=[sv,p]}
   const cmp=document.getElementById('cmp');
   if(cmp){const r=cmp.querySelector('input'),a=cmp.querySelector('.after'),h=cmp.querySelector('.handle');const set=()=>{a.style.clipPath=`inset(0 0 0 ${r.value}%)`;h.style.left=r.value+'%'};r.oninput=set;set()}
   document.querySelectorAll('[data-g]').forEach(th=>th.onclick=()=>{const g=document.getElementById('gimg');if(g)g.src=th.dataset.g;else if(cmp)cmp.querySelector('.after').style.backgroundImage=`url('${th.dataset.g}')`});
@@ -1435,6 +1454,65 @@ async function heroPlayer(cv, pack) {
   })(performance.now());
 }
 window.heroPlayer = heroPlayer;
+
+/* ---------- 360° sky preview with a slider through the pack's sky settings ---------- */
+let skyRun = 0;
+async function skyViewer(el, pack) {
+  const run = ++skyRun, cv = el.querySelector('canvas'), range = el.querySelector('input'), name = el.querySelector('.sv-name');
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: false });
+  r.setPixelRatio(Math.min(2, devicePixelRatio));
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(75, 16 / 9, .1, 500);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(100, 100, 100), new THREE.MeshBasicMaterial({ color: 0x07070a, side: THREE.BackSide })); sc.add(box);
+  const fit = () => { const w = el.clientWidth, h = el.clientHeight; if (w && h) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
+  fit(); new ResizeObserver(fit).observe(el);
+  let yaw = 0, pitch = 0.08, drag = false, lx = 0, ly = 0, idle = 0;
+  cv.onpointerdown = e => { drag = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { if (!drag) return; yaw -= (e.clientX - lx) * 0.005; pitch = Math.max(-1.4, Math.min(1.4, pitch + (e.clientY - ly) * 0.005)); lx = e.clientX; ly = e.clientY; idle = 0; };
+  cv.onpointerup = () => { drag = false; };
+  el.querySelector('.sv-fs').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen(); };
+  (function loop() {
+    if (!el.isConnected || run !== skyRun) { r.dispose(); return; }
+    requestAnimationFrame(loop);
+    if (!drag && (idle += 1 / 60) > 2) yaw += 0.0012;
+    cam.rotation.set(pitch, yaw, 0, 'YXZ'); r.render(sc, cam);
+  })();
+  let list = [];
+  try {
+    const P = await openPackZip(pack.file);
+    const cubeOf = sub => { const f = listFiles(P, sub); const c = [0, 1, 2, 3, 4, 5].map(i => f.get(`textures/environment/overworld_cubemap/cubemap_${i}.png`)); return c.every(Boolean) ? c : null; };
+    const subs = P.flatMap(x => x.subs);
+    for (const s of subs) { const c = cubeOf(s.folder); if (c) list.push({ name: s.name, cube: c }); }
+    if (!subs.length || !list.length) { const c = cubeOf(''); if (c) list.push({ name: subs.length ? 'Default' : pack.name, cube: c }); }
+    // drop settings that give the exact same sky files as the one before (e.g. options that change something else)
+    const seen = new Set(); list = list.filter(x => { const k = x.cube.map(e => e[1]).join('|'); if (seen.has(k)) return false; seen.add(k); return true; });
+  } catch (e) { console.warn('sky', e); }
+  if (run !== skyRun) return;
+  if (!list.length) { name.textContent = 'No custom sky found in this pack'; return; }
+  const cache = new Map(); let cur = -1, want = 0;
+  async function show(i) {
+    want = i; range.value = i;
+    name.innerHTML = `<small>${i + 1} / ${list.length}</small>${esc(list[i].name)}`;
+    if (!cache.has(i)) cache.set(i, Promise.all(list[i].cube.map(imgFrom)).then(imgs => [1, 3, 4, 5, 2, 0].map(k => {
+      const t = new THREE.Texture(imgs[k]); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.needsUpdate = true;
+      if (k < 4) { t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; }
+      return new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide });
+    })));
+    const mats = await cache.get(i);
+    if (want !== i || run !== skyRun) return;
+    box.material = mats; cur = i;
+    if (list[i + 1] && !cache.has(i + 1)) setTimeout(() => want === i && show.pre(i + 1), 300);
+  }
+  show.pre = i => { if (!cache.has(i)) cache.set(i, Promise.all(list[i].cube.map(imgFrom)).then(imgs => [1, 3, 4, 5, 2, 0].map(k => { const t = new THREE.Texture(imgs[k]); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.needsUpdate = true; if (k < 4) { t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; } return new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide }); }))); };
+  range.max = list.length - 1; range.disabled = list.length < 2;
+  el.querySelector('.sv-prev').disabled = el.querySelector('.sv-next').disabled = list.length < 2;
+  range.oninput = () => show(+range.value);
+  el.querySelector('.sv-prev').onclick = () => show((want - 1 + list.length) % list.length);
+  el.querySelector('.sv-next').onclick = () => show((want + 1) % list.length);
+  el.tabIndex = 0; el.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); show((want + 1) % list.length); } if (e.key === 'ArrowLeft') { e.preventDefault(); show((want - 1 + list.length) % list.length); } };
+  show(0);
+}
+window.skyViewer = skyViewer;
+if (window.__skyPending) { const [e, p] = window.__skyPending; window.__skyPending = null; skyViewer(e, p); }
 if (window.__heroPending) { const [c, p] = window.__heroPending; window.__heroPending = null; heroPlayer(c, p); }
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.try');if(b&&window.openTryOn)window.openTryOn({file:b.dataset.file,name:b.dataset.name})});</script>
