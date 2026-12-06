@@ -426,8 +426,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
 /* profile */
 .skinrow{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:start}
 .skinst{aspect-ratio:3/4}
-#mcf{display:flex;flex-direction:column;gap:10px}#mcf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-#mcf input,#mcf select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px}
+#mcf,#gf{display:flex;flex-direction:column;gap:10px}#mcf label,#gf label:not(.btn){display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+#mcf input,#mcf select,#gf input,#gf select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px}
 .badges{display:flex;gap:10px}.badges div{flex:1;text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 4px;filter:grayscale(1);opacity:.45}
 .badges div.got{filter:none;opacity:1;border-color:#ffd23f66}.badges span{font-size:26px;display:block}.badges small{color:var(--muted);font-size:11px}
 .advs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
@@ -490,6 +490,8 @@ footer a{color:inherit}
   background-image:var(--s),var(--s);background-size:calc(var(--p)*8) auto,calc(var(--p)*8) auto;background-repeat:no-repeat;
   background-position:calc(var(--p)*-5) calc(var(--p)*-1),calc(var(--p)*-1) calc(var(--p)*-1);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 .mcpav{display:grid;place-items:center;background:#1d1f29}.mcpav .mchead{border-radius:8px}
+.lgbtns{display:flex;flex-direction:column;gap:10px;margin:14px 0}.lgbtns .btn{justify-content:center}
+.btn.ms{background:#2f2f2f;color:#fff;border:1px solid #555}.btn.ms::before{content:"";width:16px;height:16px;background:linear-gradient(90deg,#f25022 50%,#7fba00 50%) top/100% 50% no-repeat,linear-gradient(90deg,#00a4ef 50%,#ffb900 50%) bottom/100% 50% no-repeat}
 .upsk{margin-top:10px;font-size:14px;padding:8px 12px}.row3.one{grid-template-columns:1fr}
 .soon{font-size:11px;font-family:Inter,sans-serif;font-weight:800;letter-spacing:.5px;background:#ffd23f;color:#0b0b0f;border-radius:4px;padding:1px 5px;margin-left:4px}
 .mwrap{position:relative;flex:none}
@@ -770,7 +772,24 @@ const NEXT_BADGE=s=>s<3?[3,'🔥']:s<7?[7,'⭐']:s<14?[14,'💎']:s<30?[30,'👑
 function loginUrl(){const st=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
   try{sessionStorage.setItem('bmr_st',st);sessionStorage.setItem('bmr_back',location.hash&&!/token|error/.test(location.hash)?location.hash:'#me')}catch(e){}
   return `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(CFG.discord_client_id||'')}&response_type=token&redirect_uri=${encodeURIComponent(location.origin+'/')}&scope=identify%20connections&state=${st}&prompt=none`}
+function b64u(a){return btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function msLogin(){const v=b64u(crypto.getRandomValues(new Uint8Array(48))),st='ms'+b64u(crypto.getRandomValues(new Uint8Array(12)));
+  const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+  try{sessionStorage.setItem('bmr_msv',v);sessionStorage.setItem('bmr_st',st);sessionStorage.setItem('bmr_back',location.hash&&!/code=|token|error/.test(location.hash)?location.hash:'#me')}catch(e){}
+  location.href=`https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize?client_id=${encodeURIComponent(CFG.ms_client_id)}&response_type=code&response_mode=fragment&redirect_uri=${encodeURIComponent(location.origin+'/')}&scope=XboxLive.signin&code_challenge=${ch}&code_challenge_method=S256&state=${st}&prompt=select_account`}
+const msBtn=()=>CFG.ms_client_id?`<button class="btn ms" data-mslogin="1">Log in with Microsoft</button>`:'';
+document.addEventListener('click',e=>{if(e.target.closest('[data-mslogin]'))msLogin()});
+async function finishMs(q,back){let v='';try{v=sessionStorage.getItem('bmr_msv')}catch(e){}
+  const tr=await fetch('https://login.microsoftonline.com/consumers/oauth2/v2.0/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({client_id:CFG.ms_client_id,grant_type:'authorization_code',code:q.get('code'),redirect_uri:location.origin+'/',code_verifier:v,scope:'XboxLive.signin'})});
+  const tj=await tr.json();if(!tj.access_token)throw new Error(tj.error_description?tj.error_description.split('\r')[0]:'Microsoft did not accept the login');
+  const r=await apiCall('/api/mslogin',{method:'POST',body:JSON.stringify({access_token:tj.access_token})});TOK=r.token;try{localStorage.setItem('bmr_tok',TOK)}catch(e){}
+  note('Logged in as '+r.user.name)}
 async function finishLogin(){const h=location.hash;
+  if(/^#code=/.test(h)){const q=new URLSearchParams(h.slice(1));let st='',back='#me';try{st=sessionStorage.getItem('bmr_st');back=sessionStorage.getItem('bmr_back')||'#me'}catch(e){}
+    history.replaceState(null,'',location.pathname+back);
+    if(!q.get('state')||q.get('state')!==st){note('Login failed, please try again');return}
+    try{await finishMs(q,back)}catch(e){note('Login failed: '+e.message)}return}
   if(/^#error=/.test(h)){history.replaceState(null,'',location.pathname+'#me');note('Login was cancelled');return}
   if(!h.includes('access_token='))return;
   const q=new URLSearchParams(h.slice(1));let st='',back='#me';try{st=sessionStorage.getItem('bmr_st');back=sessionStorage.getItem('bmr_back')||'#me'}catch(e){}
@@ -789,7 +808,8 @@ async function loadMe(){if(!TOK||!API())return;
   acctBtn()}
 const mcHead=(u,px)=>`<span class="mchead" style="--s:url('${esc(u)}');--p:${px}px"></span>`;
 function acctBtn(){const a=document.getElementById('acct');if(!a)return;
-  a.innerHTML=ME?`${ME.skin?mcHead(ME.skin,24):`<img src="${esc(ME.user.avatar)}" alt="">`}${badgeHtml(ME.user.streak)}`:'Log in';a.title=ME?ME.user.name:'Log in with Discord';
+  a.innerHTML=ME?`${ME.skin?mcHead(ME.skin,24):`<img src="${esc(ME.user.avatar||'assets/favicon.png')}" alt="">`}${badgeHtml(ME.user.streak)}`:`${GSKIN?mcHead(GSKIN,24):''}Log in`;a.title=ME?ME.user.name:'Log in';
+  if(!ME&&GSKIN===undefined&&(localSkin()||guest().mc)){GSKIN='';window.meSkin().then(u=>{if(!ME){GSKIN=u||'';if(u)acctBtn()}}).catch(()=>{})}
   if(ME&&ME.skin===undefined){ME.skin='';window.meSkin().then(u=>{if(ME){ME.skin=u||'';if(u)acctBtn()}}).catch(()=>{})}}
 async function logout(){try{await apiCall('/api/logout',{method:'POST'})}catch(e){}TOK='';ME=null;try{localStorage.removeItem('bmr_tok')}catch(e){}acctBtn();route()}
 
@@ -913,11 +933,19 @@ function loginBtn(){return CFG.discord_client_id?`<a class="btn discord" href="$
 
 /* --- player profile --- */
 function mePage(){document.documentElement.style.setProperty('--accent','#5865F2');
-  if(!ME)return`<div class="wrap"><div class="prof"><div class="pav ph">?</div><div><h1 style="--c:#d9dde6">Your profile</h1>
-    <p>Log in with Discord to save your liked packs and advancements on every device, keep a daily login streak and show your Minecraft skin.</p>${loginBtn()}
-    <p class="muted small">We only see your Discord name, avatar and linked Xbox gamertag (to find your skin). No email, no password, no messages.</p></div></div></div>`;
+  if(!ME){const g=guest();return`<div class="wrap"><div class="pagehead"><h1 style="--c:#d9dde6">Log in</h1><p>Pick how you want to use the site.</p></div>
+    <div class="two"><div class="box"><h3>🔐 Log in with an account</h3>
+      <p>Save your liked packs and advancements on every device, keep a daily login streak, rate packs, comment and post requests.</p>
+      <div class="lgbtns">${loginBtn()}${msBtn()}</div>
+      <p class="muted small">Discord: we see your name, avatar and linked Xbox gamertag. ${CFG.ms_client_id?'Microsoft: we see your Xbox gamertag. ':''}No email, no password, no messages.</p></div>
+    <div class="box"><h3>🧍 Just show my skin</h3><div class="skinrow"><div class="st-stage skinst"><canvas id="meskin"></canvas><span class="st-hint">drag to spin</span></div>
+      <form id="gf"><p class="muted small" style="margin-top:0">No account needed. Type your Minecraft name and your skin shows in the menu bar and in "Try on". Saved on this device only.</p>
+      <label>Minecraft name<input id="gmc" maxlength="32" value="${esc(g.mc)}" placeholder="Your username"></label>
+      <label>Edition<select id="ged"><option value="java" ${g.ed!=='bedrock'?'selected':''}>Java</option><option value="bedrock" ${g.ed==='bedrock'?'selected':''}>Bedrock</option></select></label>
+      <button class="btn">Show my skin</button><p class="muted small" id="skinmsg"></p>
+      <label class="btn ghost upsk">📁 Upload a skin file<input type="file" id="mcup" accept="image/png" hidden></label>${localSkin()?'<button type="button" class="chip" id="mcrm">Remove uploaded skin</button>':''}</form></div></div></div></div>`}
   const u=ME.user,nb=NEXT_BADGE(u.streak),liked=PACKS.filter(p=>LIKED.has(p.id));
-  return`<div class="wrap" style="--c:#5865F2"><div class="prof">${ME.skin?`<span class="pav mcpav">${mcHead(ME.skin,96)}</span>`:`<img class="pav" src="${esc(u.avatar)}" alt="">`}<div><h1>${esc(u.name)} ${badgeHtml(u.streak)}</h1>
+  return`<div class="wrap" style="--c:#5865F2"><div class="prof">${ME.skin?`<span class="pav mcpav">${mcHead(ME.skin,96)}</span>`:`<img class="pav" src="${esc(u.avatar||'assets/favicon.png')}" alt="">`}<div><h1>${esc(u.name)} ${badgeHtml(u.streak)}</h1>
     <p>${u.streak?`🔥 <b>${u.streak}-day</b> login streak (best ${u.best})`:''}${nb?` · ${nb[0]-u.streak} more day${nb[0]-u.streak==1?'':'s'} for ${nb[1]}`:' · max badge 👑'}${ME.maker?' · 🎨 Pack maker':''}</p>
     <div class="pstats"><div><b>${liked.length}</b><span>Liked</span></div><div><b>${Object.keys(GOT).length}/${Object.keys(ADV).length}</b><span>Advancements</span></div><div><b>${u.best}</b><span>Best streak</span></div></div>
     <button class="btn ghost" id="logout">Log out</button></div></div>
@@ -937,7 +965,19 @@ async function skinUrl(name,ed){if(!name)return'';
   const x=await (await fetch('https://api.geysermc.org/v2/xbox/xuid/'+encodeURIComponent(name))).json();if(!x.xuid)return'';
   const s=await (await fetch('https://api.geysermc.org/v2/skin/'+x.xuid)).json();return s.texture_id?'https://textures.minecraft.net/texture/'+s.texture_id:''}
 function localSkin(){try{return localStorage.getItem('bmr_skin')||''}catch(e){return''}}
-async function wireMe(){const lo=document.getElementById('logout');if(lo)lo.onclick=logout;
+function guest(){try{return JSON.parse(localStorage.getItem('bmr_guest')||'null')||{mc:'',ed:'java'}}catch(e){return{mc:'',ed:'java'}}}
+let GSKIN;
+function wireGuest(){const f=document.getElementById('gf'),cv=document.getElementById('meskin');if(!f)return;
+  const msg=t=>{const m=document.getElementById('skinmsg');if(m)m.innerHTML=t};
+  const show=async()=>{let u='';try{u=await window.meSkin()}catch(e){}GSKIN=u||'';acctBtn();const g=guest();
+    msg(localSkin()?'Showing the skin file you uploaded.':u?`✅ Found the skin for <b>${esc(g.mc)}</b>.`:g.mc?(g.ed==='bedrock'?`No skin found for <b>${esc(g.mc)}</b> yet. Bedrock skins show up after you have joined a server that uses Geyser once, or upload your skin file.`:`No Java account called <b>${esc(g.mc)}</b> was found.`):'');
+    if(window.heroPlayer)heroPlayer(cv,null,u);else window.__heroPending=[cv,null,u]};show();
+  f.onsubmit=e=>{e.preventDefault();try{localStorage.setItem('bmr_guest',JSON.stringify({mc:document.getElementById('gmc').value.trim().slice(0,32),ed:document.getElementById('ged').value}))}catch(err){}note('Saved on this device');show()};
+  document.getElementById('mcup').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{
+    if(im.width!==64||(im.height!==64&&im.height!==32)){note('Skins must be 64×64 (or 64×32)');return}
+    try{localStorage.setItem('bmr_skin',rd.result)}catch(err){note('Could not save that file');return}route()};im.src=rd.result};rd.readAsDataURL(fl)};
+  const rm=document.getElementById('mcrm');if(rm)rm.onclick=()=>{try{localStorage.removeItem('bmr_skin')}catch(e){}route()}}
+async function wireMe(){const lo=document.getElementById('logout');if(lo)lo.onclick=logout;if(!ME){wireGuest();return}
   const f=document.getElementById('mcf'),cv=document.getElementById('meskin');if(!f)return;
   const msg=t=>{const m=document.getElementById('skinmsg');if(m)m.innerHTML=t};
   const show=async()=>{let u='';try{u=await window.meSkin()}catch(e){}
@@ -977,7 +1017,7 @@ document.addEventListener('input',e=>{if(e.target.id==='rqt'){const c=document.g
 document.addEventListener('submit',async e=>{if(e.target.id!=='rqf')return;e.preventDefault();const t=document.getElementById('rqt');
   try{await apiCall('/api/requests',{method:'POST',body:JSON.stringify({text:t.value,tab:document.getElementById('rqtab').value})});t.value='';RQS='new';route()}catch(err){note(err.message)}});
 
-window.meSkin=()=>localSkin()?Promise.resolve(localSkin()):ME&&ME.user.mc?skinUrl(ME.user.mc,ME.user.ed):Promise.resolve('');
+window.meSkin=()=>localSkin()?Promise.resolve(localSkin()):ME&&ME.user.mc?skinUrl(ME.user.mc,ME.user.ed):!ME&&guest().mc?skinUrl(guest().mc,guest().ed):Promise.resolve('');
 /*V6*/
 /* ================= v6: bundles, compare, quiz, install guide, comments + ratings, mini game ================= */
 /* --- star ratings --- */
