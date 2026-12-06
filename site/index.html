@@ -336,6 +336,22 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}dd.fn{word-break:break-all;fo
 .sv-name small{color:var(--muted);font-family:Inter,sans-serif;font-size:12px;margin-right:6px}
 .skyv:fullscreen{border-radius:0;aspect-ratio:auto}
 @media (max-width:560px){.skyv{aspect-ratio:4/5}.sv-top span{display:none}.sv-name{max-width:40%}}
+/* settings preview on pack pages */
+.setv{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.st-head{display:flex;gap:10px;align-items:baseline;padding:12px 14px 0;flex-wrap:wrap}
+.st-head b{font-family:var(--px);font-weight:400;font-size:18px}.st-head span{font-size:12px;color:var(--muted)}
+.st-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:12px 14px}
+.st-stage{position:relative;aspect-ratio:3/4;max-height:420px;border-radius:10px;background:radial-gradient(400px 300px at 50% 40%,#2a2350,#0d0d18 75%);overflow:hidden}
+.st-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.st-hint{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:#8a8fa8;pointer-events:none}
+.st-cap{font-size:13px;color:var(--muted);margin-bottom:8px}.st-cap b{color:var(--text);font-weight:600}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;max-height:380px;overflow:auto}
+.st-grid figure{margin:0;background:#0b0b10;border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.st-grid img{width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;background:repeating-conic-gradient(#16161d 0 25%,#1d1d26 0 50%) 0 0/12px 12px;border-radius:4px}
+.st-grid figcaption{font-size:10px;color:var(--muted);width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.st-grid .st-file{grid-column:1/-1;font-size:12px;color:var(--muted);font-family:ui-monospace,monospace;word-break:break-all;background:#0b0b10;border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.setv .sv-bar{position:static;margin:0 14px 14px}
+@media (max-width:640px){.st-body{grid-template-columns:1fr}.st-stage{aspect-ratio:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -482,7 +498,7 @@ function fill(t){
 function details(p){
   const t=tabOf(p.tab); document.documentElement.style.setProperty('--accent',t.color);
   const shots=(p.shots&&p.shots.length?p.shots:(p.shot?[p.shot]:[])).filter(s=>s!==p.before);
-  const hasSky=!!(p.inside&&p.inside.Sky);
+  const hasSky=!!(p.inside&&p.inside.Sky), hasSet=!hasSky&&p.settings>0;
   const inside=Object.entries(p.inside||{});
   const more=PACKS.filter(x=>x.tab===p.tab&&x.id!==p.id).slice(0,3);
   return `<div class="wrap det" style="--c:${t.color}">
@@ -493,8 +509,11 @@ function details(p){
       <div class="dmain">
         ${hasSky?`<div class="skyv" id="skyv"><canvas></canvas><div class="sv-top"><b>🌌 Sky preview</b><span>drag to look around</span></div><button class="sv-fs" title="Full screen">⛶</button>
           <div class="sv-bar"><button class="sv-prev" aria-label="Previous sky">◀</button><input type="range" min="0" max="0" value="0" aria-label="Choose sky" disabled><button class="sv-next" aria-label="Next sky">▶</button><span class="sv-name">Loading skies…</span></div></div>`:''}
+        ${hasSet?`<div class="setv" id="setv"><div class="st-head"><b>⚙ Settings preview</b><span>slide through every option in the pack's settings</span></div>
+          <div class="st-body"><div class="st-stage"><canvas></canvas><span class="st-hint">drag to spin</span></div><div class="st-tex"><div class="st-cap">Loading pack…</div><div class="st-grid"></div></div></div>
+          <div class="sv-bar"><button class="sv-prev" aria-label="Previous setting">◀</button><input type="range" min="0" max="0" value="0" aria-label="Choose setting" disabled><button class="sv-next" aria-label="Next setting">▶</button><span class="sv-name">Loading…</span></div></div>`:''}
         ${p.before&&shots[0]?`<div class="compare" id="cmp"><img src="${esc(p.before)}" alt="Before"><div class="after" style="background-image:url('${esc(shots[0])}')"></div><div class="handle"></div><span class="lb l">Before</span><span class="lb r">With pack</span><input type="range" min="0" max="100" value="50" aria-label="Compare"></div>`:
-          shots.length?`<div class="gmain"><img id="gimg" src="${esc(shots[0])}" alt=""></div>`:(hasSky?'':`<div class="gmain noshot"><img src="${esc(p.icon||'assets/favicon.png')}" alt=""></div>`)}
+          shots.length?`<div class="gmain"><img id="gimg" src="${esc(shots[0])}" alt=""></div>`:(hasSky||hasSet?'':`<div class="gmain noshot"><img src="${esc(p.icon||'assets/favicon.png')}" alt=""></div>`)}
         ${shots.length>1||(p.before&&shots.length)?`<div class="thumbs">${shots.map((s,i)=>`<img src="${esc(s)}" data-g="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
         ${p.description||p.note?`<div class="box"><h3>About</h3>${p.description?`<p>${esc(p.description)}</p>`:''}${p.note&&p.note!==p.description?`<p class="muted">${esc(p.note)}</p>`:''}</div>`:''}
         ${inside.length?`<div class="box"><h3>What's inside</h3><div class="inside">${inside.map(([k,v])=>`<div><span>${INSIDE_ICON[k]||'📦'}</span><b>${esc(k)}</b><small>${v} file${v==1?'':'s'}</small></div>`).join('')}</div></div>`:''}
@@ -518,6 +537,7 @@ function details(p){
 }
 function wireDetails(p){
   const sv=document.getElementById('skyv');if(sv){if(window.skyViewer)skyViewer(sv,p);else window.__skyPending=[sv,p]}
+  const st=document.getElementById('setv');if(st){if(window.settingsViewer)settingsViewer(st,p);else window.__setPending=[st,p]}
   const cmp=document.getElementById('cmp');
   if(cmp){const r=cmp.querySelector('input'),a=cmp.querySelector('.after'),h=cmp.querySelector('.handle');const set=()=>{a.style.clipPath=`inset(0 0 0 ${r.value}%)`;h.style.left=r.value+'%'};r.oninput=set;set()}
   document.querySelectorAll('[data-g]').forEach(th=>th.onclick=()=>{const g=document.getElementById('gimg');if(g)g.src=th.dataset.g;else if(cmp)cmp.querySelector('.after').style.backgroundImage=`url('${th.dataset.g}')`});
@@ -1512,6 +1532,83 @@ async function skyViewer(el, pack) {
   show(0);
 }
 window.skyViewer = skyViewer;
+
+/* ---------- settings preview: 3D player + changed textures, with a slider through every setting ---------- */
+let setRun = 0;
+async function settingsViewer(el, pack) {
+  const run = ++setRun, cv = el.querySelector('canvas'), range = el.querySelector('input'), name = el.querySelector('.sv-name'), cap = el.querySelector('.st-cap'), grid = el.querySelector('.st-grid');
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true });
+  r.setPixelRatio(Math.min(2, devicePixelRatio));
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 3 / 4, 1, 500);
+  cam.position.set(0, 20, 92); cam.lookAt(0, 17, 0);
+  sc.add(new THREE.AmbientLight(0xffffff, 1.7));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.5); dl.position.set(20, 40, 50); sc.add(dl);
+  const blk = new THREE.Mesh(new THREE.BoxGeometry(14, 5, 14), [0, 0, 1, 0, 0, 0].map(top => new THREE.MeshLambertMaterial({ color: top ? 0x4f9a3a : 0x6b4a2f })));
+  blk.position.y = -2.5; sc.add(blk);
+  const grp = new THREE.Group(); sc.add(grp);
+  const fit = () => { const w = cv.clientWidth, h = cv.clientHeight; if (w && h) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
+  fit(); new ResizeObserver(fit).observe(cv);
+  let ry = 0.6, drag = false, lx = 0; const t0s = performance.now();
+  cv.onpointerdown = e => { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { if (drag) { ry += (e.clientX - lx) * 0.012; lx = e.clientX; } };
+  cv.onpointerup = () => drag = false;
+  const base = await loadImg(defaultSkin().toDataURL());
+  const C = { root: grp, parts: {}, id: 0, pose: 'idle', s: null };
+  (function loop(now) {
+    if (!el.isConnected || run !== setRun) { r.dispose(); return; }
+    requestAnimationFrame(loop);
+    const t = (now - t0s) / 1000; if ($('tryon').hidden) glintU.time.value = t;
+    if (!drag) ry += 0.008; grp.rotation.y = ry;
+    const P = C.parts; if (P.rArm) { P.rArm.rotation.x = (P.rArm.userData.hold ? -0.35 : 0) + Math.sin(t * 1.3) * 0.05; P.head.rotation.y = Math.sin(t * 0.7) * 0.25; }
+    r.render(sc, cam);
+  })(performance.now());
+  let P, subs = [];
+  try { P = await openPackZip(pack.file); subs = P.flatMap(x => x.subs.map(s => ({ ...s, pk: x }))); }
+  catch (e) { cap.textContent = 'Could not open this pack'; return; }
+  if (run !== setRun) return;
+  if (!subs.length) { el.remove(); return; }
+  const scans = new Map(), urls = [];
+  const scanOf = i => { if (!scans.has(i)) scans.set(i, scanPack(P, subs[i].folder).then(pk => { addDemo(pk); return pk; })); return scans.get(i); };
+  let want = 0;
+  async function show(i) {
+    want = i; range.value = i;
+    name.innerHTML = `<small>${i + 1} / ${subs.length}</small>${esc(subs[i].name)}`;
+    const pk = await scanOf(i); if (want !== i || run !== setRun) return;
+    // textures this setting changes
+    const x = subs[i].pk, pre = 'subpacks/' + String(subs[i].folder).toLowerCase() + '/';
+    const keys = Object.keys(x.lower).filter(k => k.startsWith(pre) && !k.endsWith('/'));
+    const pngs = keys.filter(k => /\.(png|tga)$/.test(k) && k.endsWith('.png')), other = keys.filter(k => !/\.png$/.test(k));
+    cap.innerHTML = `This setting changes <b>${keys.length}</b> file${keys.length == 1 ? '' : 's'}` + (pngs.length ? ` · ${pngs.length} texture${pngs.length == 1 ? '' : 's'}` : '');
+    urls.forEach(u => URL.revokeObjectURL(u)); urls.length = 0;
+    const show = pngs.slice(0, 24);
+    const figs = await Promise.all(show.map(async k => { try { const b = await x.z.file(x.lower[k]).async('blob'); const u = URL.createObjectURL(b); urls.push(u); return `<figure><img src="${u}" alt=""><figcaption title="${esc(k.slice(pre.length))}">${esc(k.split('/').pop().replace(/\.png$/, ''))}</figcaption></figure>`; } catch (e) { return ''; } }));
+    if (want !== i || run !== setRun) return;
+    grid.innerHTML = figs.join('') + (pngs.length > 24 ? `<div class="st-file">+ ${pngs.length - 24} more textures</div>` : '') +
+      other.slice(0, 6).map(k => `<div class="st-file">${esc(k.slice(pre.length))}</div>`).join('') + (other.length > 6 ? `<div class="st-file">+ ${other.length - 6} more files</div>` : '') +
+      (!keys.length ? '<div class="st-file">This option turns something off (no files)</div>' : '');
+    // 3D player wearing the pack with this setting
+    const s = C.s || { skinImg: base, slim: false };
+    s.pack = pk;
+    s.armor = ['netherite', 'diamond', 'iron', 'gold', 'chain', 'leather'].find(k => pk.armorSets[k]) || Object.keys(pk.armorSets).find(k => !/_vanilla$/.test(k)) || 'diamond_vanilla';
+    s.item = ITEM_ORDER.find(k => pk.items[k]) || Object.keys(pk.items)[0] || '';
+    s.ench = true;
+    if (pk.skins.length) { s.skinImg = await imgFrom(pk.skins[0].entry); s.slim = pk.skins[0].slim; }
+    C.s = s;
+    await applyGlint(pk);
+    if (want !== i || run !== setRun) return;
+    await buildPlayer(C);
+    if (subs[i + 1]) setTimeout(() => want === i && scanOf(i + 1), 400);
+  }
+  range.max = subs.length - 1; range.disabled = subs.length < 2;
+  el.querySelector('.sv-prev').disabled = el.querySelector('.sv-next').disabled = subs.length < 2;
+  range.oninput = () => show(+range.value);
+  el.querySelector('.sv-prev').onclick = () => show((want - 1 + subs.length) % subs.length);
+  el.querySelector('.sv-next').onclick = () => show((want + 1) % subs.length);
+  const d = subs.findIndex(x => /normal|default/i.test(x.name));
+  show(d > 0 ? d : 0);
+}
+window.settingsViewer = settingsViewer;
+if (window.__setPending) { const [e, p] = window.__setPending; window.__setPending = null; settingsViewer(e, p); }
 if (window.__skyPending) { const [e, p] = window.__skyPending; window.__skyPending = null; skyViewer(e, p); }
 if (window.__heroPending) { const [c, p] = window.__heroPending; window.__heroPending = null; heroPlayer(c, p); }
 </script>
