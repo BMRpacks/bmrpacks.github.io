@@ -486,6 +486,11 @@ footer a{color:inherit}
 .gover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(0,0,0,.45);font-family:var(--px);cursor:pointer;text-align:center}
 .gover[hidden]{display:none}.gover b{font-size:36px;font-weight:400;text-shadow:0 3px 0 #000}.gover span{font-size:16px;color:#e9ecf3}
 /* ===== v7: hamburger menu ===== */
+.mchead{display:inline-block;width:var(--p);height:var(--p);flex:none;border-radius:4px;image-rendering:pixelated;
+  background-image:var(--s),var(--s);background-size:calc(var(--p)*8) auto,calc(var(--p)*8) auto;background-repeat:no-repeat;
+  background-position:calc(var(--p)*-5) calc(var(--p)*-1),calc(var(--p)*-1) calc(var(--p)*-1);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.mcpav{display:grid;place-items:center;background:#1d1f29}.mcpav .mchead{border-radius:8px}
+.upsk{margin-top:10px;font-size:14px;padding:8px 12px}.row3.one{grid-template-columns:1fr}
 .soon{font-size:11px;font-family:Inter,sans-serif;font-weight:800;letter-spacing:.5px;background:#ffd23f;color:#0b0b0f;border-radius:4px;padding:1px 5px;margin-left:4px}
 .mwrap{position:relative;flex:none}
 .burger{width:40px;height:38px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:0}
@@ -526,7 +531,7 @@ footer a{color:inherit}
   <a class="acct" id="acct" href="#me">Log in</a>
 </div></nav>
 <div id="app"></div>
-<footer><img src="assets/logo.png" alt="">BMR Packs · updates automatically from the Discord · <a href="#install">How to install</a> · <a href="#quiz">Pack quiz</a> · <a href="#compare">Compare</a> · <a href="#play">Block Runner</a> · Not affiliated with Mojang or Microsoft.</footer>
+<footer><img src="assets/logo.png" alt="">BMR Packs · updates automatically from the Discord · <a href="#install">How to install</a> · <a href="#play">Block Runner</a> · Not affiliated with Mojang or Microsoft.</footer>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const size=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
@@ -594,7 +599,6 @@ function home(){
       <p>${esc(CFG.tagline||'')}</p>
       <div class="row">
         <a class="btn" href="#${CFG.tabs[0]?.id||'home'}">Browse packs</a>
-        <a class="btn ghost" href="#quiz">🎯 Which pack is for me?</a>
         ${CFG.discord_invite?`<a class="btn discord" href="${esc(CFG.discord_invite)}" target="_blank" rel="noopener">Join the Discord</a>`:''}
       </div>
       <div class="stats">
@@ -676,7 +680,7 @@ function details(p){
       <aside class="dside">
         <div class="box act">${dlBtn(p,'big')}${tryBtn(p)}
           <div class="row2">${likeBtn(p)}<button class="btn ghost" id="share">🔗 Copy link</button></div>
-          <div class="row3">${bundleBtn(p)}<a class="btn ghost" href="#compare/${encodeURIComponent(p.id)}/">⚖ Compare</a></div>
+          <div class="row3 one">${bundleBtn(p)}</div>
           <a class="howto" href="#install">📦 How do I install this?</a></div>
         <div class="box"><h3>Info</h3><dl>
           <dt>Downloads</dt><dd data-dlc="${esc(p.id)}">${fmt(dls(p.id))}</dd>
@@ -724,7 +728,7 @@ function route(){
   if(kind==='pack'){const o=ALL.find(p=>p.id===arg&&p.old_of);if(o){location.replace('#pack/'+encodeURIComponent(o.old_of));return}}
   const t=CFG.tabs.find(x=>x.id===kind), mk=kind==='maker'&&CFG.tabs.find(x=>x.id===arg), pk=kind==='pack'&&PACKS.find(p=>p.id===arg);
   const extra=[['home','🏠','Home'],['top','🏆','Top packs'],['requests','💡','Requests'],['stats','📊','Stats'],['play','🎮','Block Runner'],['install','📦','How to install']];
-  const cur=t||mk||(pk&&tabOf(pk.tab));const isHome=!cur&&!['stats','top','requests','me','quiz','play','compare','install'].includes(kind);
+  const cur=t||mk||(pk&&tabOf(pk.tab));const isHome=!cur&&!['stats','top','requests','me','play','install'].includes(kind);
   document.getElementById('tabs').innerHTML=CFG.tabs.map(x=>`<a class="tab ${cur&&cur.id===x.id?'on':''}" href="#${x.id}" style="--c:${x.color}"><span class="dot"></span>${esc(x.name)}</a>`).join('');
   document.getElementById('ddm').innerHTML=extra.filter(x=>API()||!['top','requests','stats'].includes(x[0])).map(([id,ic,n])=>`<a href="#${id}" class="${(id==='home'?isHome:kind===id)?'on':''}"><span class="ic">${ic}</span>${n}</a>`).join('')+
     (CFG.discord_invite?`<a href="${esc(CFG.discord_invite)}" target="_blank" rel="noopener"><span class="ic">💬</span>Discord</a>`:'')+
@@ -737,8 +741,7 @@ function route(){
   else if(kind==='stats'){app.innerHTML=statsPage();fillStats();document.title=`Stats · ${CFG.site_name}`}
   else if(kind==='top'){app.innerHTML=topPage();fillTop();document.title=`Leaderboard · ${CFG.site_name}`}
   else if(kind==='requests'){app.innerHTML=reqPage();fillReq();document.title=`Requests · ${CFG.site_name}`}
-  else if(kind==='compare'){const [a,b]=arg.split('/');app.innerHTML=comparePage(a,b);wireCompare(a,b);document.title=`Compare · ${CFG.site_name}`}
-  else if(kind==='quiz'){QA=[];app.innerHTML=quizPage();document.title=`Pack quiz · ${CFG.site_name}`}
+  else if(kind==='compare'||kind==='quiz'){location.replace('#home');return}
   else if(kind==='install'){app.innerHTML=installPage();document.title=`How to install · ${CFG.site_name}`}
   else if(kind==='play'){app.innerHTML=playPage();startGame();document.title=`Block Runner · ${CFG.site_name}`}
   else if(kind==='me'){app.innerHTML=mePage();wireMe();document.title=`Profile · ${CFG.site_name}`}
@@ -766,7 +769,7 @@ const NEXT_BADGE=s=>s<3?[3,'🔥']:s<7?[7,'⭐']:s<14?[14,'💎']:s<30?[30,'👑
 /* --- Discord login (no password ever touches this site; Discord sends a one-time token back) --- */
 function loginUrl(){const st=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
   try{sessionStorage.setItem('bmr_st',st);sessionStorage.setItem('bmr_back',location.hash&&!/token|error/.test(location.hash)?location.hash:'#me')}catch(e){}
-  return `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(CFG.discord_client_id||'')}&response_type=token&redirect_uri=${encodeURIComponent(location.origin+'/')}&scope=identify&state=${st}&prompt=none`}
+  return `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(CFG.discord_client_id||'')}&response_type=token&redirect_uri=${encodeURIComponent(location.origin+'/')}&scope=identify%20connections&state=${st}&prompt=none`}
 async function finishLogin(){const h=location.hash;
   if(/^#error=/.test(h)){history.replaceState(null,'',location.pathname+'#me');note('Login was cancelled');return}
   if(!h.includes('access_token='))return;
@@ -774,7 +777,7 @@ async function finishLogin(){const h=location.hash;
   history.replaceState(null,'',location.pathname+back);
   if(!q.get('state')||q.get('state')!==st){note('Login failed, please try again');return}
   try{const r=await apiCall('/api/login',{method:'POST',body:JSON.stringify({access_token:q.get('access_token')})});TOK=r.token;try{localStorage.setItem('bmr_tok',TOK)}catch(e){}
-    note('Logged in as '+r.user.name)}catch(e){note('Login failed: '+e.message)}}
+    note('Logged in as '+r.user.name+(r.xbox?' · found your Xbox gamertag '+r.xbox+' for your skin':''))}catch(e){note('Login failed: '+e.message)}}
 async function loadMe(){if(!TOK||!API())return;
   try{ME=await apiCall('/api/me');
     const local=[...LIKED].filter(id=>!ME.likes.includes(id));LIKED=new Set([...ME.likes,...local]);
@@ -784,8 +787,10 @@ async function loadMe(){if(!TOK||!API())return;
     if(Object.keys(up).length)apiCall('/api/me',{method:'POST',body:JSON.stringify({adv:up})}).catch(()=>{});
   }catch(e){if(/not logged/i.test(e.message)){TOK='';ME=null;try{localStorage.removeItem('bmr_tok')}catch(e){}}}
   acctBtn()}
+const mcHead=(u,px)=>`<span class="mchead" style="--s:url('${esc(u)}');--p:${px}px"></span>`;
 function acctBtn(){const a=document.getElementById('acct');if(!a)return;
-  a.innerHTML=ME?`<img src="${esc(ME.user.avatar)}" alt="">${badgeHtml(ME.user.streak)}`:'Log in';a.title=ME?ME.user.name:'Log in with Discord'}
+  a.innerHTML=ME?`${ME.skin?mcHead(ME.skin,24):`<img src="${esc(ME.user.avatar)}" alt="">`}${badgeHtml(ME.user.streak)}`:'Log in';a.title=ME?ME.user.name:'Log in with Discord';
+  if(ME&&ME.skin===undefined){ME.skin='';window.meSkin().then(u=>{if(ME){ME.skin=u||'';if(u)acctBtn()}}).catch(()=>{})}}
 async function logout(){try{await apiCall('/api/logout',{method:'POST'})}catch(e){}TOK='';ME=null;try{localStorage.removeItem('bmr_tok')}catch(e){}acctBtn();route()}
 
 /* --- settings people try (for the makers' stats) --- */
@@ -910,16 +915,19 @@ function loginBtn(){return CFG.discord_client_id?`<a class="btn discord" href="$
 function mePage(){document.documentElement.style.setProperty('--accent','#5865F2');
   if(!ME)return`<div class="wrap"><div class="prof"><div class="pav ph">?</div><div><h1 style="--c:#d9dde6">Your profile</h1>
     <p>Log in with Discord to save your liked packs and advancements on every device, keep a daily login streak and show your Minecraft skin.</p>${loginBtn()}
-    <p class="muted small">We only see your Discord name and avatar. No email, no password, no messages.</p></div></div></div>`;
+    <p class="muted small">We only see your Discord name, avatar and linked Xbox gamertag (to find your skin). No email, no password, no messages.</p></div></div></div>`;
   const u=ME.user,nb=NEXT_BADGE(u.streak),liked=PACKS.filter(p=>LIKED.has(p.id));
-  return`<div class="wrap" style="--c:#5865F2"><div class="prof"><img class="pav" src="${esc(u.avatar)}" alt=""><div><h1>${esc(u.name)} ${badgeHtml(u.streak)}</h1>
+  return`<div class="wrap" style="--c:#5865F2"><div class="prof">${ME.skin?`<span class="pav mcpav">${mcHead(ME.skin,96)}</span>`:`<img class="pav" src="${esc(u.avatar)}" alt="">`}<div><h1>${esc(u.name)} ${badgeHtml(u.streak)}</h1>
     <p>${u.streak?`🔥 <b>${u.streak}-day</b> login streak (best ${u.best})`:''}${nb?` · ${nb[0]-u.streak} more day${nb[0]-u.streak==1?'':'s'} for ${nb[1]}`:' · max badge 👑'}${ME.maker?' · 🎨 Pack maker':''}</p>
     <div class="pstats"><div><b>${liked.length}</b><span>Liked</span></div><div><b>${Object.keys(GOT).length}/${Object.keys(ADV).length}</b><span>Advancements</span></div><div><b>${u.best}</b><span>Best streak</span></div></div>
     <button class="btn ghost" id="logout">Log out</button></div></div>
     <div class="two"><div class="box"><h3>Your Minecraft skin</h3><div class="skinrow"><div class="st-stage skinst"><canvas id="meskin"></canvas><span class="st-hint">drag to spin</span></div>
       <form id="mcf"><label>Minecraft name<input id="mcn" maxlength="32" value="${esc(u.mc)}" placeholder="Your username"></label>
       <label>Edition<select id="mce"><option value="java" ${u.ed!=='bedrock'?'selected':''}>Java</option><option value="bedrock" ${u.ed==='bedrock'?'selected':''}>Bedrock</option></select></label>
-      <button class="btn">Save</button><p class="muted small">Your skin is also used in "Try on".</p></form></div></div>
+      <button class="btn">Save</button>
+      <p class="muted small" id="skinmsg"></p>
+      <label class="btn ghost upsk">📁 Upload a skin file<input type="file" id="mcup" accept="image/png" hidden></label>${localSkin()?'<button type="button" class="chip" id="mcrm">Remove uploaded skin</button>':''}
+      <p class="muted small">Your skin also shows in the menu bar and in "Try on".</p></form></div></div>
     <div class="box"><h3>Badges</h3><div class="badges">${[[3,'🔥','3 days'],[7,'⭐','1 week'],[14,'💎','2 weeks'],[30,'👑','30 days']].map(([n,b,l])=>`<div class="${u.best>=n?'got':''}"><span>${b}</span><small>${l}</small></div>`).join('')}</div>
       <p class="muted small">Visit the site every day to keep your streak. Your badge shows next to your name on requests.</p></div></div>
     <h2>Advancements</h2><div class="advs">${Object.entries(ADV).map(([k,[ic,n,d]])=>`<div class="adv ${GOT[k]?'got':''}"><span>${ic}</span><b>${n}</b><small>${d}</small></div>`).join('')}</div>
@@ -928,10 +936,21 @@ async function skinUrl(name,ed){if(!name)return'';
   if(ed!=='bedrock')return'https://mc-heads.net/skin/'+encodeURIComponent(name);
   const x=await (await fetch('https://api.geysermc.org/v2/xbox/xuid/'+encodeURIComponent(name))).json();if(!x.xuid)return'';
   const s=await (await fetch('https://api.geysermc.org/v2/skin/'+x.xuid)).json();return s.texture_id?'https://textures.minecraft.net/texture/'+s.texture_id:''}
+function localSkin(){try{return localStorage.getItem('bmr_skin')||''}catch(e){return''}}
 async function wireMe(){const lo=document.getElementById('logout');if(lo)lo.onclick=logout;
   const f=document.getElementById('mcf'),cv=document.getElementById('meskin');if(!f)return;
-  const show=async()=>{let u='';try{u=await skinUrl(ME.user.mc,ME.user.ed)}catch(e){}if(window.heroPlayer)heroPlayer(cv,null,u);else window.__heroPending=[cv,null,u]};show();
-  f.onsubmit=async e=>{e.preventDefault();try{const r=await apiCall('/api/me',{method:'POST',body:JSON.stringify({mc:document.getElementById('mcn').value.trim(),ed:document.getElementById('mce').value})});ME.user=r.user;note('Saved');show()}catch(err){note(err.message)}}}
+  const msg=t=>{const m=document.getElementById('skinmsg');if(m)m.innerHTML=t};
+  const show=async()=>{let u='';try{u=await window.meSkin()}catch(e){}
+    const was=ME.skin;ME.skin=u||'';if(was!==ME.skin){acctBtn();const pv=document.querySelector('.prof .pav');if(pv&&u)pv.outerHTML=`<span class="pav mcpav">${mcHead(u,96)}</span>`}
+    msg(localSkin()?'Showing the skin file you uploaded (saved on this device).':u?`✅ Found the skin for <b>${esc(ME.user.mc)}</b> (${ME.user.ed==='bedrock'?'Bedrock':'Java'}).`
+      :ME.user.mc?(ME.user.ed==='bedrock'?`No skin found for <b>${esc(ME.user.mc)}</b> yet. Bedrock skins show up after you have joined a server that uses Geyser once, or upload your skin file below.`:`No Java account called <b>${esc(ME.user.mc)}</b> was found.`)
+      :'Type your Minecraft name, or link your Xbox account in Discord (Settings → Connections) and log in again so we can find your skin automatically.');
+    if(window.heroPlayer)heroPlayer(cv,null,u);else window.__heroPending=[cv,null,u]};show();
+  f.onsubmit=async e=>{e.preventDefault();try{const r=await apiCall('/api/me',{method:'POST',body:JSON.stringify({mc:document.getElementById('mcn').value.trim(),ed:document.getElementById('mce').value})});ME.user=r.user;note('Saved');show()}catch(err){note(err.message)}};
+  document.getElementById('mcup').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{
+    if(im.width!==64||(im.height!==64&&im.height!==32)){note('Skins must be 64×64 (or 64×32)');return}
+    try{localStorage.setItem('bmr_skin',rd.result)}catch(err){note('Could not save that file');return}route()};im.src=rd.result};rd.readAsDataURL(fl)};
+  const rm=document.getElementById('mcrm');if(rm)rm.onclick=()=>{try{localStorage.removeItem('bmr_skin')}catch(e){}ME.skin=undefined;route()}}
 
 /* --- live Discord box on the home page --- */
 async function fillDiscord(){const el=document.getElementById('dcbox');if(!el||!API())return;let d;try{d=await apiCall('/api/discord')}catch(e){el.remove();return}
@@ -958,7 +977,7 @@ document.addEventListener('input',e=>{if(e.target.id==='rqt'){const c=document.g
 document.addEventListener('submit',async e=>{if(e.target.id!=='rqf')return;e.preventDefault();const t=document.getElementById('rqt');
   try{await apiCall('/api/requests',{method:'POST',body:JSON.stringify({text:t.value,tab:document.getElementById('rqtab').value})});t.value='';RQS='new';route()}catch(err){note(err.message)}});
 
-window.meSkin=()=>ME&&ME.user.mc?skinUrl(ME.user.mc,ME.user.ed):Promise.resolve('');
+window.meSkin=()=>localSkin()?Promise.resolve(localSkin()):ME&&ME.user.mc?skinUrl(ME.user.mc,ME.user.ed):Promise.resolve('');
 /*V6*/
 /* ================= v6: bundles, compare, quiz, install guide, comments + ratings, mini game ================= */
 /* --- star ratings --- */
@@ -1274,7 +1293,7 @@ setInterval(()=>{if(document.hidden)return;const l=document.querySelector('.hero
 /* ---------- advancements ---------- */
 const ADV={dl:['⬇','Fresh Drip','Download your first pack'],like:['❤','Show Some Love','Like a pack'],try:['👁','Dressed to Impress','Try a pack on'],
   explore:['🧭','World Hopper','Visit every maker\'s world'],secret:['🤫','Secret Finder','Find a hidden secret'],night:['🌙','Night Owl','Visit the site at night'],
-  quiz:['🎯','Know Thyself','Finish the pack quiz'],runner:['🏃','Speedrunner','Score 100 in Block Runner']};
+  runner:['🏃','Speedrunner','Score 100 in Block Runner']};
 let GOT={};try{GOT=JSON.parse(localStorage.getItem('bmr_adv')||'{}')}catch(e){}
 function adv(k){if(GOT[k]||!ADV[k])return;GOT[k]=1;try{localStorage.setItem('bmr_adv',JSON.stringify(GOT))}catch(e){}
   if(ME)apiCall('/api/me',{method:'POST',body:JSON.stringify({adv:{[k]:1}})}).catch(()=>{});
