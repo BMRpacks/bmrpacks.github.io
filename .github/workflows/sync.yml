@@ -28,11 +28,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Pillow (shrinks pictures)
+        run: pip install --quiet pillow
+
       - name: Check Discord for new packs
         continue-on-error: true
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GITHUB_TOKEN: ${{ github.token }}
           REMOVE_DELETED: ${{ vars.REMOVE_DELETED || 'true' }}
         run: python scripts/sync.py
 
@@ -61,9 +65,10 @@ jobs:
         run: sleep 20
       - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
-      - name: Post new packs in #announcements
+      - name: Reply with the pack check + post new packs in #announcements
         if: always()
         continue-on-error: true
         env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python scripts/sync.py announce
