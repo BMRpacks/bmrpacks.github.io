@@ -352,6 +352,96 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}dd.fn{word-break:break-all;fo
 .st-grid .st-file{grid-column:1/-1;font-size:12px;color:var(--muted);font-family:ui-monospace,monospace;word-break:break-all;background:#0b0b10;border:1px solid var(--line);border-radius:6px;padding:4px 6px}
 .setv .sv-bar{position:static;margin:0 14px 14px}
 @media (max-width:640px){.st-body{grid-template-columns:1fr}.st-stage{aspect-ratio:1}}
+/* ===== v5: accounts, requests, stats, leaderboard, versions, checks ===== */
+.acct{display:inline-flex;align-items:center;gap:6px;margin-left:6px;background:#5865F2;color:#fff;text-decoration:none;border-radius:8px;padding:6px 10px;font-family:var(--px);font-size:15px;white-space:nowrap}
+.acct img{width:24px;height:24px;border-radius:50%}
+.tab.ex span{display:none}.tab.ex{padding:8px 9px}
+@media (max-width:760px){.tab.ex span{display:inline}}
+.bdg{display:inline-flex;align-items:center;gap:2px;font-size:13px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.35);border-radius:999px;padding:0 6px;line-height:18px;vertical-align:middle}
+.bdg small{font-size:11px;color:#ffd23f;font-family:Inter,sans-serif;font-weight:700}
+.acct .bdg{background:rgba(0,0,0,.25);border-color:transparent}
+.toast.note b{display:none}
+.small{font-size:12px}
+.warnb{position:absolute;bottom:10px;right:10px;background:#ff5a3d;color:#fff;font-weight:700;border-radius:5px;padding:1px 7px;font-size:13px}
+.star+.warnb{right:62px}
+.filt{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:18px 0}
+.filt .chips{align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+/* pack check + versions */
+.chk.ok h3{color:#3ddc84}.chk.bad{border-color:#ff5a3d66}.chk.warn{border-color:#ffd23f55}
+.chk ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.55}.chk li.e::marker{content:"🔴 "}.chk li.w::marker{content:"🟡 "}
+.chk code,.files{font-family:ui-monospace,monospace;font-size:12px}
+.chk code{background:#0b0b10;border:1px solid var(--line);border-radius:4px;padding:0 4px;word-break:break-all}
+details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
+.vers .vrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.vers .vrow:first-of-type{border-top:0}
+.vers .vrow b{font-family:var(--px);font-weight:400;font-size:17px}.vers .vrow small{color:var(--muted);margin-left:8px;font-size:12px}
+.vers .vn{display:block;color:#aab0c0;font-size:12px;margin-top:2px}
+.pill{font-size:11px;background:var(--c);color:#0b0b0f;border-radius:4px;padding:1px 6px;margin-left:6px}
+.btn.mini{padding:7px 10px;font-size:14px;flex:none}
+.chg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;margin:4px 0}
+.chg .add,.files .add{color:#3ddc84}.chg .chg2,.files .chg{color:#ffd23f}.chg .del,.files .del{color:#ff6b6b}.chg small{color:var(--muted)}
+.vnote{margin:6px 0!important;font-size:13px}
+.files{list-style:none;padding:0;margin:6px 0 0;max-height:220px;overflow:auto}
+/* stats */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile span{display:block;font-size:12px;color:var(--muted)}.tile b{font-family:var(--px);font-size:30px;font-weight:400}
+.box h3 small{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);font-weight:400}
+.lcw{position:relative}.lc{width:100%;height:auto;display:block}
+.lc .gl{stroke:#2a2c38;stroke-width:1}.lc .ax{fill:#8a8fa3;font-size:11px;font-family:Inter,sans-serif}.lc .dl{fill:#d9dde6;font-size:12px;font-family:Inter,sans-serif}
+.lc .xh{stroke:#8a8fa3;stroke-dasharray:3 3}
+.ctip{position:absolute;top:8px;background:#0b0b10f0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;min-width:150px;pointer-events:none}
+.ctip b{display:block;margin-bottom:4px}.ctip div{display:flex;align-items:center;gap:6px}.ctip i{width:10px;height:3px;border-radius:2px}.ctip span{margin-left:auto;font-weight:700}
+.tbl table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.tbl td,.tbl th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.bar .bl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .bl a{color:var(--text);text-decoration:none}.bar .bl small{display:block;color:var(--muted);font-size:11px}
+.bar .bt{height:10px;background:#1d1f29;border-radius:4px;overflow:hidden}.bar .bt i{display:block;height:100%;border-radius:0 4px 4px 0}
+.bar b{font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+/* leaderboard */
+.lbm{font-family:var(--px);font-size:18px;min-width:170px;text-align:center}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:10px 0 6px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;width:150px}
+.pod img,.pod .ph{width:72px;height:72px;border-radius:14px;border:3px solid var(--c);background:var(--panel);display:grid;place-items:center;font-family:var(--px);font-size:34px;color:var(--c)}
+.pod b{font-family:var(--px);font-weight:400;font-size:20px;color:var(--c)}.pod span{font-size:12px;color:var(--muted)}
+.pod .crown{font-size:30px;height:36px;animation:float 3s ease-in-out infinite}
+.pod .step{width:100%;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 30%,#111));color:#0b0b0f;font-family:var(--px);font-size:26px;text-align:center;border-radius:8px 8px 0 0;padding-top:8px}
+.pod.p0 .step{height:110px}.pod.p1 .step{height:80px}.pod.p2 .step{height:60px}
+.lb{width:100%;border-collapse:collapse;font-size:14px}.lb th,.lb td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}.lb a{text-decoration:none;font-weight:600}
+/* requests */
+.rqform textarea{width:100%;min-height:70px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px;font:inherit;resize:vertical}
+.rqform .row{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}.rqform select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px}
+.rqform .cnt{color:var(--muted);font-size:12px;margin-left:auto}
+.rq{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.rq.done{opacity:.75}
+.vote{display:flex;flex-direction:column;align-items:center;min-width:46px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px;cursor:pointer;font-size:14px}
+.vote b{color:var(--text);font-size:16px}.vote.on{border-color:#5fe3ff;color:#5fe3ff;background:#5fe3ff14}
+.rqb{flex:1;min-width:0}.rqb p{margin:0 0 6px;white-space:pre-line;word-break:break-word}
+.rqb .meta img{width:18px;height:18px;border-radius:50%}.rqb .meta{align-items:center}.done a{color:#3ddc84}
+.rqa{display:flex;gap:6px}
+/* profile */
+.skinrow{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:start}
+.skinst{aspect-ratio:3/4}
+#mcf{display:flex;flex-direction:column;gap:10px}#mcf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+#mcf input,#mcf select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px}
+.badges{display:flex;gap:10px}.badges div{flex:1;text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 4px;filter:grayscale(1);opacity:.45}
+.badges div.got{filter:none;opacity:1;border-color:#ffd23f66}.badges span{font-size:26px;display:block}.badges small{color:var(--muted);font-size:11px}
+.advs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.adv{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;background:#212121;border:2px solid #444;border-radius:4px;padding:10px;font-family:var(--px);filter:grayscale(1);opacity:.45}
+.adv span{grid-row:span 2;font-size:24px;display:grid;place-items:center;background:#333;border:2px solid #111}.adv b{font-weight:400;color:#ffff55}.adv small{font-family:Inter,sans-serif;color:#aaa;font-size:12px}
+.adv.got{filter:none;opacity:1}
+@media (max-width:560px){.skinrow{grid-template-columns:1fr}.skinst{max-width:220px}}
+/* Discord box */
+.dcbox{background:linear-gradient(135deg,#2b2f6e,#1a1c3b);border:1px solid #5865F299;border-radius:16px;padding:16px;margin-top:22px}
+.dch{display:flex;gap:12px;align-items:center}.dch img{width:48px;height:48px;border-radius:14px}.dch b{display:block;font-family:var(--px);font-weight:400;font-size:20px}
+.dch span{font-size:13px;color:#c9cdf5}.dch .btn{margin-left:auto}
+.dot-on{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ba55d;margin-right:6px;box-shadow:0 0 8px #3ba55d}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.news div{background:rgba(0,0,0,.25);border-radius:10px;padding:10px}.news small{color:#aab0e8;font-size:11px}.news p{margin:4px 0 0;font-size:13px;line-height:1.45}
+.motm{display:inline-block;margin-top:12px;color:#ffd23f;text-decoration:none;font-size:14px}.motm b{color:var(--c,#ffd23f)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -375,6 +465,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}dd.fn{word-break:break-all;fo
   <button class="menu" onclick="document.querySelector('.tabs').classList.toggle('open')">Menu</button>
   <div class="tabs" id="tabs"></div>
   <button class="snd" id="snd" aria-label="Sound">🔊</button>
+  <a class="acct" id="acct" href="#me">Log in</a>
 </div></nav>
 <div id="app"></div>
 <footer><img src="assets/logo.png" alt="">BMR Packs · updates automatically from the Discord · Not affiliated with Mojang or Microsoft.</footer>
@@ -389,15 +480,16 @@ const tabOf=id=>CFG.tabs.find(t=>t.id===id)||{name:'Pack',color:'#d9dde6'};
 let STATS={};
 const API=()=>(CFG.api||'').replace(/\/$/,'');
 let LIKED=new Set();try{LIKED=new Set(JSON.parse(localStorage.getItem('bmr_likes')||'[]'))}catch(e){}
-const dls=id=>(STATS[id]&&STATS[id].d)||0, lks=id=>(STATS[id]&&STATS[id].l)||0;
+let ALL=[],VERS={};const own=(id,k)=>(STATS[id]&&STATS[id][k])||0;
+const dls=id=>[id,...(VERS[id]||[]).map(o=>o.id)].reduce((s,i)=>s+own(i,'d'),0), lks=id=>[id,...(VERS[id]||[]).map(o=>o.id)].reduce((s,i)=>s+own(i,'l'),0);
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':String(n);
 async function loadStats(){if(!API())return;try{STATS=await (await fetch(API()+'/api/stats',{cache:'no-store'})).json()||{}}catch(e){}}
-function countDl(id){STATS[id]={...(STATS[id]||{}),d:dls(id)+1};refreshCounts(id);
+function countDl(id){STATS[id]={...(STATS[id]||{}),d:own(id,'d')+1};const mainId=(ALL.find(x=>x.id===id)||{}).old_of;if(mainId)refreshCounts(mainId);refreshCounts(id);
   if(API()){try{fetch(API()+'/api/dl/'+encodeURIComponent(id),{method:'POST',keepalive:true}).catch(()=>{})}catch(e){}}}
 function toggleLike(id){const on=!LIKED.has(id);on?LIKED.add(id):LIKED.delete(id);
   try{localStorage.setItem('bmr_likes',JSON.stringify([...LIKED]))}catch(e){}
-  STATS[id]={...(STATS[id]||{}),l:Math.max(0,lks(id)+(on?1:-1))};refreshCounts(id);
-  if(API())fetch(API()+'/api/like/'+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({on})}).catch(()=>{});}
+  STATS[id]={...(STATS[id]||{}),l:Math.max(0,own(id,'l')+(on?1:-1))};refreshCounts(id);
+  if(API())fetch(API()+'/api/like/'+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':'application/json',...AH()},body:JSON.stringify({on})}).catch(()=>{});}
 function refreshCounts(id){document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',LIKED.has(id));const n=b.querySelector('.n');if(n)n.textContent=fmt(lks(id))});
   document.querySelectorAll(`[data-dlc="${CSS.escape(id)}"]`).forEach(e=>e.textContent=fmt(dls(id)))}
 document.addEventListener('click',e=>{const l=e.target.closest('[data-like]');if(l){e.preventDefault();toggleLike(l.dataset.like);return}
@@ -413,13 +505,13 @@ const tryBtn=p=>`<button class="btn ghost try" data-file="${esc(p.file)}" data-n
 
 function card(p){
   const t=tabOf(p.tab), isNew=Date.now()-new Date(p.posted)<7*864e5;
-  const bg=p.shot||p.icon||'assets/favicon.png', link=`#pack/${encodeURIComponent(p.id)}`;
+  const bg=p.shot||p.icon||'assets/favicon.png', link=`#pack/${encodeURIComponent(p.id)}`, sh=p.thumb||p.shot;
   const rr=rarity(p);
   return `<article class="card${rr?' r-'+rr.k:''}" data-id="${esc(p.id)}" style="--c:${t.color}">
-    <a class="banner" href="${link}" ${p.shot?`style="background-image:url('${esc(p.shot)}')"`:''}>
+    <a class="banner" href="${link}" ${sh?`style="background-image:url('${esc(sh)}')"`:''}>
       ${p.shot?'':`<div class="blur" style="background-image:url('${esc(bg)}')"></div><img class="bigicon" src="${esc(p.icon||'assets/favicon.png')}" alt="" loading="lazy">`}
       ${p.shot&&p.icon?`<img class="drop" src="${esc(p.icon)}" alt="">`:''}${rr?`<span class="rar" style="--rc:${rr.col}">${rr.name}</span>`:''}
-      <span class="badge">${esc(t.name)}</span>${isNew?'<span class="new">NEW</span>':''}${p.stars?`<span class="star">⭐ ${p.stars}</span>`:''}
+      <span class="badge">${esc(t.name)}</span>${isNew?'<span class="new">NEW</span>':''}${p.stars?`<span class="star">⭐ ${p.stars}</span>`:''}${p.check&&p.check.errors&&p.check.errors.length?'<span class="warnb" title="The pack check found problems">⚠</span>':''}
     </a>
     <div class="body">
       <a class="title" href="${link}">${p.shot&&p.icon?`<img src="${esc(p.icon)}" alt="">`:''}<div><b>${esc(p.name)}</b>${p.version?`<small>v${esc(p.version)}</small>`:''}</div></a>
@@ -453,6 +545,7 @@ function home(){
     <div class="ticker"><div>${Array(2).fill(CFG.tabs.map(t=>`<span style="--c:${t.color}">✦ <b>${esc(t.name)}</b> ${PACKS.filter(p=>p.tab===t.id).length} packs</span>`).join('')+'<span>✦ new packs drop straight from the Discord</span>').join('')}</div></div>
     <div class="wrap">
       ${f?featuredBox(f):''}
+      ${API()?'<section class="dcbox rv" id="dcbox"><p class="muted">Loading Discord…</p></section>':''}
       <h2 class="rv">Pack makers</h2>
       <div class="makers rv">${CFG.tabs.map(t=>{const n=PACKS.filter(p=>p.tab===t.id).length,av=makerAvatar(t);
         return `<a class="maker" href="#maker/${t.id}" style="--c:${t.color}">${av?`<img class="av" src="${esc(av)}" alt="" loading="lazy">`:''}<div class="n">${esc(t.name)}</div>
@@ -517,6 +610,8 @@ function details(p){
         ${shots.length>1||(p.before&&shots.length)?`<div class="thumbs">${shots.map((s,i)=>`<img src="${esc(s)}" data-g="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
         ${p.description||p.note?`<div class="box"><h3>About</h3>${p.description?`<p>${esc(p.description)}</p>`:''}${p.note&&p.note!==p.description?`<p class="muted">${esc(p.note)}</p>`:''}</div>`:''}
         ${inside.length?`<div class="box"><h3>What's inside</h3><div class="inside">${inside.map(([k,v])=>`<div><span>${INSIDE_ICON[k]||'📦'}</span><b>${esc(k)}</b><small>${v} file${v==1?'':'s'}</small></div>`).join('')}</div></div>`:''}
+        ${versionsBox(p)}
+        ${checkBox(p)}
       </div>
       <aside class="dside">
         <div class="box act">${dlBtn(p,'big')}${tryBtn(p)}
@@ -563,24 +658,240 @@ function maker(t){
 function route(){
   const h=decodeURIComponent(location.hash.slice(1)||'home');
   const [kind,arg]=h.includes('/')?[h.split('/')[0],h.slice(h.indexOf('/')+1)]:[h,''];
+  if(kind==='pack'){const o=ALL.find(p=>p.id===arg&&p.old_of);if(o){location.replace('#pack/'+encodeURIComponent(o.old_of));return}}
   const t=CFG.tabs.find(x=>x.id===kind), mk=kind==='maker'&&CFG.tabs.find(x=>x.id===arg), pk=kind==='pack'&&PACKS.find(p=>p.id===arg);
+  const extra=[['top','🏆','Top'],['requests','💡','Requests'],['stats','📊','Stats']];
   const cur=t||mk||(pk&&tabOf(pk.tab));
-  document.getElementById('tabs').innerHTML=`<a class="tab ${!cur?'on':''}" href="#home">Home</a>`+
+  document.getElementById('tabs').innerHTML=`<a class="tab ${!cur&&!['stats','top','requests','me'].includes(kind)?'on':''}" href="#home">Home</a>`+
     CFG.tabs.map(x=>`<a class="tab ${cur&&cur.id===x.id?'on':''}" href="#${x.id}" style="--c:${x.color}"><span class="dot"></span>${esc(x.name)}</a>`).join('')+
+    (API()?extra.map(([id,ic,n])=>`<a class="tab ex ${kind===id?'on':''}" href="#${id}" title="${n}">${ic}<span>${n}</span></a>`).join(''):'')+
     (CFG.discord_invite?`<a class="tab" href="${esc(CFG.discord_invite)}" target="_blank" rel="noopener">Discord</a>`:'');
   document.querySelector('.tabs').classList.remove('open');
   const app=document.getElementById('app');
   if(t){TAGF='';app.innerHTML=page(t);fill(t);document.getElementById('q').oninput=()=>fill(t);document.getElementById('sort').onchange=()=>fill(t);document.title=`${t.name} · ${CFG.site_name}`}
   else if(pk){app.innerHTML=details(pk);wireDetails(pk);document.title=`${pk.name} · ${CFG.site_name}`}
   else if(mk){app.innerHTML=maker(mk);document.title=`${mk.name} · ${CFG.site_name}`}
+  else if(kind==='stats'){app.innerHTML=statsPage();fillStats();document.title=`Stats · ${CFG.site_name}`}
+  else if(kind==='top'){app.innerHTML=topPage();fillTop();document.title=`Leaderboard · ${CFG.site_name}`}
+  else if(kind==='requests'){app.innerHTML=reqPage();fillReq();document.title=`Requests · ${CFG.site_name}`}
+  else if(kind==='me'){app.innerHTML=mePage();wireMe();document.title=`Profile · ${CFG.site_name}`}
   else if(kind==='pack'){app.innerHTML=`<div class="wrap"><div class="empty"><b>Pack not found</b>It may have been removed from the Discord. <a href="#home">Back home</a></div></div>`}
   else{app.innerHTML=home();document.title=CFG.site_name}
   window.setWorld&&setWorld(themeOf(cur));
   if(t)seenTab(t.id);
+  fillDiscord();
   const hc=document.getElementById('hero3d');if(hc){const f=featured();if(window.heroPlayer)heroPlayer(hc,f);else window.__heroPending=[hc,f]}
   window.scrollTo({top:0});
   fxAfterRender();
 }
+/*V5*/
+/* ================= v5: versions, accounts, streaks, requests, leaderboard, stats, Discord box ================= */
+let ME=null,TOK='';try{TOK=localStorage.getItem('bmr_tok')||''}catch(e){}
+const AH=()=>TOK?{Authorization:'Bearer '+TOK}:{};
+async function apiCall(path,opts={}){const r=await fetch(API()+path,{...opts,headers:{'Content-Type':'application/json',...AH(),...(opts.headers||{})}});
+  let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('Error '+r.status));return j}
+function note(msg){const t=document.createElement('div');t.className='toast note';t.innerHTML=`<div class="ti">💬</div><div><span>${esc(msg)}</span></div>`;
+  (document.getElementById('toasts')||document.body).appendChild(t);setTimeout(()=>t.classList.add('out'),3800);setTimeout(()=>t.remove(),4400)}
+const badge=s=>s>=30?'👑':s>=14?'💎':s>=7?'⭐':s>=3?'🔥':'';
+const badgeHtml=s=>badge(s)?`<span class="bdg" title="${s}-day login streak">${badge(s)}<small>${s}</small></span>`:'';
+const NEXT_BADGE=s=>s<3?[3,'🔥']:s<7?[7,'⭐']:s<14?[14,'💎']:s<30?[30,'👑']:null;
+
+/* --- Discord login (no password ever touches this site; Discord sends a one-time token back) --- */
+function loginUrl(){const st=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  try{sessionStorage.setItem('bmr_st',st);sessionStorage.setItem('bmr_back',location.hash&&!/token|error/.test(location.hash)?location.hash:'#me')}catch(e){}
+  return `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(CFG.discord_client_id||'')}&response_type=token&redirect_uri=${encodeURIComponent(location.origin+'/')}&scope=identify&state=${st}&prompt=none`}
+async function finishLogin(){const h=location.hash;
+  if(/^#error=/.test(h)){history.replaceState(null,'',location.pathname+'#me');note('Login was cancelled');return}
+  if(!h.includes('access_token='))return;
+  const q=new URLSearchParams(h.slice(1));let st='',back='#me';try{st=sessionStorage.getItem('bmr_st');back=sessionStorage.getItem('bmr_back')||'#me'}catch(e){}
+  history.replaceState(null,'',location.pathname+back);
+  if(!q.get('state')||q.get('state')!==st){note('Login failed, please try again');return}
+  try{const r=await apiCall('/api/login',{method:'POST',body:JSON.stringify({access_token:q.get('access_token')})});TOK=r.token;try{localStorage.setItem('bmr_tok',TOK)}catch(e){}
+    note('Logged in as '+r.user.name)}catch(e){note('Login failed: '+e.message)}}
+async function loadMe(){if(!TOK||!API())return;
+  try{ME=await apiCall('/api/me');
+    const local=[...LIKED].filter(id=>!ME.likes.includes(id));LIKED=new Set([...ME.likes,...local]);
+    local.forEach(id=>apiCall('/api/like/'+encodeURIComponent(id),{method:'POST',body:JSON.stringify({on:true})}).catch(()=>{}));
+    const sv=ME.user.adv||{},up={};Object.keys(GOT).forEach(k=>{if(!sv[k])up[k]=1});Object.keys(sv).forEach(k=>GOT[k]=1);
+    try{localStorage.setItem('bmr_adv',JSON.stringify(GOT))}catch(e){}
+    if(Object.keys(up).length)apiCall('/api/me',{method:'POST',body:JSON.stringify({adv:up})}).catch(()=>{});
+  }catch(e){if(/not logged/i.test(e.message)){TOK='';ME=null;try{localStorage.removeItem('bmr_tok')}catch(e){}}}
+  acctBtn()}
+function acctBtn(){const a=document.getElementById('acct');if(!a)return;
+  a.innerHTML=ME?`<img src="${esc(ME.user.avatar)}" alt="">${badgeHtml(ME.user.streak)}`:'Log in';a.title=ME?ME.user.name:'Log in with Discord'}
+async function logout(){try{await apiCall('/api/logout',{method:'POST'})}catch(e){}TOK='';ME=null;try{localStorage.removeItem('bmr_tok')}catch(e){}acctBtn();route()}
+
+/* --- settings people try (for the makers' stats) --- */
+const evT={};window.trackSetting=(id,k)=>{if(!API()||!validPid(id))return;clearTimeout(evT[id]);evT[id]=setTimeout(()=>fetch(API()+'/api/ev/'+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k})}).catch(()=>{}),1500)};
+const validPid=id=>/^[0-9]{5,25}-[0-9]{5,25}$/.test(id);
+
+/* --- pack page boxes: pack check + versions/changelog --- */
+function checkBox(p){const c=p.check;if(!c)return'';const e=c.errors||[],w=c.warnings||[];
+  const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+  if(!e.length&&!w.length)return`<div class="box chk ok"><h3>✅ Pack check passed</h3><p class="muted">The bot checked this pack when it was posted: valid manifest, all JSON files load and every texture it uses is there.</p></div>`;
+  return`<div class="box chk ${e.length?'bad':'warn'}"><h3>${e.length?'⚠️':'🟡'} Pack check: ${e.length} problem${e.length==1?'':'s'}, ${w.length} tip${w.length==1?'':'s'}</h3>
+    <p class="muted">${e.length?'The pack might not work fully in Minecraft. The maker has been told in Discord.':'Small things that are good to fix, the pack should still work.'}</p>
+    <details${e.length<=3?' open':''}><summary>Show details</summary><ul>${e.map(x=>`<li class="e">${md(x)}</li>`).join('')}${w.map(x=>`<li class="w">${md(x)}</li>`).join('')}</ul></details></div>`}
+function versionsBox(p){const olds=VERS[p.id]||[];if(!olds.length&&!p.changes)return'';const c=p.changes;
+  const sym={'+':'add','~':'chg','-':'del'};
+  return`<div class="box vers"><h3>📜 Versions & changelog</h3>
+    <div class="vrow cur"><div><b>v${esc(p.version||'?')}</b> <span class="pill">latest</span><small>${ago(p.posted)}</small></div>${dlBtn(p,'mini')}</div>
+    ${c?`<div class="chg"><span class="add">+${c.added} added</span><span class="chg2">~${c.changed} changed</span><span class="del">−${c.removed} removed</span><small>compared to v${esc(p.prev_version||'?')}</small></div>
+      ${p.note?`<p class="vnote">${esc(p.note)}</p>`:''}
+      ${c.files&&c.files.length?`<details><summary>Changed files</summary><ul class="files">${c.files.map(([k,f])=>`<li class="${sym[k]}">${k==='-'?'−':k} ${esc(f)}</li>`).join('')}</ul></details>`:''}`:''}
+    ${olds.map(o=>`<div class="vrow"><div><b>v${esc(o.version||'?')}</b><small>${new Date(o.posted).toLocaleDateString()} · ${size(o.size)}</small>${o.note?`<span class="vn">${esc(o.note.slice(0,120))}</span>`:''}</div>
+      <a class="btn ghost mini" href="${esc(o.file)}" download="${esc(o.filename)}" data-dl="${esc(o.id)}">⬇ v${esc(o.version||'old')}</a></div>`).join('')}
+  </div>`}
+
+/* --- simple charts (SVG / HTML), hover tooltips --- */
+function lineChart(series,labels){const W=760,H=240,L=36,R=90,T=12,B=26,max=Math.max(1,...series.flatMap(s=>s.values));
+  const nice=Math.pow(10,Math.floor(Math.log10(max))),top=Math.ceil(max/nice)*nice||1;
+  const x=i=>L+(W-L-R)*(labels.length<2?0:i/(labels.length-1)),y=v=>T+(H-T-B)*(1-v/top);
+  const ticks=[0,.25,.5,.75,1].map(f=>Math.round(top*f));
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="lc" role="img" aria-label="Downloads per day">`;
+  ticks.forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${L-6}" y="${y(v)+4}" class="ax" text-anchor="end">${fmt(v)}</text>`);
+  labels.forEach((l,i)=>{if(i%Math.ceil(labels.length/7)===0||i===labels.length-1)s+=`<text x="${x(i)}" y="${H-6}" class="ax" text-anchor="middle">${l.slice(5).replace('-','/')}</text>`});
+  const lab=series.map(se=>({se,lv:se.values[se.values.length-1],ly:y(se.values[se.values.length-1])+4})).sort((a,b)=>a.ly-b.ly);
+  for(let i=1;i<lab.length;i++)if(lab[i].ly-lab[i-1].ly<14)lab[i].ly=lab[i-1].ly+14;
+  series.forEach(se=>{s+=`<path d="${se.values.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round"/>`});
+  lab.forEach(l=>{s+=`<rect x="${W-R+2}" y="${l.ly-6}" width="4" height="4" rx="1" fill="${l.se.color}"/><text x="${W-R+9}" y="${l.ly}" class="dl">${esc(l.se.name)} ${fmt(l.lv)}</text>`});
+  s+=`<line class="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" visibility="hidden"/><rect class="hit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg>`;
+  return{html:`<div class="lcw">${s}<div class="ctip" hidden></div></div>`,wire(el){const svg=el.querySelector('svg'),tip=el.querySelector('.ctip'),xh=svg.querySelector('.xh');
+    svg.querySelector('.hit').onmousemove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(labels.length-1,Math.round((px-L)/((W-L-R)/Math.max(1,labels.length-1)))));
+      xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('visibility','visible');tip.hidden=false;
+      tip.innerHTML=`<b>${labels[i]}</b>`+series.map(se=>`<div><i style="background:${se.color}"></i>${esc(se.name)}<span>${se.values[i]}</span></div>`).join('');
+      tip.style.left=Math.min(r.width-170,Math.max(0,(x(i)/W)*r.width+12))+'px'};
+    svg.querySelector('.hit').onmouseleave=()=>{tip.hidden=true;xh.setAttribute('visibility','hidden')}}}}
+function bars(rows,unit){const max=Math.max(1,...rows.map(r=>r.value));
+  return rows.length?`<div class="bars">${rows.map(r=>`<div class="bar" title="${esc(r.label)}: ${r.value} ${unit}"><span class="bl">${r.link?`<a href="${r.link}">${esc(r.label)}</a>`:esc(r.label)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</span>
+    <span class="bt"><i style="width:${Math.max(2,r.value/max*100)}%;background:${r.color||'var(--c,#c9d1e0)'}"></i></span><b>${fmt(r.value)}</b></div>`).join('')}</div>`:`<p class="muted">Nothing yet.</p>`}
+
+/* --- stats dashboard --- */
+let SDAYS=30,SMAKER='all';
+function statsPage(){document.documentElement.style.setProperty('--accent','#d9dde6');
+  return`<div class="wrap"><div class="pagehead"><h1 style="--c:#d9dde6">📊 Stats</h1><p>Downloads per day, the most popular packs and the settings people try the most.</p></div>
+  <div class="filt"><div class="chips" id="smk">${[{id:'all',name:'All makers',color:'#d9dde6'},...CFG.tabs].map(t=>`<button class="chip ${SMAKER===t.id?'on':''}" data-mk="${t.id}" style="--c:${t.color}">${esc(t.name)}</button>`).join('')}</div>
+   <div class="chips" id="sdays">${[7,30,90].map(d=>`<button class="chip ${SDAYS===d?'on':''}" data-d="${d}">${d} days</button>`).join('')}</div></div>
+  <div id="sbody"><p class="muted">Loading stats…</p></div></div>`}
+async function fillStats(){const box=document.getElementById('sbody');if(!box)return;
+  if(!API()){box.innerHTML='<p class="muted">Stats are not connected.</p>';return}
+  let daily=[],sets=[];try{[daily,sets]=await Promise.all([apiCall('/api/daily?days='+SDAYS),apiCall('/api/settings')])}catch(e){box.innerHTML='<p class="muted">Could not load stats right now.</p>';return}
+  if(!document.getElementById('sbody'))return;
+  const tabOfId={};ALL.forEach(p=>tabOfId[p.id]=p.old_of?(ALL.find(x=>x.id===p.old_of)||p).tab:p.tab);
+  const mainOf=id=>{const p=ALL.find(x=>x.id===id);return p&&p.old_of?p.old_of:id};
+  const keep=id=>SMAKER==='all'||tabOfId[id]===SMAKER;
+  const days=[...Array(SDAYS)].map((_,i)=>new Date(Date.now()-(SDAYS-1-i)*864e5).toISOString().slice(0,10));
+  const tabs=SMAKER==='all'?CFG.tabs:CFG.tabs.filter(t=>t.id===SMAKER);
+  const series=tabs.map(t=>({name:t.name,color:t.color,values:days.map(d=>daily.filter(r=>r.day===d&&tabOfId[r.pack]===t.id).reduce((s,r)=>s+r.n,0))}));
+  const per={};daily.filter(r=>keep(r.pack)).forEach(r=>{const m=mainOf(r.pack);per[m]=(per[m]||0)+r.n});
+  const inRange=Object.values(per).reduce((s,n)=>s+n,0);
+  const packs=PACKS.filter(p=>keep(p.id));
+  const allTime=packs.reduce((s,p)=>s+dls(p.id),0),likes=packs.reduce((s,p)=>s+lks(p.id),0);
+  const top=Object.entries(per).map(([id,n])=>({p:PACKS.find(x=>x.id===id),n})).filter(x=>x.p).sort((a,b)=>b.n-a.n).slice(0,8)
+    .map(({p,n})=>({label:p.name,sub:tabOf(p.tab).name,value:n,color:tabOf(p.tab).color,link:'#pack/'+encodeURIComponent(p.id)}));
+  const st=sets.filter(r=>keep(r.pack)).map(r=>{const p=PACKS.find(x=>x.id===mainOf(r.pack));return p?{label:r.k,sub:p.name,value:r.n,color:tabOf(p.tab).color,link:'#pack/'+encodeURIComponent(p.id)}:null}).filter(Boolean).slice(0,8);
+  const lc=lineChart(series,days);
+  box.innerHTML=`<div class="tiles"><div class="tile"><span>Downloads, last ${SDAYS} days</span><b>${fmt(inRange)}</b></div><div class="tile"><span>Downloads, all time</span><b>${fmt(allTime)}</b></div>
+    <div class="tile"><span>Likes</span><b>${fmt(likes)}</b></div><div class="tile"><span>Packs</span><b>${packs.length}</b></div></div>
+    <div class="box"><h3>Downloads per day</h3>${lc.html}
+      <details class="tbl"><summary>Show as table</summary><table><tr><th>Day</th>${series.map(s=>`<th>${esc(s.name)}</th>`).join('')}</tr>${days.slice().reverse().map((d,i)=>`<tr><td>${d}</td>${series.map(s=>`<td>${s.values[days.length-1-i]}</td>`).join('')}</tr>`).join('')}</table></details></div>
+    <div class="two"><div class="box"><h3>Most downloaded packs <small>last ${SDAYS} days</small></h3>${bars(top,'downloads')}</div>
+    <div class="box"><h3>Most tried settings <small>in the previews</small></h3>${bars(st,'people')}</div></div>`;
+  lc.wire(box.querySelector('.lcw'))}
+
+/* --- maker leaderboard (this month) --- */
+let LBM=new Date().toISOString().slice(0,7);
+function topPage(){document.documentElement.style.setProperty('--accent','#ffd23f');
+  return`<div class="wrap"><div class="pagehead"><h1 style="--c:#ffd23f">🏆 Leaderboard</h1><p>Makers ranked by downloads + likes this month (a like counts as 5 downloads).</p></div>
+  <div class="filt"><div class="chips"><button class="chip" id="lbp">◀</button><span class="lbm" id="lbm"></span><button class="chip" id="lbn">▶</button></div></div><div id="lbbody"><p class="muted">Loading…</p></div></div>`}
+async function lbData(mo){const d=await apiCall('/api/leaderboard?month='+mo);const mainOf=id=>{const p=ALL.find(x=>x.id===id);return p&&p.old_of?p.old_of:id};
+  const per={};const add=(id,k,n)=>{const m=mainOf(id);(per[m]||={d:0,l:0})[k]+=n};Object.entries(d.dl).forEach(([id,n])=>add(id,'d',n));Object.entries(d.likes).forEach(([id,n])=>add(id,'l',n));
+  const mk=CFG.tabs.map(t=>{const ps=PACKS.filter(p=>p.tab===t.id);const D=ps.reduce((s,p)=>s+(per[p.id]?.d||0),0),Lk=ps.reduce((s,p)=>s+(per[p.id]?.l||0),0);return{t,D,L:Lk,score:D+Lk*5}}).sort((a,b)=>b.score-a.score);
+  const pk=PACKS.map(p=>({p,D:per[p.id]?.d||0,L:per[p.id]?.l||0})).map(x=>({...x,score:x.D+x.L*5})).filter(x=>x.score).sort((a,b)=>b.score-a.score);return{mk,pk}}
+async function fillTop(){const b=document.getElementById('lbbody');if(!b)return;document.getElementById('lbm').textContent=new Date(LBM+'-15').toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  document.getElementById('lbn').disabled=LBM>=new Date().toISOString().slice(0,7);
+  let r;try{r=await lbData(LBM)}catch(e){b.innerHTML='<p class="muted">Could not load the leaderboard.</p>';return}
+  const pod=r.mk.slice(0,3),medal=['👑','🥈','🥉'];
+  b.innerHTML=`<div class="podium">${[1,0,2].filter(i=>pod[i]).map(i=>{const x=pod[i],av=makerAvatar(x.t);return`<a class="pod p${i}" href="#maker/${x.t.id}" style="--c:${x.t.color}">
+     <div class="crown">${x.score?medal[i]:''}</div>${av?`<img src="${esc(av)}" alt="">`:`<div class="ph">${esc(x.t.name[0])}</div>`}<b>${esc(x.t.name)}</b><span>${fmt(x.score)} pts</span><div class="step">#${i+1}</div></a>`}).join('')}</div>
+   <div class="two"><div class="box"><h3>Makers</h3><table class="lb"><tr><th>#</th><th>Maker</th><th>⬇</th><th>❤</th><th>Points</th></tr>
+     ${r.mk.map((x,i)=>`<tr><td>${i===0&&x.score?'👑':i+1}</td><td><a href="#maker/${x.t.id}" style="color:${x.t.color}">${esc(x.t.name)}</a></td><td>${x.D}</td><td>${x.L}</td><td><b>${x.score}</b></td></tr>`).join('')}</table></div>
+   <div class="box"><h3>Packs of the month</h3>${bars(r.pk.slice(0,8).map(x=>({label:x.p.name,sub:tabOf(x.p.tab).name,value:x.score,color:tabOf(x.p.tab).color,link:'#pack/'+encodeURIComponent(x.p.id)})),'points')}</div></div>`}
+
+/* --- pack requests board --- */
+let RQS='top';
+function reqPage(){document.documentElement.style.setProperty('--accent','#5fe3ff');
+  return`<div class="wrap"><div class="pagehead"><h1 style="--c:#5fe3ff">💡 Pack requests</h1><p>Ask for a pack and vote for ideas you like. Makers see what people want most.</p></div>
+  ${ME?`<form class="box rqform" id="rqf"><textarea id="rqt" maxlength="200" placeholder="What pack do you want? e.g. a blue glint pack with 5 shades" required></textarea>
+    <div class="row"><select id="rqtab"><option value="">Any maker</option>${CFG.tabs.map(t=>`<option value="${t.id}">For ${esc(t.name)}</option>`).join('')}</select><span class="cnt" id="rqc">0/200</span><button class="btn">Post request</button></div></form>`
+   :`<div class="box rqform"><p>Log in with Discord to post requests and vote.</p>${loginBtn()}</div>`}
+  <div class="filt"><div class="chips" id="rqs">${[['top','🔥 Top'],['new','🆕 New'],['done','✅ Done']].map(([k,l])=>`<button class="chip ${RQS===k?'on':''}" data-rq="${k}">${l}</button>`).join('')}</div></div>
+  <div id="rqlist"><p class="muted">Loading…</p></div></div>`}
+async function fillReq(){const el=document.getElementById('rqlist');if(!el)return;let rows=[];
+  try{rows=await apiCall('/api/requests')}catch(e){el.innerHTML='<p class="muted">Could not load requests.</p>';return}
+  rows=RQS==='done'?rows.filter(r=>r.status==='done'):rows.filter(r=>r.status!=='done');if(RQS==='new')rows.sort((a,b)=>b.id-a.id);
+  const isMk=ME&&ME.maker;
+  el.innerHTML=rows.length?rows.map(r=>{const t=CFG.tabs.find(x=>x.id===r.tab),pk=r.pack&&PACKS.find(p=>p.id===r.pack);return`<div class="rq ${r.status}">
+    <button class="vote ${r.mine?'on':''}" data-vote="${r.id}" ${!ME?'title="Log in to vote"':''}>▲<b>${r.votes}</b></button>
+    <div class="rqb"><p>${esc(r.text)}</p><div class="meta">${r.avatar?`<img src="${esc(r.avatar)}" alt="">`:''}<span>${esc(r.name||'someone')}</span>${badgeHtml(r.streak)}<i>•</i><span>${ago(r.created)}</span>
+      ${t?`<i>•</i><span style="color:${t.color}">for ${esc(t.name)}</span>`:''}${r.status==='done'?`<i>•</i><span class="done">✅ Made${pk?`: <a href="#pack/${encodeURIComponent(pk.id)}">${esc(pk.name)}</a>`:''}</span>`:''}</div></div>
+    <div class="rqa">${isMk&&r.status!=='done'?`<button class="chip" data-done="${r.id}">✅ Mark made</button>`:''}${ME&&(ME.user.id===r.uid||isMk)?`<button class="chip" data-del="${r.id}" title="Delete">🗑</button>`:''}</div></div>`}).join('')
+   :`<div class="empty"><b>${RQS==='done'?'Nothing made yet':'No requests yet'}</b>${RQS==='done'?'Requests marked as made show up here.':'Be the first to ask for a pack!'}</div>`}
+function loginBtn(){return CFG.discord_client_id?`<a class="btn discord" href="${loginUrl()}">Log in with Discord</a>`:`<p class="muted">Login is not set up yet.</p>`}
+
+/* --- player profile --- */
+function mePage(){document.documentElement.style.setProperty('--accent','#5865F2');
+  if(!ME)return`<div class="wrap"><div class="prof"><div class="pav ph">?</div><div><h1 style="--c:#d9dde6">Your profile</h1>
+    <p>Log in with Discord to save your liked packs and advancements on every device, keep a daily login streak and show your Minecraft skin.</p>${loginBtn()}
+    <p class="muted small">We only see your Discord name and avatar. No email, no password, no messages.</p></div></div></div>`;
+  const u=ME.user,nb=NEXT_BADGE(u.streak),liked=PACKS.filter(p=>LIKED.has(p.id));
+  return`<div class="wrap" style="--c:#5865F2"><div class="prof"><img class="pav" src="${esc(u.avatar)}" alt=""><div><h1>${esc(u.name)} ${badgeHtml(u.streak)}</h1>
+    <p>${u.streak?`🔥 <b>${u.streak}-day</b> login streak (best ${u.best})`:''}${nb?` · ${nb[0]-u.streak} more day${nb[0]-u.streak==1?'':'s'} for ${nb[1]}`:' · max badge 👑'}${ME.maker?' · 🎨 Pack maker':''}</p>
+    <div class="pstats"><div><b>${liked.length}</b><span>Liked</span></div><div><b>${Object.keys(GOT).length}/${Object.keys(ADV).length}</b><span>Advancements</span></div><div><b>${u.best}</b><span>Best streak</span></div></div>
+    <button class="btn ghost" id="logout">Log out</button></div></div>
+    <div class="two"><div class="box"><h3>Your Minecraft skin</h3><div class="skinrow"><div class="st-stage skinst"><canvas id="meskin"></canvas><span class="st-hint">drag to spin</span></div>
+      <form id="mcf"><label>Minecraft name<input id="mcn" maxlength="32" value="${esc(u.mc)}" placeholder="Your username"></label>
+      <label>Edition<select id="mce"><option value="java" ${u.ed!=='bedrock'?'selected':''}>Java</option><option value="bedrock" ${u.ed==='bedrock'?'selected':''}>Bedrock</option></select></label>
+      <button class="btn">Save</button><p class="muted small">Your skin is also used in "Try on".</p></form></div></div>
+    <div class="box"><h3>Badges</h3><div class="badges">${[[3,'🔥','3 days'],[7,'⭐','1 week'],[14,'💎','2 weeks'],[30,'👑','30 days']].map(([n,b,l])=>`<div class="${u.best>=n?'got':''}"><span>${b}</span><small>${l}</small></div>`).join('')}</div>
+      <p class="muted small">Visit the site every day to keep your streak. Your badge shows next to your name on requests.</p></div></div>
+    <h2>Advancements</h2><div class="advs">${Object.entries(ADV).map(([k,[ic,n,d]])=>`<div class="adv ${GOT[k]?'got':''}"><span>${ic}</span><b>${n}</b><small>${d}</small></div>`).join('')}</div>
+    <h2>Liked packs</h2>${grid(liked,'Tap ❤ on a pack to save it here.')}</div>`}
+async function skinUrl(name,ed){if(!name)return'';
+  if(ed!=='bedrock')return'https://mc-heads.net/skin/'+encodeURIComponent(name);
+  const x=await (await fetch('https://api.geysermc.org/v2/xbox/xuid/'+encodeURIComponent(name))).json();if(!x.xuid)return'';
+  const s=await (await fetch('https://api.geysermc.org/v2/skin/'+x.xuid)).json();return s.texture_id?'https://textures.minecraft.net/texture/'+s.texture_id:''}
+async function wireMe(){const lo=document.getElementById('logout');if(lo)lo.onclick=logout;
+  const f=document.getElementById('mcf'),cv=document.getElementById('meskin');if(!f)return;
+  const show=async()=>{let u='';try{u=await skinUrl(ME.user.mc,ME.user.ed)}catch(e){}if(window.heroPlayer)heroPlayer(cv,null,u);else window.__heroPending=[cv,null,u]};show();
+  f.onsubmit=async e=>{e.preventDefault();try{const r=await apiCall('/api/me',{method:'POST',body:JSON.stringify({mc:document.getElementById('mcn').value.trim(),ed:document.getElementById('mce').value})});ME.user=r.user;note('Saved');show()}catch(err){note(err.message)}}}
+
+/* --- live Discord box on the home page --- */
+async function fillDiscord(){const el=document.getElementById('dcbox');if(!el||!API())return;let d;try{d=await apiCall('/api/discord')}catch(e){el.remove();return}
+  if(!d.name){el.remove();return}
+  let lb=null;try{lb=(await lbData(new Date().toISOString().slice(0,7))).mk[0]}catch(e){}
+  el.innerHTML=`<div class="dch">${d.icon?`<img src="${esc(d.icon)}" alt="">`:''}<div><b>${esc(d.name)}</b><span><i class="dot-on"></i>${d.online} online · ${d.members} members</span></div>
+    ${CFG.discord_invite?`<a class="btn discord" href="${esc(CFG.discord_invite)}" target="_blank" rel="noopener">Join</a>`:''}</div>
+    ${d.news&&d.news.length?`<div class="news">${d.news.slice(0,3).map(n=>`<div><small>${esc(n.author)} · ${ago(n.ts)}</small><p>${esc(n.text)}</p></div>`).join('')}</div>`:''}
+    ${lb&&lb.score?`<a class="motm" href="#top" style="--c:${lb.t.color}">👑 Maker of the month: <b>${esc(lb.t.name)}</b> · ${fmt(lb.score)} pts</a>`:`<a class="motm" href="#top">🏆 See the monthly leaderboard</a>`}`}
+
+document.addEventListener('click',async e=>{
+  const mk=e.target.closest('[data-mk]');if(mk){SMAKER=mk.dataset.mk;document.querySelectorAll('#smk .chip').forEach(c=>c.classList.toggle('on',c===mk));fillStats();return}
+  const dd=e.target.closest('[data-d]');if(dd){SDAYS=+dd.dataset.d;document.querySelectorAll('#sdays .chip').forEach(c=>c.classList.toggle('on',c===dd));fillStats();return}
+  if(e.target.closest('#lbp')||e.target.closest('#lbn')){const d=new Date(LBM+'-15');d.setMonth(d.getMonth()+(e.target.closest('#lbp')?-1:1));LBM=d.toISOString().slice(0,7);fillTop();return}
+  const rq=e.target.closest('[data-rq]');if(rq){RQS=rq.dataset.rq;document.querySelectorAll('#rqs .chip').forEach(c=>c.classList.toggle('on',c===rq));fillReq();return}
+  const v=e.target.closest('[data-vote]');if(v){if(!ME){location.href=loginUrl();return}const on=!v.classList.contains('on');v.classList.toggle('on',on);const b=v.querySelector('b');b.textContent=+b.textContent+(on?1:-1);
+    try{await apiCall(`/api/requests/${v.dataset.vote}/vote`,{method:'POST',body:JSON.stringify({on})})}catch(err){note(err.message)}return}
+  const dn=e.target.closest('[data-done]');if(dn){const mine=PACKS.filter(p=>p.author_id===ME.user.id);let pack='';
+    if(mine.length){const pick=prompt('Which pack fulfils this? Type its number:\n'+mine.map((p,i)=>`${i+1}. ${p.name}`).join('\n')+'\n(leave empty for none)');if(pick===null)return;pack=(mine[+pick-1]||{}).id||''}
+    try{await apiCall(`/api/requests/${dn.dataset.done}/status`,{method:'POST',body:JSON.stringify({status:'done',pack})});fillReq()}catch(err){note(err.message)}return}
+  const dl=e.target.closest('[data-del]');if(dl){if(!confirm('Delete this request?'))return;try{await apiCall(`/api/requests/${dl.dataset.del}/status`,{method:'POST',body:JSON.stringify({status:'deleted'})});fillReq()}catch(err){note(err.message)}return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='rqt'){const c=document.getElementById('rqc');if(c)c.textContent=e.target.value.length+'/200'}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='rqf')return;e.preventDefault();const t=document.getElementById('rqt');
+  try{await apiCall('/api/requests',{method:'POST',body:JSON.stringify({text:t.value,tab:document.getElementById('rqtab').value})});t.value='';RQS='new';route()}catch(err){note(err.message)}});
+
+window.meSkin=()=>ME&&ME.user.mc?skinUrl(ME.user.mc,ME.user.ed):Promise.resolve('');
 /*FX*/
 /* ---------- splash ---------- */
 function enter(){const sp=document.getElementById('splash');if(sp.classList.contains('out'))return;sp.classList.add('out');
@@ -744,6 +1055,7 @@ const ADV={dl:['⬇','Fresh Drip','Download your first pack'],like:['❤','Show 
   explore:['🧭','World Hopper','Visit every maker\'s world'],secret:['🤫','Secret Finder','Find a hidden secret'],night:['🌙','Night Owl','Visit the site at night']};
 let GOT={};try{GOT=JSON.parse(localStorage.getItem('bmr_adv')||'{}')}catch(e){}
 function adv(k){if(GOT[k]||!ADV[k])return;GOT[k]=1;try{localStorage.setItem('bmr_adv',JSON.stringify(GOT))}catch(e){}
+  if(ME)apiCall('/api/me',{method:'POST',body:JSON.stringify({adv:{[k]:1}})}).catch(()=>{});
   const [ic,name,desc]=ADV[k],t=document.createElement('div');t.className='toast';t.innerHTML=`<div class="ti">${ic}</div><div><b>Advancement Made!</b><span>${name}</span><small>${desc}</small></div>`;
   (document.getElementById('toasts')||document.body).appendChild(t);setTimeout(()=>SND.play('adv'),150);setTimeout(()=>t.classList.add('out'),4200);setTimeout(()=>t.remove(),4800)}
 function seenTab(id){let s={};try{s=JSON.parse(localStorage.getItem('bmr_tabs')||'{}')}catch(e){}s[id]=1;try{localStorage.setItem('bmr_tabs',JSON.stringify(s))}catch(e){}
@@ -829,17 +1141,19 @@ function fxAfterRender(){document.querySelectorAll('.rv:not(.in)').forEach(el=>i
   const t0l=Date.now();LD(15,'Reading the map…');
   try{CFG=await (await fetch('config.json',{cache:'no-store'})).json()}catch(e){}
   LD(45,'Loading packs…');
-  try{PACKS=await (await fetch('packs.json',{cache:'no-store'})).json()}catch(e){PACKS=[]}
-  PACKS.sort((a,b)=>new Date(b.posted)-new Date(a.posted));
+  try{ALL=await (await fetch('packs.json',{cache:'no-store'})).json()}catch(e){ALL=[]}
+  ALL.sort((a,b)=>new Date(b.posted)-new Date(a.posted));
+  PACKS=ALL.filter(p=>!p.old_of);VERS={};ALL.filter(p=>p.old_of).forEach(o=>(VERS[o.old_of]||=[]).push(o));
+  await finishLogin();
   const sm=document.getElementById('splashmakers'); if(sm) sm.innerHTML=CFG.tabs.filter(t=>t.id!=='creators').map(t=>`<span style="--c:${t.color}">${esc(t.name)}</span>`).join('<span style="--c:#555;text-shadow:none">·</span>');
   LD(75,'Placing blocks…');
   window.addEventListener('hashchange',route); route();
-  await loadStats();
+  await Promise.all([loadStats(),loadMe()]);
   LD(100,'Done!');
   setTimeout(()=>{const l=document.getElementById('loading');if(l){l.classList.add('out');setTimeout(()=>l.remove(),500)}},Math.max(250,700-(Date.now()-t0l)));
   setTimeout(()=>{if(WORLD.phase==='night')adv('night')},4000);
   const h=location.hash.slice(1);
-  if(!h||h==='home'||h.startsWith('maker/')){const y=scrollY;route();scrollTo({top:y})} else PACKS.forEach(p=>refreshCounts(p.id));
+  if(!h||h==='home'||h==='me'||h==='requests'||h.startsWith('maker/')){const y=scrollY;route();scrollTo({top:y})} else PACKS.forEach(p=>refreshCounts(p.id));
 })();
 </script>
 <!-- ===== Try-it-on 3D preview ===== -->
@@ -1305,7 +1619,8 @@ async function open(p) {
   $('to-title').textContent = p.name; flash('Opening pack…', 0);
   initScene(); resize();
   const base = await loadImg(defaultSkin().toDataURL());
-  const custom = S?.custom || null;
+  let custom = S?.custom || null;
+  if (!custom && window.meSkin) { try { const u = await window.meSkin(); if (u) { const im = await loadImg(u); custom = { img: im, slim: isSlim(im), label: 'Your skin' }; } } catch (e) { } }
   S = { skinImg: custom ? custom.img : base, defaultImg: base, slim: custom ? custom.slim : false, skinSel: custom ? 'custom' : '-1', custom, P: [], subs: [], sub: '', pack: { armorSets: {}, items: {}, skins: [], att: {}, geos: {}, files: new Map() }, armor: '', item: '', ench: false };
   await applyGlint(); fillSelects(); buildPlayer(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
   try {
@@ -1424,7 +1739,7 @@ window.openTryOn = open;
 
 /* ---------- 3D player on the home page, wearing the pack of the week ---------- */
 let heroRun = 0;
-async function heroPlayer(cv, pack) {
+async function heroPlayer(cv, pack, skin) {
   const run = ++heroRun;
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true });
   r.setPixelRatio(Math.min(2, devicePixelRatio));
@@ -1438,6 +1753,8 @@ async function heroPlayer(cv, pack) {
   const base = await loadImg(defaultSkin().toDataURL());
   const C = { root: grp, parts: {}, id: 0, pose: 'idle', s: { skinImg: base, slim: false, pack: { armorSets: {}, items: {}, skins: [], att: {}, geos: {}, files: new Map() }, armor: 'diamond_vanilla', item: 'diamond_sword', ench: true } };
   addDemo(C.s.pack);
+  if (skin !== undefined) { C.s.ench = false; C.s.armor = ''; C.s.item = ''; }
+  if (skin) { try { const im = await loadImg(skin); C.s.skinImg = im; C.s.slim = isSlim(im); C.s.ench = false; C.s.armor = ''; C.s.item = ''; } catch (e) { } }
   const fit = () => { const w = cv.clientWidth, h = cv.clientHeight; if (w && h) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
   fit(); new ResizeObserver(fit).observe(cv);
   if (!glintU.glint.value) await applyGlint(C.s.pack);
@@ -1525,10 +1842,11 @@ async function skyViewer(el, pack) {
   show.pre = i => { if (!cache.has(i)) cache.set(i, Promise.all(list[i].cube.map(imgFrom)).then(imgs => [1, 3, 4, 5, 2, 0].map(k => { const t = new THREE.Texture(imgs[k]); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.needsUpdate = true; if (k < 4) { t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; } return new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide }); }))); };
   range.max = list.length - 1; range.disabled = list.length < 2;
   el.querySelector('.sv-prev').disabled = el.querySelector('.sv-next').disabled = list.length < 2;
-  range.oninput = () => show(+range.value);
-  el.querySelector('.sv-prev').onclick = () => show((want - 1 + list.length) % list.length);
-  el.querySelector('.sv-next').onclick = () => show((want + 1) % list.length);
-  el.tabIndex = 0; el.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); show((want + 1) % list.length); } if (e.key === 'ArrowLeft') { e.preventDefault(); show((want - 1 + list.length) % list.length); } };
+  const go = i => { show(i); window.trackSetting && trackSetting(pack.id, list[i].name); };
+  range.oninput = () => go(+range.value);
+  el.querySelector('.sv-prev').onclick = () => go((want - 1 + list.length) % list.length);
+  el.querySelector('.sv-next').onclick = () => go((want + 1) % list.length);
+  el.tabIndex = 0; el.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); go((want + 1) % list.length); } if (e.key === 'ArrowLeft') { e.preventDefault(); go((want - 1 + list.length) % list.length); } };
   show(0);
 }
 window.skyViewer = skyViewer;
@@ -1601,16 +1919,17 @@ async function settingsViewer(el, pack) {
   }
   range.max = subs.length - 1; range.disabled = subs.length < 2;
   el.querySelector('.sv-prev').disabled = el.querySelector('.sv-next').disabled = subs.length < 2;
-  range.oninput = () => show(+range.value);
-  el.querySelector('.sv-prev').onclick = () => show((want - 1 + subs.length) % subs.length);
-  el.querySelector('.sv-next').onclick = () => show((want + 1) % subs.length);
+  const go = i => { show(i); window.trackSetting && trackSetting(pack.id, subs[i].name); };
+  range.oninput = () => go(+range.value);
+  el.querySelector('.sv-prev').onclick = () => go((want - 1 + subs.length) % subs.length);
+  el.querySelector('.sv-next').onclick = () => go((want + 1) % subs.length);
   const d = subs.findIndex(x => /normal|default/i.test(x.name));
   show(d > 0 ? d : 0);
 }
 window.settingsViewer = settingsViewer;
 if (window.__setPending) { const [e, p] = window.__setPending; window.__setPending = null; settingsViewer(e, p); }
 if (window.__skyPending) { const [e, p] = window.__skyPending; window.__skyPending = null; skyViewer(e, p); }
-if (window.__heroPending) { const [c, p] = window.__heroPending; window.__heroPending = null; heroPlayer(c, p); }
+if (window.__heroPending) { const [c, p, k] = window.__heroPending; window.__heroPending = null; heroPlayer(c, p, k); }
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.try');if(b&&window.openTryOn)window.openTryOn({file:b.dataset.file,name:b.dataset.name})});</script>
 </body>
