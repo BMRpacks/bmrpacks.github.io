@@ -8,6 +8,9 @@ Secrets:   DISCORD_TOKEN   - the bot token
 Variables: REMOVE_DELETED  - "true" = remove a pack when its Discord message is deleted
 Channels for each tab are set in site/config.json.
 
+Also checks every new pack for problems (broken JSON, missing textures, bad UUIDs) and replies
+in the channel, links new versions of the same pack (changelog), and shrinks pictures to .webp.
+
 Per pack it stores: all screenshots, a "before" screenshot for the compare slider,
 tags (#hashtags in the message + what the pack changes), what's inside, the number of
 star reactions (pack of the week) and the poster's avatar.
@@ -249,6 +252,288 @@ def announce(p):
         print("announce failed:", e)
 
 
+# ---------- pack checker ----------
+UUID_RE = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+_VANILLA = None
+
+
+def vanilla_files():
+    """Lower-case paths of the textures in Mojang's official sample pack, so references to normal game
+    textures are not reported as missing."""
+    global _VANILLA
+    if _VANILLA is not None:
+        return _VANILLA
+    _VANILLA = set()
+    try:
+        hdr = {"User-Agent": "PackSiteBot", "Accept": "application/vnd.github+json"}
+        if os.environ.get("GITHUB_TOKEN"):
+            hdr["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+        req = urllib.request.Request("https://api.github.com/repos/Mojang/bedrock-samples/git/trees/main?recursive=1", headers=hdr)
+        tree = json.load(urllib.request.urlopen(req, timeout=60))
+        for t in tree.get("tree", []):
+            p = t.get("path", "")
+            if p.startswith("resource_pack/"):
+                _VANILLA.add(os.path.splitext(p[len("resource_pack/"):].lower())[0])
+        if tree.get("truncated"):
+            print("vanilla list truncated; missing-texture check may be incomplete")
+    except Exception as e:
+        print("could not load vanilla file list:", e)
+        _VANILLA = None
+    return _VANILLA
+
+
+def loose_json(txt):
+    txt = re.sub(r'("(?:\\.|[^"\\])*")|//[^\n]*|/\*.*?\*/', lambda m: m.group(1) or "", txt, flags=re.S)
+    txt = re.sub(r",(\s*[}\]])", r"\1", txt)
+    return json.loads(txt)
+
+
+def texture_refs(obj, out):
+    """Collect strings that look like texture paths."""
+    if isinstance(obj, str):
+        if obj.lower().startswith("textures/"):
+            out.add(obj)
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            texture_refs(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            texture_refs(v, out)
+
+
+def check_pack(raw):
+    errors, warns = [], []
+    try:
+        z = zipfile.ZipFile(io.BytesIO(raw))
+        bad = z.testzip()
+        if bad:
+            errors.append(f"`{bad}` is damaged inside the file")
+    except zipfile.BadZipFile:
+        return {"errors": ["The file is not a valid .mcpack / zip"], "warnings": []}
+    zips = [("", z)]
+    for n in z.namelist():
+        if n.lower().endswith((".mcpack", ".zip")):
+            try:
+                zips.append((n + " > ", zipfile.ZipFile(io.BytesIO(z.read(n)))))
+            except Exception:
+                errors.append(f"`{n}` inside the addon is not a valid pack")
+    vanilla = vanilla_files()
+    found_manifest = False
+    uuids = {}
+    for label, zz in zips:
+        names = [n for n in zz.namelist() if not n.endswith("/")]
+        lower = {n.lower(): n for n in names}
+        for m in [n for n in names if n.lower().endswith("manifest.json") and "subpacks/" not in n.lower()]:
+            found_manifest = True
+            root = m[: -len("manifest.json")]
+            try:
+                man = loose_json(zz.read(m).decode("utf-8-sig"))
+            except Exception as e:
+                errors.append(f"`{label}{m}` is broken JSON ({str(e)[:80]})")
+                continue
+            head = man.get("header", {})
+            if not head.get("name"):
+                warns.append(f"`{label}{m}`: no pack name in the header")
+            for what, u in [("header", head.get("uuid"))] + [(f"module {i + 1}", mo.get("uuid")) for i, mo in enumerate(man.get("modules", []))]:
+                if not u or not UUID_RE.match(str(u)):
+                    errors.append(f"`{label}{m}`: {what} uuid is missing or not a valid UUID")
+                elif u in uuids:
+                    errors.append(f"`{label}{m}`: {what} uuid is the same as {uuids[u]} (every uuid must be different)")
+                else:
+                    uuids[u] = what
+            if not isinstance(head.get("version"), list):
+                warns.append(f"`{label}{m}`: header version should look like [1, 0, 0]")
+            if not head.get("min_engine_version"):
+                warns.append(f"`{label}{m}`: no min_engine_version (needed for newer Minecraft features)")
+            if (root + "pack_icon.png").lower() not in lower:
+                warns.append(f"`{label}{root or '(root)'}`: no pack_icon.png")
+            for sp in man.get("subpacks", []) or []:
+                f = str(sp.get("folder_name", ""))
+                if not any(k.startswith((root + "subpacks/" + f + "/").lower()) for k in lower):
+                    errors.append(f"Setting \"{sp.get('name', f)}\" points to folder `subpacks/{f}` which is not in the pack")
+            # every json file in this pack
+            refs = {}
+            for n in names:
+                if not n.startswith(root) or not n.lower().endswith(".json") or n == m:
+                    continue
+                try:
+                    data = loose_json(zz.read(n).decode("utf-8-sig"))
+                except Exception as e:
+                    errors.append(f"`{label}{n}` is broken JSON ({str(e)[:80]})")
+                    continue
+                s = set()
+                texture_refs(data, s)
+                for r in s:
+                    refs.setdefault(r, n)
+            # png files that are not real pngs
+            for n in names:
+                if n.lower().endswith(".png") and n.startswith(root):
+                    head8 = zz.open(n).read(8)
+                    if head8 != b"\x89PNG\r\n\x1a\n":
+                        errors.append(f"`{label}{n}` is not a real PNG image")
+            # referenced textures that do not exist
+            if vanilla is not None:
+                stems = {}
+                for k, v in lower.items():
+                    if not k.startswith(root.lower()):
+                        continue
+                    base = re.sub(r"^subpacks/[^/]+/", "", k[len(root):])
+                    orig = re.sub(r"^subpacks/[^/]+/", "", v[len(root):])
+                    stems.setdefault(os.path.splitext(base)[0], os.path.splitext(orig)[0])
+                for r, src in sorted(refs.items()):
+                    key = os.path.splitext(r.lower())[0] if r.lower().endswith((".png", ".tga")) else r.lower()
+                    if key in stems:
+                        if stems[key] != (os.path.splitext(r)[0] if r.lower().endswith((".png", ".tga")) else r) and key not in vanilla:
+                            warns.append(f"`{r}` (used in `{src}`) has different capital letters than the file `{stems[key]}`, this breaks on phones")
+                        continue
+                    if key in vanilla:
+                        continue
+                    errors.append(f"`{r}` is used in `{src}` but the texture is not in the pack")
+    if not found_manifest:
+        errors.append("No manifest.json found, Minecraft will not import this")
+    # keep messages short
+    return {"errors": errors[:25], "warnings": warns[:15]}
+
+
+def reply_check(channel, msg_id, p):
+    c = p.get("check") or {}
+    e, w = c.get("errors", []), c.get("warnings", [])
+    link = f"{SITE_URL}/#pack/{p['id']}"
+    if not e and not w:
+        text = f"✅ **Pack check passed** for **{p['name']}**, no problems found.\nIt's on the site: <{link}>"
+    else:
+        lines = [f"🔴 {x}" for x in e[:8]] + [f"🟡 {x}" for x in w[:6]]
+        more = len(e) + len(w) - len(lines)
+        text = (f"{'⚠️' if e else '🟡'} **Pack check** for **{p['name']}**: {len(e)} problem{'s' if len(e) != 1 else ''}, {len(w)} tip{'s' if len(w) != 1 else ''}\n"
+                + "\n".join(lines) + (f"\n…and {more} more" if more > 0 else "")
+                + f"\nThe pack is on the site: <{link}>. Post a fixed version with the same pack name and it replaces this one (the old one stays downloadable).")
+    try:
+        api(f"/channels/{channel}/messages", "POST", {"content": text[:1990], "message_reference": {"message_id": msg_id, "fail_if_not_exists": False}, "allowed_mentions": {"parse": []}})
+    except SystemExit as ex:
+        print("check reply failed (does the bot have Send Messages here?):", ex)
+
+
+# ---------- versions / changelog ----------
+def norm_name(n):
+    n = clean(n).lower()
+    n = re.sub(r"\bv?\d+(\.\d+)+\b", "", n)
+    return re.sub(r"[^a-z0-9]+", " ", n).strip()
+
+
+def file_crcs(path):
+    out = {}
+    try:
+        z = zipfile.ZipFile(path)
+        for i in z.infolist():
+            if not i.filename.endswith("/"):
+                out[i.filename.lower()] = i.CRC
+    except Exception:
+        pass
+    return out
+
+
+def diff_versions(new_path, old_path):
+    a, b = file_crcs(new_path), file_crcs(old_path)
+    if not a or not b:
+        return None
+    added = sorted(k for k in a if k not in b)
+    removed = sorted(k for k in b if k not in a)
+    changed = sorted(k for k in a if k in b and a[k] != b[k])
+    return {"added": len(added), "removed": len(removed), "changed": len(changed),
+            "files": [["+", f] for f in added[:15]] + [["~", f] for f in changed[:15]] + [["-", f] for f in removed[:10]]}
+
+
+def link_versions(packs):
+    groups = {}
+    for p in packs:
+        groups.setdefault((p["tab"], norm_name(p["name"])), []).append(p)
+    for g in groups.values():
+        g.sort(key=lambda p: p["posted"], reverse=True)
+        main = g[0]
+        main.pop("old_of", None)
+        for o in g[1:]:
+            o["old_of"] = main["id"]
+            o.pop("changes", None)
+        if len(g) > 1:
+            if main.get("changes_vs") != g[1]["id"]:
+                d = diff_versions(os.path.join(SITE, main["file"]), os.path.join(SITE, g[1]["file"]))
+                if d:
+                    main["changes"], main["changes_vs"] = d, g[1]["id"]
+                    main["prev_version"] = g[1].get("version", "")
+        else:
+            for k in ("changes", "changes_vs", "prev_version"):
+                main.pop(k, None)
+
+
+# ---------- smaller pictures ----------
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
+
+def shrink_shot(rel, width=1600):
+    """Turn a screenshot into a smaller .webp and make a card thumbnail. Returns (new_rel, thumb_rel)."""
+    if not Image or not rel:
+        return rel, None
+    src = os.path.join(SITE, rel)
+    if not os.path.exists(src):
+        return rel, None
+    stem = os.path.splitext(rel)[0]
+    out, thumb = stem + ".webp", stem + "_t.webp"
+    try:
+        im = Image.open(src)
+        im.seek(0)
+        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+        big = im.copy()
+        if big.width > width:
+            big = big.resize((width, round(big.height * width / big.width)), Image.LANCZOS)
+        if rel != out:
+            big.save(os.path.join(SITE, out), "WEBP", quality=82, method=6)
+        small = im.copy()
+        if small.width > 640:
+            small = small.resize((640, round(small.height * 640 / small.width)), Image.LANCZOS)
+        small.save(os.path.join(SITE, thumb), "WEBP", quality=74, method=6)
+        if rel != out:
+            os.remove(src)
+        return out, thumb
+    except Exception as e:
+        print("could not shrink", rel, e)
+        return rel, None
+
+
+def shrink_icon(rel):
+    if not Image or not rel:
+        return
+    src = os.path.join(SITE, rel)
+    try:
+        im = Image.open(src)
+        if max(im.size) > 256:
+            im.thumbnail((256, 256), Image.LANCZOS)
+            im.save(src, "PNG", optimize=True)
+    except Exception as e:
+        print("could not shrink icon", rel, e)
+
+
+def shrink_pack_images(p):
+    if p.get("img_v") == 2 or not Image:
+        return
+    m = {}
+    if p.get("shot") and p["shot"] not in (p.get("shots") or []):
+        p["shots"] = [p["shot"]] + list(p.get("shots") or [])
+    for s in list(p.get("shots") or []) + ([p["before"]] if p.get("before") else []):
+        if s not in m:
+            m[s] = shrink_shot(s)
+    p["shots"] = [m[s][0] for s in p.get("shots") or []]
+    if p.get("shot"):
+        p["thumb"] = (m.get(p["shot"]) or (None, None))[1]
+        p["shot"] = (m.get(p["shot"]) or (p["shot"],))[0]
+    if p.get("before"):
+        p["before"] = (m.get(p["before"]) or (p["before"],))[0]
+    shrink_icon(p.get("icon"))
+    p["img_v"] = 2
+
+
 def main():
     if not TOKEN or not CHANNELS:
         sys.exit("Missing DISCORD_TOKEN secret or no channel IDs filled in site/config.json")
@@ -299,6 +584,7 @@ def main():
                     note = note_of(msg)
                     a = analyze(raw, note)
                     info = a["info"]
+                    chk = check_pack(raw)
                     safe = re.sub(r"[^A-Za-z0-9._-]+", "_", fname)
                     rel_file = f"packs/{att['id']}_{safe}"
                     open(os.path.join(SITE, rel_file), "wb").write(raw)
@@ -329,6 +615,8 @@ def main():
                         "stars": stars_of(msg),
                         "inside": a["inside"], "res": a["res"], "tags": a["tags"],
                         "textures": a["textures"], "settings": a["settings"],
+                        "check": {"errors": chk["errors"], "warnings": chk["warnings"]},
+                        "channel_id": ch,
                     }
                     packs.append(p)
                     by_id[pid] = p
@@ -345,11 +633,14 @@ def main():
                 keep.append(p)
             else:
                 removed += 1
-                for f in [p.get("file"), p.get("icon")] + list(p.get("shots") or []):
+                for f in [p.get("file"), p.get("icon"), p.get("thumb")] + list(p.get("shots") or []):
                     if f and os.path.exists(os.path.join(SITE, f)):
                         os.remove(os.path.join(SITE, f))
         packs = keep
 
+    for p in packs:
+        shrink_pack_images(p)
+    link_versions(packs)
     packs.sort(key=lambda p: p["posted"], reverse=True)
     json.dump(packs, open(DATA_FILE, "w"), indent=1, ensure_ascii=False)
     # remembered for the announce step, which runs after the site is live
@@ -359,15 +650,21 @@ def main():
 
 def announce_new():
     f = os.path.join(ROOT, ".new_packs.json")
-    if not WEBHOOK or not os.path.exists(f):
+    if not os.path.exists(f):
         return
     ids = json.load(open(f))
     packs = {p["id"]: p for p in json.load(open(DATA_FILE))}
-    if ids:
-        time.sleep(30)  # give GitHub Pages a moment so the pictures load in Discord
+    if not ids:
+        return
+    time.sleep(30)  # give GitHub Pages a moment so the pictures and links work
     for i in ids:
-        if i in packs:
-            announce(packs[i])
+        if i not in packs:
+            continue
+        p = packs[i]
+        if TOKEN and p.get("channel_id"):
+            reply_check(p["channel_id"], i.split("-")[0], p)
+        if WEBHOOK:
+            announce(p)
 
 
 if __name__ == "__main__":
