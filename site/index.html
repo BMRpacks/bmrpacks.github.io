@@ -345,12 +345,15 @@ function fxAfterRender(){document.querySelectorAll('.rv:not(.in)').forEach(el=>i
       <div class="to-stage"><canvas id="to-canvas"></canvas><div class="to-hint">drag to spin</div><div class="to-msg" id="to-msg"></div></div>
       <div class="to-side">
         <label>Skin<select id="to-skin"></select></label>
+        <div class="to-row to-user"><input id="to-name" placeholder="Minecraft name" maxlength="32" autocomplete="off"><select id="to-ed"><option value="java">Java</option><option value="bedrock">Bedrock</option></select><button class="btn ghost" id="to-load">Load</button></div>
         <div class="to-row"><label class="to-file btn ghost">Upload skin<input type="file" id="to-upload" accept="image/png" hidden></label>
           <button class="btn ghost" id="to-slim" title="Thin arms">Slim: off</button></div>
+        <label id="to-setwrap" hidden>Pack setting<select id="to-set"></select></label>
         <label>Armor<select id="to-armor"></select></label>
         <label>In hand<select id="to-item"></select></label>
+        <div class="to-row"><button class="btn ghost" id="to-ench">✨ Enchanted: off</button></div>
         <div class="to-row"><button class="btn ghost" id="to-walk">Walk</button><button class="btn ghost" id="to-spin">Spin: on</button></div>
-        <p class="to-note">Shows the armor and item textures from this pack on a player model. Packs without armor or items can still be tried with your own skin.</p>
+        <p class="to-note">Shows this pack's armor (3D helmets too), items, glint and settings on a player. Type a Minecraft name to see your own skin.</p>
       </div>
     </div>
   </div>
@@ -358,25 +361,27 @@ function fxAfterRender(){document.querySelectorAll('.rv:not(.in)').forEach(el=>i
 <style>
 #tryon{position:fixed;inset:0;z-index:200;background:rgba(4,4,10,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
 #tryon[hidden]{display:none}
-.to-panel{width:min(980px,100%);max-height:calc(100vh - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:fadeup .35s both}
+.to-panel{width:min(1000px,100%);max-height:calc(100vh - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:fadeup .35s both}
 .to-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--px);font-size:20px}
 .to-x{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
 .to-x:hover{color:var(--text)}
-.to-body{display:grid;grid-template-columns:1fr 270px;min-height:0}
-.to-stage{position:relative;min-height:440px;background:radial-gradient(500px 340px at 50% 40%,#2a2350,#0d0d18 75%);cursor:grab}
+.to-body{display:grid;grid-template-columns:1fr 290px;min-height:0}
+.to-stage{position:relative;min-height:470px;background:radial-gradient(500px 340px at 50% 40%,#2a2350,#0d0d18 75%);cursor:grab}
 .to-stage:active{cursor:grabbing}
 .to-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .to-hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:#8a8fa8;pointer-events:none}
-.to-msg{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--px);color:var(--muted);pointer-events:none}
-.to-side{padding:16px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line);overflow:auto}
+.to-msg{position:absolute;left:0;right:0;top:14px;text-align:center;font-family:var(--px);color:var(--text);pointer-events:none;text-shadow:0 2px 0 #000}
+.to-side{padding:16px;display:flex;flex-direction:column;gap:11px;border-left:1px solid var(--line);overflow:auto}
 .to-side label{display:flex;flex-direction:column;gap:6px;font-family:var(--px);font-size:15px;color:var(--muted)}
-.to-side select{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 10px;border-radius:8px;font:14px Inter,sans-serif}
+.to-side label[hidden]{display:none}
+.to-side select,.to-side input{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 10px;border-radius:8px;font:14px Inter,sans-serif;min-width:0}
 .to-row{display:flex;gap:8px;flex-wrap:wrap}
 .to-row .btn{flex:1;font-size:15px;padding:9px 10px}
+.to-user input{flex:1 1 90px;width:90px}.to-user select{flex:0 0 auto;padding:9px 6px}.to-user .btn{flex:0 0 auto}
 .to-file{flex-direction:row!important;color:var(--text)!important;font-size:15px!important;padding:9px 10px;flex:1;justify-content:center;cursor:pointer}
+#to-ench.on{border-color:#b779ff;box-shadow:0 0 14px rgba(183,121,255,.45) inset}
 .to-note{font-size:12px;color:#6f748a;line-height:1.45;margin:auto 0 0}
-.btn.try{margin-top:0}
-@media (max-width:760px){.to-body{grid-template-columns:1fr}.to-stage{min-height:340px}.to-side{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:780px){.to-body{grid-template-columns:1fr}.to-stage{min-height:340px}.to-side{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -385,13 +390,15 @@ import * as THREE from 'three';
 const $ = id => document.getElementById(id);
 let JSZipP = null;
 const loadZip = () => JSZipP ||= new Promise((res, rej) => {
+  if (window.JSZip) return res(window.JSZip);
   const s = document.createElement('script');
   s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
   s.onload = () => res(window.JSZip); s.onerror = rej; document.head.appendChild(s);
 });
-const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const flash = (t, ms = 3000) => { $('to-msg').textContent = t; clearTimeout(flash.t); if (ms) flash.t = setTimeout(() => $('to-msg').textContent = '', ms); };
 
-/* ---------- an original default skin, drawn in code ---------- */
+/* ---------- original default skin + default glint, drawn in code ---------- */
 function defaultSkin() {
   const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
   const box = (u, v, w, h, d, col) => { g.fillStyle = col; g.fillRect(u + d, v, w * 2, d); g.fillRect(u, v + d, 2 * (w + d), h); };
@@ -404,30 +411,137 @@ function defaultSkin() {
   for (const [u, v] of [[0, 16], [16, 48]]) { box(u, v, 4, 12, 4, PANTS); g.fillStyle = SHOE; g.fillRect(u, v + 14, 16, 2); g.fillRect(u + 8, v, 4, 4); }
   return c;
 }
+function defaultGlint() {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  g.fillStyle = '#1a0830'; g.fillRect(0, 0, 64, 64);
+  for (let i = 0; i < 9; i++) { g.strokeStyle = `rgba(${170 + i * 8},${90 + i * 6},255,${0.55 + (i % 3) * 0.2})`; g.lineWidth = 2 + (i % 4) * 2; g.beginPath(); g.moveTo(-10 + i * 9, 74); g.lineTo(54 + i * 9, -10); g.stroke(); }
+  return c;
+}
 
-/* ---------- box with Minecraft-style UVs ---------- */
-function boxGeo(w, h, d, u, v, tw, th, inflate = 0, mirror = false) {
-  const geo = new THREE.BoxGeometry(w + inflate * 2, h + inflate * 2, d + inflate * 2);
-  const f = (x1, y1, x2, y2) => {
-    if (mirror) [x1, x2] = [x2, x1];
-    return [[x1 / tw, 1 - y2 / th], [x2 / tw, 1 - y2 / th], [x2 / tw, 1 - y1 / th], [x1 / tw, 1 - y1 / th]];
-  };
-  const top = f(u + d, v, u + d + w, v + d), bottom = f(u + d + w, v, u + d + 2 * w, v + d);
-  let right = f(u, v + d, u + d, v + d + h), left = f(u + d + w, v + d, u + 2 * d + w, v + d + h);
-  const front = f(u + d, v + d, u + d + w, v + d + h), back = f(u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h);
-  if (mirror) [right, left] = [left, right];
-  // BoxGeometry face order: +x, -x, +y, -y, +z, -z. The model faces +z, so its right side is -x.
-  const faces = [left, right, top, bottom, front, back];
+/* ---------- geometry helpers ---------- */
+// box UVs, Minecraft layout. f(x1,y1,x2,y2) -> 4 corners. Faces: +x(left side) -x(right side) +y -y +z(front) -z(back)
+const quad = (x1, y1, x2, y2, tw, th) => [[x1 / tw, 1 - y2 / th], [x2 / tw, 1 - y2 / th], [x2 / tw, 1 - y1 / th], [x1 / tw, 1 - y1 / th]];
+function setFaces(geo, faces) {
   const uv = [];
   faces.forEach((q, i) => { const o = i === 3 ? [0, 1, 3, 2] : [3, 2, 0, 1]; o.forEach(k => uv.push(...q[k])); });
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   return geo;
 }
+function boxGeo(w, h, d, u, v, tw, th, inflate = 0, mirror = false) {
+  const geo = new THREE.BoxGeometry(Math.max(w + inflate * 2, 0.001), Math.max(h + inflate * 2, 0.001), Math.max(d + inflate * 2, 0.001));
+  const f = (x1, y1, x2, y2) => mirror ? quad(x2, y1, x1, y2, tw, th) : quad(x1, y1, x2, y2, tw, th);
+  const top = f(u + d, v, u + d + w, v + d), bottom = f(u + d + w, v, u + d + 2 * w, v + d);
+  let right = f(u, v + d, u + d, v + d + h), left = f(u + d + w, v + d, u + 2 * d + w, v + d + h);
+  const front = f(u + d, v + d, u + d + w, v + d + h), back = f(u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h);
+  if (mirror) [right, left] = [left, right];
+  return setFaces(geo, [left, right, top, bottom, front, back]);
+}
+function faceGeo(w, h, d, uvObj, tw, th, inflate = 0) {
+  const geo = new THREE.BoxGeometry(Math.max(w + inflate * 2, 0.001), Math.max(h + inflate * 2, 0.001), Math.max(d + inflate * 2, 0.001));
+  const F = n => { const fc = uvObj[n]; if (!fc || !fc.uv) return quad(0, 0, 0, 0, tw, th); const [u, v] = fc.uv, [sw, sh] = fc.uv_size || [0, 0]; return quad(u, v, u + sw, v + sh, tw, th); };
+  return setFaces(geo, [F('east'), F('west'), F('up'), F('down'), F('north'), F('south')]);
+}
 const texOf = img => { const t = new THREE.Texture(img); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
 const mat = (tex, overlay, color) => new THREE.MeshLambertMaterial({ map: tex, transparent: overlay, alphaTest: 0.1, side: overlay ? THREE.DoubleSide : THREE.FrontSide, color: color || 0xffffff });
 
+/* ---------- enchant glint (shader on top of armor / items) ---------- */
+const glintU = { time: { value: 0 }, glint: { value: null }, tint: { value: new THREE.Color(1, 1, 1) } };
+function glintMat(alphaTex) {
+  return new THREE.ShaderMaterial({
+    uniforms: { time: glintU.time, glint: glintU.glint, tint: glintU.tint, alphaMap: { value: alphaTex || null }, useAlpha: { value: alphaTex ? 1 : 0 } },
+    vertexShader: `varying vec2 vUv; varying vec3 vW;
+      void main(){ vec4 p=vec4(position,1.0);
+      #ifdef USE_INSTANCING
+        p=instanceMatrix*p;
+      #endif
+      vec4 wp=modelMatrix*p; vW=wp.xyz; vUv=uv; gl_Position=projectionMatrix*viewMatrix*wp; }`,
+    fragmentShader: `uniform sampler2D glint; uniform vec3 tint; uniform sampler2D alphaMap; uniform float useAlpha; uniform float time; varying vec2 vUv; varying vec3 vW;
+      void main(){ if(useAlpha>0.5 && texture2D(alphaMap,vUv).a<0.1) discard;
+      vec2 g1=vec2(vW.x*0.6+vW.z*0.5+vW.y*0.35, vW.y*0.5-vW.x*0.25)*0.018+vec2(time*0.16,time*0.04);
+      vec2 g2=vec2(vW.x*0.4-vW.z*0.6-vW.y*0.3, vW.y*0.45+vW.z*0.2)*0.015+vec2(-time*0.11,time*0.07);
+      vec3 c=(texture2D(glint,g1).rgb+texture2D(glint,g2).rgb)*0.42*tint; gl_FragColor=vec4(c,1.0); }`,
+    blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthFunc: THREE.LessEqualDepth, side: THREE.DoubleSide
+  });
+}
+const addGlint = mesh => { const g = mesh.isInstancedMesh ? new THREE.InstancedMesh(mesh.geometry, glintMat(null), mesh.count) : new THREE.Mesh(mesh.geometry, glintMat(mesh.material.map)); if (mesh.isInstancedMesh) g.instanceMatrix = mesh.instanceMatrix; g.position.copy(mesh.position); g.rotation.copy(mesh.rotation); g.scale.copy(mesh.scale); g.renderOrder = 2; mesh.parent.add(g); };
+
+/* ---------- reading packs (roots, subpacks, attachables, geometry) ---------- */
+function stripJson(t) { return JSON.parse(t.replace(/^\uFEFF/, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:"'\\])\/\/.*$/gm, '$1').replace(/,(\s*[}\]])/g, '$1')); }
+async function openPackZip(url) {
+  const JSZip = await loadZip();
+  const zip = await JSZip.loadAsync(await (await fetch(url)).arrayBuffer());
+  const zips = [zip];
+  for (const f of Object.keys(zip.files).filter(f => /\.(mcpack|zip)$/i.test(f))) { try { zips.push(await JSZip.loadAsync(await zip.file(f).async('arraybuffer'))); } catch (e) {} }
+  const packs = [];
+  for (const z of zips) for (const f of Object.keys(z.files)) {
+    if (!/(^|\/)manifest\.json$/i.test(f) || /subpacks\//i.test(f)) continue;
+    let man = {}; try { man = stripJson(await z.file(f).async('string')); } catch (e) {}
+    const root = f.replace(/manifest\.json$/i, '');
+    const lower = {}; Object.keys(z.files).forEach(k => { if (k.startsWith(root)) lower[k.slice(root.length).toLowerCase()] = k; });
+    packs.push({ z, root, man, lower, subs: (man.subpacks || []).map(s => ({ folder: s.folder_name, name: s.name || s.folder_name })) });
+  }
+  if (!packs.length) { const lower = {}; Object.keys(zip.files).forEach(k => lower[k.toLowerCase()] = k); packs.push({ z: zip, root: '', man: {}, lower, subs: [] }); }
+  return packs;
+}
+// all files a path could resolve to, honouring the chosen subpack
+function listFiles(P, sub) {
+  const out = new Map();
+  for (const p of P) {
+    for (const k of Object.keys(p.lower)) if (!k.startsWith('subpacks/')) out.set(k, [p, p.lower[k]]);
+    if (sub) { const pre = 'subpacks/' + sub.toLowerCase() + '/'; for (const k of Object.keys(p.lower)) if (k.startsWith(pre)) out.set(k.slice(pre.length), [p, p.lower[k]]); }
+  }
+  return out;
+}
+const imgCache = new Map();
+async function imgFrom(entry) {
+  if (!entry) return null; if (entry.img) return entry.img; const [p, key] = entry; const id = p.root + '|' + key;
+  if (!imgCache.has(id)) imgCache.set(id, p.z.file(key).async('blob').then(b => loadImg(URL.createObjectURL(b))).catch(() => null));
+  return imgCache.get(id);
+}
+async function textOf(entry) { try { return await entry[0].z.file(entry[1]).async('string'); } catch (e) { return null; } }
+const SETS = { leather: 'leather', chain: 'chainmail', iron: 'iron', gold: 'golden', diamond: 'diamond', netherite: 'netherite', turtle: 'turtle' };
+const SLOTS = ['helmet', 'chestplate', 'leggings', 'boots'];
+
+async function scanPack(P, sub) {
+  const files = listFiles(P, sub);
+  const armorSets = {}, items = {}, skins = [], att = {}, geos = {};
+  for (const [k, e] of files) {
+    let m = k.match(/^textures\/models\/armor\/([a-z_]+?)_([12])\.png$/);
+    if (m) { (armorSets[m[1]] ||= {})[m[2]] = e; continue; }
+    m = k.match(/^textures\/items\/([a-z0-9_]+)\.png$/);
+    if (m) { items[m[1]] = e; continue; }
+  }
+  // geometry files (any json with geometry in it under models/)
+  for (const [k, e] of files) {
+    if (!/^models\/.*\.json$/.test(k)) continue;
+    const t = await textOf(e); if (!t || !/geometry/.test(t)) continue;
+    let j; try { j = stripJson(t); } catch (er) { continue; }
+    for (const g of j['minecraft:geometry'] || []) { const d = g.description || {}; geos[d.identifier] = { tw: d.texture_width || 64, th: d.texture_height || 64, bones: g.bones || [] }; }
+    for (const key of Object.keys(j)) if (key.startsWith('geometry.')) { const g = j[key]; geos[key.split(':')[0]] = { tw: g.texturewidth || 64, th: g.textureheight || 64, bones: g.bones || [] }; }
+  }
+  // attachables: which armor piece gets which 3D model
+  for (const [k, e] of files) {
+    if (!/^attachables\/.*\.json$/.test(k)) continue;
+    let j; try { j = stripJson(await textOf(e)); } catch (er) { continue; }
+    const d = (j['minecraft:attachable'] || {}).description || {};
+    const id = d.identifier || ''; const its = Object.keys(d.item || {}); if (!its.length && id) its.push(id.replace(/\.player$/, ''));
+    const tex = (d.textures || {}).default, geo = (d.geometry || {}).default;
+    if (!tex || !geo) continue;
+    const setup = ((d.scripts || {}).parent_setup || '').replace(/\s/g, '');
+    const hide = { helmet: /helmet_layer_visible=0/.test(setup), chestplate: /chest_layer_visible=0/.test(setup), leggings: /leg_layer_visible=0/.test(setup), boots: /boot_layer_visible=0/.test(setup) };
+    const forPlayer = /\.player$/.test(id) || JSON.stringify(d.item || {}).includes('player');
+    for (const it of its) { const n = it.replace(/^minecraft:/, ''); if (!att[n] || forPlayer) att[n] = { tex, geo, hide }; }
+  }
+  // sets that only exist as 3D attachables still count
+  for (const n of Object.keys(att)) { const m = n.match(/^([a-z]+)_(helmet|chestplate|leggings|boots)$/); if (m) { const set = Object.keys(SETS).find(s => SETS[s] === m[1]); if (set) armorSets[set] ||= {}; } }
+  const glint = files.get('textures/misc/enchanted_item_glint.png') || null, aglint = files.get('textures/misc/enchanted_actor_glint.png') || null;
+  const sj = files.get('skins.json');
+  if (sj) { try { const j = stripJson(await textOf(sj)); for (const s of j.skins || []) { const e = files.get(String(s.texture).toLowerCase()); if (e) skins.push({ name: s.localization_name || s.texture, entry: e, slim: /slim/i.test(s.geometry || '') }); } } catch (er) {} }
+  return { files, armorSets, items, skins, att, geos, glint, aglint };
+}
+
 /* ---------- scene ---------- */
-let renderer, scene, camera, root, parts = {}, state = null, raf = 0, dragging = false, lastX = 0, rotY = 0.5, spin = true, walk = false, t0 = performance.now();
+let renderer, scene, camera, root, parts = {}, S = null, raf = 0, dragging = false, lastX = 0, rotY = 0.5, spin = true, walk = false, t0 = performance.now(), buildId = 0;
 function initScene() {
   if (renderer) return;
   const cv = $('to-canvas');
@@ -435,11 +549,10 @@ function initScene() {
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(32, 1, 1, 500);
-  camera.position.set(0, 19, 92); camera.lookAt(0, 15, 0);
+  camera.position.set(0, 21, 104); camera.lookAt(0, 18, 0);
   scene.add(new THREE.AmbientLight(0xffffff, 1.6));
   const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(20, 40, 50); scene.add(dl);
   const dl2 = new THREE.DirectionalLight(0x9db4ff, 0.6); dl2.position.set(-30, 10, -40); scene.add(dl2);
-  // grass block platform (plain colors, no game textures)
   const plat = new THREE.Group();
   for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) {
     const b = new THREE.Mesh(new THREE.BoxGeometry(8, 4, 8), [0, 0, 1, 0, 0, 0].map(top => new THREE.MeshLambertMaterial({ color: top ? 0x4f9a3a : 0x6b4a2f })));
@@ -458,67 +571,104 @@ function resize() {
   if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 
-function buildPlayer() {
+// Bedrock geometry -> three.js, attached to the player's parts by bone name
+const BONE = { head: 'head', helmet: 'head', armorhead: 'head', hat: 'head', body: 'body', chestplate: 'body', armorbody: 'body', rightarm: 'rArm', armorrightarm: 'rArm', leftarm: 'lArm', armorleftarm: 'lArm', rightleg: 'rLeg', armorrightleg: 'rLeg', rightboot: 'rLeg', armorrightboot: 'rLeg', leftleg: 'lLeg', armorleftleg: 'lLeg', leftboot: 'lLeg', armorleftboot: 'lLeg', waist: 'body' };
+const D2R = Math.PI / 180;
+function buildGeo(g, tex, glow) {
+  const groups = {}, made = [];
+  const byName = Object.fromEntries(g.bones.map(b => [b.name, b]));
+  const mk = b => {
+    if (groups[b.name]) return groups[b.name];
+    const grp = new THREE.Group(); groups[b.name] = grp;
+    const pv = b.pivot || [0, 0, 0]; grp.userData.pv = new THREE.Vector3(pv[0], pv[1], -pv[2]);
+    if (b.rotation) grp.rotation.set(-b.rotation[0] * D2R, -b.rotation[1] * D2R, b.rotation[2] * D2R, 'ZYX');
+    for (const c of b.cubes || []) {
+      const [ox, oy, oz] = c.origin || [0, 0, 0], [w, h, d] = c.size || [1, 1, 1], inf = c.inflate || 0;
+      const geo = Array.isArray(c.uv) || !c.uv ? boxGeo(w, h, d, (c.uv || [0, 0])[0], (c.uv || [0, 0])[1], g.tw, g.th, inf, c.mirror ?? b.mirror ?? false) : faceGeo(w, h, d, c.uv, g.tw, g.th, inf);
+      const mesh = new THREE.Mesh(geo, mat(tex, true));
+      const ctr = new THREE.Vector3(ox + w / 2, oy + h / 2, -(oz + d / 2));
+      if (c.rotation) {
+        const cp = c.pivot || [ox + w / 2, oy + h / 2, oz + d / 2]; const cpv = new THREE.Vector3(cp[0], cp[1], -cp[2]);
+        const holder = new THREE.Group(); holder.position.copy(cpv).sub(grp.userData.pv);
+        holder.rotation.set(-c.rotation[0] * D2R, -c.rotation[1] * D2R, c.rotation[2] * D2R, 'ZYX');
+        mesh.position.copy(ctr).sub(cpv); holder.add(mesh); grp.add(holder);
+      } else { mesh.position.copy(ctr).sub(grp.userData.pv); grp.add(mesh); }
+      made.push(mesh);
+    }
+    const par = b.parent && byName[b.parent];
+    if (par) { const pg = mk(par); grp.position.copy(grp.userData.pv).sub(pg.userData.pv); pg.add(grp); }
+    else {
+      const part = parts[BONE[b.name.toLowerCase()]] || root;
+      grp.position.copy(grp.userData.pv).sub(part === root ? new THREE.Vector3() : part.position); part.add(grp);
+    }
+    return grp;
+  };
+  g.bones.forEach(mk);
+  if (glow) made.forEach(addGlint);
+}
+
+async function buildPlayer() {
+  const my = ++buildId; const s = S;
+  const skinImg = s.skinImg;
+  const A = s.armor ? s.pack.armorSets[s.armor] || {} : null;
+  const prefix = s.armor ? SETS[s.armor] : null;
+  const atts = {}; if (prefix) for (const sl of SLOTS) { const a = s.pack.att[prefix + '_' + sl]; if (a) atts[sl] = a; }
+  const hide = {}; Object.values(atts).forEach(a => Object.entries(a.hide).forEach(([k, v]) => v && (hide[k] = true)));
+  const [a1, a2] = A ? await Promise.all([imgFrom(A[1]), imgFrom(A[2])]) : [null, null];
+  const attTex = {}; for (const [sl, a] of Object.entries(atts)) { const p = a.tex.toLowerCase(); attTex[sl] = await imgFrom(s.pack.files.get(p + '.png')); }
+  const itemImg = s.item ? await imgFrom(s.pack.items[s.item]) : null;
+  if (my !== buildId) return;
+
   root.clear(); parts = {};
-  const s = state, skinTex = texOf(s.skinImg);
-  const legacy = s.skinImg.height * 2 === s.skinImg.width; // old 64x32 skins
+  const skinTex = texOf(skinImg);
+  const legacy = skinImg.height * 2 === skinImg.width;
   const STH = legacy ? 32 : 64, aw = s.slim ? 3 : 4;
   const sk = (w, h, d, u, v, inf = 0, mir = false, ov = false) => new THREE.Mesh(boxGeo(w, h, d, u, v, 64, STH, inf, mir), mat(skinTex, ov));
   const limb = (name, px, py, mesh, oy) => { const g = new THREE.Group(); g.position.set(px, py, 0); mesh.forEach(m => { m.position.y += oy; g.add(m); }); root.add(g); parts[name] = g; return g; };
-
-  // head + body
   const head = new THREE.Group(); head.position.set(0, 24, 0); root.add(head); parts.head = head;
   const h1 = sk(8, 8, 8, 0, 0); h1.position.y = 4; head.add(h1);
   const h2 = sk(8, 8, 8, 32, 0, 0.5, false, true); h2.position.y = 4; head.add(h2);
-  const body = new THREE.Group(); body.position.set(0, 18, 0); root.add(body); parts.body = body;
-  body.add(sk(8, 12, 4, 16, 16)); if (!legacy) body.add(sk(8, 12, 4, 16, 32, 0.25, false, true));
-  // arms (pivot at shoulder) and legs (pivot at hip)
+  const body = new THREE.Group(); body.position.set(0, 24, 0); root.add(body); parts.body = body;
+  const b1 = sk(8, 12, 4, 16, 16); b1.position.y = -6; body.add(b1); if (!legacy) { const b2 = sk(8, 12, 4, 16, 32, 0.25, false, true); b2.position.y = -6; body.add(b2); }
   const ax = 4 + aw / 2;
-  limb('rArm', -ax, 22, [sk(aw, 12, 4, 40, 16), ...(legacy ? [] : [sk(aw, 12, 4, 40, 32, 0.25, false, true)])], -4);
-  limb('lArm', ax, 22, legacy ? [sk(aw, 12, 4, 40, 16, 0, true)] : [sk(aw, 12, 4, 32, 48), sk(aw, 12, 4, 48, 48, 0.25, false, true)], -4);
+  limb('rArm', -5, 22, [sk(aw, 12, 4, 40, 16), ...(legacy ? [] : [sk(aw, 12, 4, 40, 32, 0.25, false, true)])].map(m => (m.position.x = -(ax - 5), m)), -4);
+  limb('lArm', 5, 22, (legacy ? [sk(aw, 12, 4, 40, 16, 0, true)] : [sk(aw, 12, 4, 32, 48), sk(aw, 12, 4, 48, 48, 0.25, false, true)]).map(m => (m.position.x = ax - 5, m)), -4);
   limb('rLeg', -2, 12, [sk(4, 12, 4, 0, 16), ...(legacy ? [] : [sk(4, 12, 4, 0, 32, 0.25, false, true)])], -6);
   limb('lLeg', 2, 12, legacy ? [sk(4, 12, 4, 0, 16, 0, true)] : [sk(4, 12, 4, 16, 48), sk(4, 12, 4, 0, 48, 0.25, false, true)], -6);
 
-  // armor
-  const a = s.armor && s.armorSets[s.armor];
-  if (a) {
-    const tint = s.armor === 'leather' ? 0xa06540 : null;
-    if (a[1]) {
-      const t1 = texOf(a[1]), m1 = (w, h, d, u, v, inf, mir) => new THREE.Mesh(boxGeo(w, h, d, u, v, 64, 32, inf, mir), mat(t1, true, tint));
-      const hm = m1(8, 8, 8, 0, 0, 1); hm.position.y = 4; parts.head.add(hm);
-      parts.body.add(m1(8, 12, 4, 16, 16, 1));
-      const ra = m1(4, 12, 4, 40, 16, 1); ra.position.set(aw === 3 ? -0.5 : 0, -4, 0); parts.rArm.add(ra);
-      const la = m1(4, 12, 4, 40, 16, 1, true); la.position.set(aw === 3 ? 0.5 : 0, -4, 0); parts.lArm.add(la);
-      const rb = m1(4, 12, 4, 0, 16, 1); rb.position.y = -6; rb.scale.y = 1; parts.rLeg.add(rb);
-      const lb = m1(4, 12, 4, 0, 16, 1, true); lb.position.y = -6; parts.lLeg.add(lb);
-      // boots only show the bottom part of the leg box: clip by hiding upper via a second texture is overkill; vanilla draws the full box too
-    }
-    if (a[2]) {
-      const t2 = texOf(a[2]), m2 = (w, h, d, u, v, inf, mir) => new THREE.Mesh(boxGeo(w, h, d, u, v, 64, 32, inf, mir), mat(t2, true, tint));
-      parts.body.add(m2(8, 12, 4, 16, 16, 0.5));
-      const rl = m2(4, 12, 4, 0, 16, 0.5); rl.position.y = -6; parts.rLeg.add(rl);
-      const ll = m2(4, 12, 4, 0, 16, 0.5, true); ll.position.y = -6; parts.lLeg.add(ll);
-    }
+  const ench = s.ench;
+  const tint = s.armor === 'leather' ? 0xa06540 : null;
+  const put = (part, m, x, y) => { m.position.set(x, y, 0); parts[part].add(m); if (ench) addGlint(m); };
+  if (a1) {
+    const t1 = texOf(a1), m1 = (w, h, d, u, v, inf, mir) => new THREE.Mesh(boxGeo(w, h, d, u, v, 64, 32, inf, mir), mat(t1, true, tint));
+    if (!hide.helmet && !atts.helmet) put('head', m1(8, 8, 8, 0, 0, 1), 0, 4);
+    if (!hide.chestplate) { put('body', m1(8, 12, 4, 16, 16, 1), 0, -6); put('rArm', m1(4, 12, 4, 40, 16, 1), -1, -4); put('lArm', m1(4, 12, 4, 40, 16, 1, true), 1, -4); }
+    if (!hide.boots) { put('rLeg', m1(4, 12, 4, 0, 16, 1), 0, -6); put('lLeg', m1(4, 12, 4, 0, 16, 1, true), 0, -6); }
   }
+  if (a2 && !hide.leggings) {
+    const t2 = texOf(a2), m2 = (w, h, d, u, v, inf, mir) => new THREE.Mesh(boxGeo(w, h, d, u, v, 64, 32, inf, mir), mat(t2, true, tint));
+    put('body', m2(8, 12, 4, 16, 16, 0.5), 0, -6); put('rLeg', m2(4, 12, 4, 0, 16, 0.5), 0, -6); put('lLeg', m2(4, 12, 4, 0, 16, 0.5, true), 0, -6);
+  }
+  for (const [sl, a] of Object.entries(atts)) { const g = s.pack.geos[a.geo]; if (g && attTex[sl]) buildGeo(g, texOf(attTex[sl]), ench); }
 
-  // held item: every pixel becomes a little block
-  if (s.item && s.items[s.item]) {
-    const img = s.items[s.item]; const n = img.width, cv = document.createElement('canvas'); cv.width = n; cv.height = img.height;
-    const g = cv.getContext('2d'); g.drawImage(img, 0, 0); const data = g.getImageData(0, 0, n, n).data;
+  if (itemImg) {
+    const n = itemImg.width, cv = document.createElement('canvas'); cv.width = n; cv.height = itemImg.height;
+    const g = cv.getContext('2d'); g.drawImage(itemImg, 0, 0); const data = g.getImageData(0, 0, n, n).data;
     const px = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; if (data[i + 3] > 40) px.push([x, y, data[i], data[i + 1], data[i + 2]]); }
     const k = 16 / n, inst = new THREE.InstancedMesh(new THREE.BoxGeometry(k, k, 1), new THREE.MeshLambertMaterial(), px.length);
     const m4 = new THREE.Matrix4(), col = new THREE.Color();
     px.forEach(([x, y, r, gg, b], i) => { m4.makeTranslation((x + 0.5) * k - 8, 8 - (y + 0.5) * k, 0); inst.setMatrixAt(i, m4); inst.setColorAt(i, col.setRGB(r / 255, gg / 255, b / 255, THREE.SRGBColorSpace)); });
     const holder = new THREE.Group(); holder.add(inst);
     inst.position.set(5, 5, 0); holder.scale.setScalar(0.62); holder.rotation.set(0, -Math.PI / 2, -Math.PI / 4);
-    const hand = new THREE.Group(); hand.position.set(0, -10.5, -0.5); hand.add(holder); parts.rArm.add(hand);
+    const hand = new THREE.Group(); hand.position.set(-(ax - 5), -10.5, -0.5); hand.add(holder); parts.rArm.add(hand);
     parts.rArm.userData.hold = true;
+    if (ench) addGlint(inst);
   }
 }
 
 function frame(now) {
   raf = requestAnimationFrame(frame);
-  const t = (now - t0) / 1000;
+  const t = (now - t0) / 1000; glintU.time.value = t;
   if (spin && !dragging) rotY += 0.006;
   root.rotation.y = rotY;
   const sw = walk ? Math.sin(t * 6) * 0.6 : 0, idle = Math.sin(t * 1.6) * 0.05;
@@ -532,97 +682,133 @@ function frame(now) {
   renderer.render(scene, camera);
 }
 
-/* ---------- read a pack ---------- */
-async function readPack(url) {
-  const JSZip = await loadZip();
-  const buf = await (await fetch(url)).arrayBuffer();
-  const zip = await JSZip.loadAsync(buf);
-  const files = Object.keys(zip.files);
-  const armorSets = {}, items = {}, skins = [];
-  const img = async name => loadImg(URL.createObjectURL(await zip.file(name).async('blob')));
-  // nested packs inside .mcaddon / .zip
-  for (const f of files.filter(f => /\.(mcpack|zip)$/i.test(f))) {
-    try { const inner = await JSZip.loadAsync(await zip.file(f).async('arraybuffer')); Object.keys(inner.files).forEach(k => { zip.file(f + '/' + k, inner.files[k].async('uint8array')); }); } catch (e) {}
-  }
-  const all = Object.keys(zip.files);
-  for (const f of all) {
-    let m = f.match(/textures\/models\/armor\/([a-z_]+?)_([12])\.png$/i);
-    if (m) { try { (armorSets[m[1].toLowerCase()] ||= {})[m[2]] = await img(f); } catch (e) {} continue; }
-    m = f.match(/textures\/items\/([a-z0-9_]+)\.png$/i);
-    if (m) { try { const i = await img(f); if (i.width === i.height && i.width <= 128) items[m[1].toLowerCase()] = i; } catch (e) {} }
-  }
-  const sj = all.find(f => /(^|\/)skins\.json$/i.test(f));
-  if (sj) {
-    try {
-      const base = sj.replace(/skins\.json$/i, ''); const j = JSON.parse(await zip.file(sj).async('string'));
-      for (const s of j.skins || []) { const p = base + s.texture; if (zip.file(p)) skins.push({ name: s.localization_name || s.texture, img: await img(p), slim: /slim/i.test(s.geometry || '') }); }
-    } catch (e) {}
-  }
-  return { armorSets, items, skins };
-}
-
+/* ---------- UI ---------- */
 const nice = s => s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-const ITEM_ORDER = ['netherite_sword', 'diamond_sword', 'iron_sword', 'gold_sword', 'stone_sword', 'wood_sword', 'totem', 'apple_golden', 'ender_pearl', 'bow_standby'];
+const ITEM_ORDER = ['netherite_sword', 'diamond_sword', 'iron_sword', 'gold_sword', 'stone_sword', 'wood_sword', 'mace', 'totem', 'apple_golden', 'ender_pearl', 'bow_standby'];
+const esc = t => String(t).replace(/[<>&"]/g, '');
 function fillSelects() {
-  const s = state;
-  $('to-skin').innerHTML = `<option value="-1">Default skin</option>` + s.skins.map((k, i) => `<option value="${i}">${k.name.replace(/[<>&"]/g, '')}</option>`).join('') + (s.custom ? `<option value="custom">Your skin</option>` : '');
+  const s = S, P = s.pack;
+  $('to-skin').innerHTML = `<option value="-1">Default skin</option>` + P.skins.map((k, i) => `<option value="${i}">${esc(k.name)}</option>`).join('') + (s.custom ? `<option value="custom">${esc(s.custom.label)}</option>` : '');
   $('to-skin').value = s.skinSel;
-  const sets = Object.keys(s.armorSets);
-  $('to-armor').innerHTML = `<option value="">No armor</option>` + sets.map(k => `<option value="${k}">${nice(k)}</option>`).join('');
+  const sets = Object.keys(P.armorSets).sort((a, b) => Object.keys(SETS).indexOf(b) - Object.keys(SETS).indexOf(a));
+  $('to-armor').innerHTML = `<option value="">No armor</option>` + sets.map(k => { const td = SLOTS.some(sl => P.att[SETS[k] + '_' + sl]); return `<option value="${k}">${nice(k)}${td ? ' (3D)' : ''}</option>`; }).join('');
   $('to-armor').value = s.armor || '';
-  const it = Object.keys(s.items).sort((a, b) => ((ITEM_ORDER.indexOf(a) + 1 || 99) - (ITEM_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
+  const it = Object.keys(P.items).filter(k => !/_(helmet|chestplate|leggings|boots)$|^bow_pulling|^broken_/.test(k)).sort((a, b) => ((ITEM_ORDER.indexOf(a) + 1 || 99) - (ITEM_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
   $('to-item').innerHTML = `<option value="">Nothing</option>` + it.map(k => `<option value="${k}">${nice(k)}</option>`).join('');
   $('to-item').value = s.item || '';
   $('to-armor').disabled = !sets.length; $('to-item').disabled = !it.length;
+  const subs = s.subs;
+  $('to-setwrap').hidden = !subs.length;
+  $('to-set').innerHTML = subs.map(x => `<option value="${esc(x.folder)}">${esc(x.name)}</option>`).join('');
+  if (subs.length) $('to-set').value = s.sub;
+  $('to-ench').textContent = '✨ Enchanted: ' + (s.ench ? 'on' : 'off'); $('to-ench').classList.toggle('on', s.ench);
+  $('to-slim').textContent = 'Slim: ' + (s.slim ? 'on' : 'off');
+}
+async function applyGlint() {
+  const img = (await imgFrom(S.pack.glint)) || (await imgFrom(S.pack.aglint));
+  const src = img || defaultGlint();
+  const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); g.drawImage(src, 0, 0, 16, 16);
+  const d = g.getImageData(0, 0, 16, 16).data; let sat = 0; for (let i = 0; i < d.length; i += 4) sat += Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]);
+  glintU.tint.value.set(sat / 256 < 12 ? 0x9a5cff : 0xffffff);
+  const t = new THREE.Texture(src); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true;
+  glintU.glint.value = t;
+}
+async function rescan() {
+  S.pack = await scanPack(S.P, S.sub); addDemo(S.pack);
+  if (S.armor && !S.pack.armorSets[S.armor]) S.armor = '';
+  if (S.item && !S.pack.items[S.item]) S.item = '';
+  await applyGlint(); fillSelects(); await buildPlayer();
 }
 
 async function open(p) {
   $('tryon').hidden = false; document.body.style.overflow = 'hidden';
-  $('to-title').textContent = p.name; $('to-msg').textContent = 'Opening pack…';
+  $('to-title').textContent = p.name; flash('Opening pack…', 0);
   initScene(); resize();
   const base = await loadImg(defaultSkin().toDataURL());
-  state = { skinImg: base, defaultImg: base, slim: false, skinSel: '-1', armorSets: {}, items: {}, skins: [], armor: '', item: '', custom: state?.custom || null };
-  fillSelects(); buildPlayer(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+  const custom = S?.custom || null;
+  S = { skinImg: custom ? custom.img : base, defaultImg: base, slim: custom ? custom.slim : false, skinSel: custom ? 'custom' : '-1', custom, P: [], subs: [], sub: '', pack: { armorSets: {}, items: {}, skins: [], att: {}, geos: {}, files: new Map() }, armor: '', item: '', ench: false };
+  await applyGlint(); fillSelects(); buildPlayer(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
   try {
-    const r = await readPack(p.file);
-    Object.assign(state, r);
-    const sets = Object.keys(r.armorSets);
-    state.armor = ['netherite', 'diamond', 'iron', 'gold', 'chain', 'leather'].find(k => r.armorSets[k]) || sets[0] || '';
-    state.item = ITEM_ORDER.find(k => r.items[k]) || '';
-    if (r.skins.length) { state.skinSel = '0'; state.skinImg = r.skins[0].img; state.slim = r.skins[0].slim; }
-    else if (state.custom) { state.skinSel = 'custom'; state.skinImg = state.custom.img; state.slim = state.custom.slim; }
-    $('to-slim').textContent = 'Slim: ' + (state.slim ? 'on' : 'off');
-    fillSelects(); buildPlayer();
-    $('to-msg').textContent = (!sets.length && !Object.keys(r.items).length && !r.skins.length) ? 'No armor, items or skins in this pack — try your own skin' : '';
-    if ($('to-msg').textContent) setTimeout(() => $('to-msg').textContent = '', 3500);
-  } catch (e) { $('to-msg').textContent = 'Could not open this pack'; console.error(e); }
+    S.P = await openPackZip(p.file);
+    S.subs = S.P.flatMap(x => x.subs);
+    S.sub = S.subs.length ? (S.subs.find(x => /normal|default/i.test(x.name)) || S.subs[0]).folder : '';
+    S.pack = await scanPack(S.P, S.sub); addDemo(S.pack);
+    const P = S.pack;
+    S.armor = ['netherite', 'diamond', 'iron', 'gold', 'chain', 'leather'].find(k => P.armorSets[k]) || Object.keys(P.armorSets)[0] || '';
+    S.item = ITEM_ORDER.find(k => P.items[k]) || Object.keys(P.items)[0] || '';
+    S.ench = !!(P.glint || P.aglint);
+    if (P.skins.length && !custom) { S.skinSel = '0'; S.skinImg = await imgFrom(P.skins[0].entry); S.slim = P.skins[0].slim; }
+    await applyGlint(); fillSelects(); await buildPlayer();
+    const nothing = !Object.keys(P.armorSets).length && !Object.keys(P.items).length && !P.skins.length && !S.ench;
+    flash(nothing ? 'Nothing to show for this pack — try your own skin' : '', nothing ? 3500 : 1);
+  } catch (e) { flash('Could not open this pack'); console.error(e); }
 }
 function close() { $('tryon').hidden = true; document.body.style.overflow = ''; cancelAnimationFrame(raf); }
+
+// glint-only packs: show the glint on a plain built-in sword + armor drawn in code
+function demoGear() {
+  const sw = document.createElement('canvas'); sw.width = sw.height = 16; const g = sw.getContext('2d');
+  const P = [[13, 2, '#e8f4ff'], [12, 3, '#bfe0f5'], [11, 4, '#bfe0f5'], [10, 5, '#9cc7e6'], [9, 6, '#9cc7e6'], [8, 7, '#7fb0d6'], [7, 8, '#7fb0d6'], [6, 9, '#5f93bd'], [14, 1, '#ffffff'], [12, 2, '#9cc7e6'], [13, 3, '#7fb0d6'], [11, 3, '#e8f4ff'], [10, 4, '#e8f4ff'], [9, 5, '#bfe0f5'], [8, 6, '#bfe0f5'], [7, 7, '#9cc7e6'], [6, 8, '#9cc7e6'], [11, 5, '#5f93bd'], [10, 6, '#5f93bd'], [9, 7, '#4b7aa3'], [8, 8, '#4b7aa3'], [7, 9, '#4b7aa3'],
+    [4, 9, '#3a2a1a'], [5, 10, '#3a2a1a'], [6, 11, '#3a2a1a'], [7, 12, '#3a2a1a'], [5, 9, '#6b4a2f'], [6, 10, '#8a6440'], [7, 11, '#6b4a2f'], [4, 12, '#5a3d27'], [3, 13, '#6b4a2f'], [2, 14, '#4a3020'], [5, 11, '#8a6440'], [3, 12, '#8a6440'], [8, 12, '#3a2a1a'], [4, 8, '#3a2a1a']];
+  P.forEach(([x, y, c]) => { g.fillStyle = c; g.fillRect(x, y, 1, 1); });
+  const ar = document.createElement('canvas'); ar.width = 64; ar.height = 32; const a = ar.getContext('2d');
+  const fill = (u, v, w, h, d, c) => { a.fillStyle = c; a.fillRect(u + d, v, w * 2, d); a.fillRect(u, v + d, 2 * (w + d), h); };
+  fill(0, 0, 8, 8, 8, '#5d6470'); fill(16, 16, 8, 12, 4, '#4f5561'); fill(40, 16, 4, 12, 4, '#4f5561'); fill(0, 16, 4, 12, 4, '#4f5561');
+  a.fillStyle = '#5a616d'; for (let y = 0; y < 32; y += 3) for (let x = (y / 3) % 2; x < 64; x += 2) if (a.getImageData(x, y, 1, 1).data[3]) a.fillRect(x, y, 1, 1);
+  a.clearRect(9, 11, 6, 2);
+  a.clearRect(0, 16, 16, 7);
+  return { sword: sw, armor: ar };
+}
+function addDemo(P) {
+  if (!(P.glint || P.aglint) || Object.keys(P.armorSets).length || Object.keys(P.items).length) return;
+  const d = demoGear(); P.armorSets.demo = { 1: { img: d.armor } }; P.items.demo_sword = { img: d.sword };
+}
 
 $('to-close').onclick = close;
 $('tryon').addEventListener('click', e => { if (e.target.id === 'tryon') close(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tryon').hidden) close(); });
-$('to-armor').onchange = e => { state.armor = e.target.value; buildPlayer(); };
-$('to-item').onchange = e => { state.item = e.target.value; buildPlayer(); };
-$('to-skin').onchange = e => {
-  const v = e.target.value; state.skinSel = v;
-  if (v === '-1') { state.skinImg = state.defaultImg; state.slim = false; }
-  else if (v === 'custom') { state.skinImg = state.custom.img; state.slim = state.custom.slim; }
-  else { const k = state.skins[+v]; state.skinImg = k.img; state.slim = k.slim; }
-  $('to-slim').textContent = 'Slim: ' + (state.slim ? 'on' : 'off'); buildPlayer();
+$('to-armor').onchange = e => { S.armor = e.target.value; buildPlayer(); };
+$('to-item').onchange = e => { S.item = e.target.value; buildPlayer(); };
+$('to-set').onchange = e => { S.sub = e.target.value; flash('Loading setting…', 0); rescan().then(() => flash('', 1)); };
+$('to-ench').onclick = () => { S.ench = !S.ench; fillSelects(); buildPlayer(); };
+$('to-skin').onchange = async e => {
+  const v = e.target.value; S.skinSel = v;
+  if (v === '-1') { S.skinImg = S.defaultImg; S.slim = false; }
+  else if (v === 'custom') { S.skinImg = S.custom.img; S.slim = S.custom.slim; }
+  else { const k = S.pack.skins[+v]; S.skinImg = await imgFrom(k.entry); S.slim = k.slim; }
+  fillSelects(); buildPlayer();
 };
-$('to-slim').onclick = () => { state.slim = !state.slim; if (state.skinSel === 'custom') state.custom.slim = state.slim; $('to-slim').textContent = 'Slim: ' + (state.slim ? 'on' : 'off'); buildPlayer(); };
+$('to-slim').onclick = () => { S.slim = !S.slim; if (S.skinSel === 'custom') S.custom.slim = S.slim; fillSelects(); buildPlayer(); };
 $('to-walk').onclick = () => { walk = !walk; $('to-walk').textContent = walk ? 'Stand' : 'Walk'; };
 $('to-spin').onclick = () => { spin = !spin; $('to-spin').textContent = 'Spin: ' + (spin ? 'on' : 'off'); };
-$('to-upload').onchange = async e => {
-  const f = e.target.files[0]; if (!f) return;
-  const img = await loadImg(URL.createObjectURL(f));
-  if (img.width !== 64 || (img.height !== 64 && img.height !== 32)) { $('to-msg').textContent = 'Skins must be 64×64 (or 64×32) PNG'; setTimeout(() => $('to-msg').textContent = '', 3000); return; }
-  state.custom = { img, slim: state.slim }; state.skinSel = 'custom'; state.skinImg = img; fillSelects(); buildPlayer();
-};
+const isSlim = img => { const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g = c.getContext('2d'); g.drawImage(img, 0, 0); return img.height === 64 && g.getImageData(55, 20, 1, 1).data[3] === 0; };
+function useSkin(img, label, slim) {
+  if (img.width !== 64 || (img.height !== 64 && img.height !== 32)) { flash('Skins must be 64×64 (or 64×32)'); return; }
+  S.custom = { img, slim: slim ?? isSlim(img), label }; S.skinSel = 'custom'; S.skinImg = img; S.slim = S.custom.slim; fillSelects(); buildPlayer();
+}
+$('to-upload').onchange = async e => { const f = e.target.files[0]; if (!f) return; useSkin(await loadImg(URL.createObjectURL(f)), 'Your skin'); };
+async function loadName() {
+  const name = $('to-name').value.trim(); if (!name) return;
+  const ed = $('to-ed').value; flash('Looking up ' + name + '…', 0);
+  try {
+    if (ed === 'java') {
+      if (!/^[A-Za-z0-9_]{2,16}$/.test(name)) throw new Error('That is not a valid Java name');
+      useSkin(await loadImg('https://mc-heads.net/skin/' + encodeURIComponent(name)), name);
+    } else {
+      const x = await (await fetch('https://api.geysermc.org/v2/xbox/xuid/' + encodeURIComponent(name))).json();
+      if (!x.xuid) throw new Error('Gamertag not found');
+      const sk = await (await fetch('https://api.geysermc.org/v2/skin/' + x.xuid)).json();
+      if (!sk.texture_id) throw new Error('No Bedrock skin saved for ' + name + ' (they need to have joined a Geyser server once)');
+      useSkin(await loadImg('https://textures.minecraft.net/texture/' + sk.texture_id), name, sk.is_steve === false ? true : undefined);
+    }
+    flash('', 1);
+  } catch (err) { flash(err.message && err.message.length < 120 ? err.message : 'Could not find that skin', 5000); }
+}
+$('to-load').onclick = loadName;
+$('to-name').addEventListener('keydown', e => { if (e.key === 'Enter') loadName(); });
+
 window.openTryOn = open;
 </script>
-
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.try');if(b&&window.openTryOn)window.openTryOn({file:b.dataset.file,name:b.dataset.name})});</script>
 </body>
 </html>
