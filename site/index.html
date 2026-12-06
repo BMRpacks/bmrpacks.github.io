@@ -486,6 +486,7 @@ footer a{color:inherit}
 .gover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(0,0,0,.45);font-family:var(--px);cursor:pointer;text-align:center}
 .gover[hidden]{display:none}.gover b{font-size:36px;font-weight:400;text-shadow:0 3px 0 #000}.gover span{font-size:16px;color:#e9ecf3}
 /* ===== v7: hamburger menu ===== */
+.soon{font-size:11px;font-family:Inter,sans-serif;font-weight:800;letter-spacing:.5px;background:#ffd23f;color:#0b0b0f;border-radius:4px;padding:1px 5px;margin-left:4px}
 .mwrap{position:relative;flex:none}
 .burger{width:40px;height:38px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:0}
 .burger:hover{background:var(--panel2)}
@@ -722,7 +723,7 @@ function route(){
   const [kind,arg]=h.includes('/')?[h.split('/')[0],h.slice(h.indexOf('/')+1)]:[h,''];
   if(kind==='pack'){const o=ALL.find(p=>p.id===arg&&p.old_of);if(o){location.replace('#pack/'+encodeURIComponent(o.old_of));return}}
   const t=CFG.tabs.find(x=>x.id===kind), mk=kind==='maker'&&CFG.tabs.find(x=>x.id===arg), pk=kind==='pack'&&PACKS.find(p=>p.id===arg);
-  const extra=[['home','🏠','Home'],['top','🏆','Top packs'],['requests','💡','Requests'],['stats','📊','Stats'],['quiz','🎯','Which pack is for me?'],['compare','⚖','Compare packs'],['play','🎮','Block Runner'],['install','📦','How to install']];
+  const extra=[['home','🏠','Home'],['top','🏆','Top packs'],['requests','💡','Requests'],['stats','📊','Stats'],['play','🎮','Block Runner'],['install','📦','How to install']];
   const cur=t||mk||(pk&&tabOf(pk.tab));const isHome=!cur&&!['stats','top','requests','me','quiz','play','compare','install'].includes(kind);
   document.getElementById('tabs').innerHTML=CFG.tabs.map(x=>`<a class="tab ${cur&&cur.id===x.id?'on':''}" href="#${x.id}" style="--c:${x.color}"><span class="dot"></span>${esc(x.name)}</a>`).join('');
   document.getElementById('ddm').innerHTML=extra.filter(x=>API()||!['top','requests','stats'].includes(x[0])).map(([id,ic,n])=>`<a href="#${id}" class="${(id==='home'?isHome:kind===id)?'on':''}"><span class="ic">${ic}</span>${n}</a>`).join('')+
@@ -1038,7 +1039,7 @@ function installPage(){document.documentElement.style.setProperty('--accent','#3
   const G={phone:['📱 Phone & tablet',[['Download the pack','Tap the ⬇ Download button. You get a .mcpack (or .mcaddon) file.'],['Open it','Tap the downloaded file (on iPhone: in the Files app, tap Share and pick Minecraft). Minecraft opens and says "Import started" then "Successfully imported".'],['Turn it on','Settings → Global Resources → My Packs → pick the pack → Activate. Packs with ⚙ settings: tap the gear to choose an option.'],['Done','Join a world or server. If you don\'t see it, restart Minecraft.']]],
    windows:['💻 Windows',[['Download the pack','Click ⬇ Download.'],['Double-click the file','Minecraft Bedrock (Windows) opens and imports it automatically.'],['Turn it on','Settings → Global Resources → My Packs → Activate the pack.'],['Did it open something else?','Right-click the file → Open with → Minecraft.']]],
    console:['🎮 Xbox, PlayStation & Switch',[['Consoles can\'t open files','A console can\'t open a downloaded file directly.'],['Use a world from a phone or PC','Import the pack on phone or Windows, add it to a world under Resource Packs, then upload that world to a Realm.'],['Join the Realm on console','The pack downloads automatically when you join.'],['Or join a server','Servers that use the pack send it to you when you join.']]],
-   java:['☕ Java Edition',[['These packs are for Bedrock','.mcpack files are Bedrock packs. Java Edition can\'t use them.'],['Look for a Java version','Ask the maker in the Discord if there is a Java version of the pack.']]]};
+   java:['☕ Java Edition <span class="soon">SOON</span>',[['Java Edition is coming soon','Right now the packs here are for Bedrock (.mcpack). Java Edition packs are on the way.'],['Want a Java version?','Ask the maker in the Discord, or post it on the Requests board.']]]};
   const g=G[INST];
   return`<div class="wrap"><div class="pagehead"><h1 style="--c:#3ddc84">📦 How to install a pack</h1><p>Takes about a minute. Pick your device.</p></div>
     <div class="chips filters">${Object.entries(G).map(([k,[l]])=>`<button class="chip ${INST===k?'on':''}" data-inst="${k}" style="--c:#3ddc84">${l}</button>`).join('')}</div>
