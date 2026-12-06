@@ -442,6 +442,48 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
 .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
 .news div{background:rgba(0,0,0,.25);border-radius:10px;padding:10px}.news small{color:#aab0e8;font-size:11px}.news p{margin:4px 0 0;font-size:13px;line-height:1.45}
 .motm{display:inline-block;margin-top:12px;color:#ffd23f;text-decoration:none;font-size:14px}.motm b{color:var(--c,#ffd23f)}
+/* ===== v6: bundles, compare, quiz, install, comments, game ===== */
+.rt{color:#ffd23f;font-size:12px;letter-spacing:1px;margin-left:8px;white-space:nowrap}.rt small{color:var(--muted);letter-spacing:0;margin-left:4px}
+.counts{flex-wrap:wrap;gap:6px}.counts .cr{display:flex;gap:6px;align-items:center;margin-left:auto}.bnd{white-space:nowrap}
+.bnd{padding:4px 9px!important;font-size:12px!important;margin:0!important}.bnd.on{border-color:#3ddc84;color:#3ddc84}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3 .bnd{padding:10px!important;font-size:14px!important}
+.howto{font-size:13px;color:var(--muted);text-align:center;text-decoration:none}.howto:hover{color:var(--text)}
+footer a{color:inherit}
+#bundlebar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(760px,calc(100% - 20px));
+  background:rgba(18,19,26,.95);backdrop-filter:blur(8px);border:1px solid #3ddc8466;border-radius:14px;padding:10px 12px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.bb-l{display:flex;gap:10px;align-items:center;min-width:0}.bb-l b{font-family:var(--px);font-weight:400;font-size:17px}.bb-l span{font-size:13px;color:var(--muted);white-space:nowrap}
+.bb-ic{display:flex}.bb-ic img{width:26px;height:26px;border-radius:6px;border:2px solid #12131a;margin-left:-6px;image-rendering:pixelated;background:#222}
+.bb-r{display:flex;gap:8px}.bb-r .btn{margin:0;padding:9px 12px;font-size:14px}
+@media (max-width:560px){#bundlebar{flex-direction:column;align-items:stretch}.bb-ic{display:none}.bb-r .btn{flex:1}}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;margin-bottom:16px}
+.cmpcol{display:flex;flex-direction:column;gap:8px}.cmpsel{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px;font:inherit}
+.cmpst{aspect-ratio:3/4;max-height:460px}.empty-st{display:grid;place-items:center;color:var(--muted)}
+.cmpname{font-family:var(--px);font-size:20px;text-align:center;text-decoration:none}
+.vs{align-self:center;font-family:var(--px);font-size:34px;color:#ffd23f;text-shadow:0 3px 0 #000}
+.cmptbl{width:100%;border-collapse:collapse;font-size:14px}.cmptbl th,.cmptbl td{padding:8px;border-bottom:1px solid var(--line);text-align:left}.cmptbl td:first-child{color:var(--muted)}
+.cmpbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media (max-width:640px){.cmp{grid-template-columns:1fr 1fr;gap:8px}.vs{display:none}.cmpname{font-size:15px}}
+.quizbar{height:8px;background:#1d1f29;border-radius:4px;overflow:hidden;margin-bottom:14px}.quizbar i{display:block;height:100%;background:#ffd23f;transition:width .3s}
+.quiz h2{margin:0 0 14px}.qans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.qa{background:var(--panel2);border:2px solid var(--line);color:var(--text);border-radius:12px;padding:18px;font:600 17px Inter,sans-serif;cursor:pointer;text-align:left;transition:.15s}
+.qa:hover{border-color:#ffd23f;transform:translateY(-2px)}
+@media (max-width:560px){.qans{grid-template-columns:1fr}}
+.qres{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.qr{position:relative}.qrank{position:absolute;top:-14px;left:-8px;font-size:34px;z-index:2}
+.qwhy{font-size:13px;color:var(--muted);margin:8px 4px 0}
+.steps{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.step{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.step span{flex:none;width:34px;height:34px;border-radius:8px;background:#3ddc84;color:#0b0b0f;display:grid;place-items:center;font-family:var(--px);font-size:20px}
+.step b{font-size:16px}.step p{margin:4px 0 0;color:#c3c8d4;line-height:1.5}
+.cmts textarea{width:100%;min-height:64px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px;font:inherit;resize:vertical;margin-top:8px}
+.cmts .row{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:6px}.cmts .cnt{color:var(--muted);font-size:12px}
+.rate{display:flex;align-items:center;gap:2px}.rate button{background:none;border:0;color:#ffd23f;font-size:26px;cursor:pointer;padding:0 2px;line-height:1}.rate small{margin-left:8px;color:var(--muted)}
+.cm{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.cm img{width:32px;height:32px;border-radius:50%}.cm p{margin:4px 0 0!important;white-space:pre-line;word-break:break-word}
+.cm .meta{align-items:center}.cm .meta b{font-weight:600}.cmdel{background:none;border:0;cursor:pointer;margin-left:auto;opacity:.6}
+#cml{margin-top:10px}
+.game{position:relative;border-radius:14px;overflow:hidden;border:3px solid #2a2c38;box-shadow:0 20px 50px -20px #000}
+.game canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}
+.gover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(0,0,0,.45);font-family:var(--px);cursor:pointer;text-align:center}
+.gover[hidden]{display:none}.gover b{font-size:36px;font-weight:400;text-shadow:0 3px 0 #000}.gover span{font-size:16px;color:#e9ecf3}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -468,7 +510,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
   <a class="acct" id="acct" href="#me">Log in</a>
 </div></nav>
 <div id="app"></div>
-<footer><img src="assets/logo.png" alt="">BMR Packs · updates automatically from the Discord · Not affiliated with Mojang or Microsoft.</footer>
+<footer><img src="assets/logo.png" alt="">BMR Packs · updates automatically from the Discord · <a href="#install">How to install</a> · <a href="#quiz">Pack quiz</a> · <a href="#compare">Compare</a> · <a href="#play">Block Runner</a> · Not affiliated with Mojang or Microsoft.</footer>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const size=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
@@ -519,7 +561,7 @@ function card(p){
       ${p.description?`<p class="desc">${esc(p.description)}</p>`:''}
       ${p.note&&p.note!==p.description?`<p class="desc" style="color:var(--muted)">${esc(p.note)}</p>`:''}
       <div class="meta"><span>by ${esc(p.author)}</span><i>•</i><span>${ago(p.posted)}</span><i>•</i><span>${size(p.size)}</span></div>
-      <div class="counts"><span title="Downloads">⬇ <b data-dlc="${esc(p.id)}">${fmt(dls(p.id))}</b></span>${likeBtn(p,'small')}</div>
+      <div class="counts"><span title="Downloads">⬇ <b data-dlc="${esc(p.id)}">${fmt(dls(p.id))}</b>${starsHtml(ratingOf(p).a,ratingOf(p).n)}</span><span class="cr">${bundleBtn(p)}${likeBtn(p,'small')}</span></div>
       <div class="cardbtns">${dlBtn(p)}${tryBtn(p)}</div>
     </div></article>`;
 }
@@ -536,6 +578,7 @@ function home(){
       <p>${esc(CFG.tagline||'')}</p>
       <div class="row">
         <a class="btn" href="#${CFG.tabs[0]?.id||'home'}">Browse packs</a>
+        <a class="btn ghost" href="#quiz">🎯 Which pack is for me?</a>
         ${CFG.discord_invite?`<a class="btn discord" href="${esc(CFG.discord_invite)}" target="_blank" rel="noopener">Join the Discord</a>`:''}
       </div>
       <div class="stats">
@@ -597,7 +640,7 @@ function details(p){
   return `<div class="wrap det" style="--c:${t.color}">
     <a class="back" href="#${p.tab}">← ${esc(t.name)}${t.id==='creators'?'':"'s Packs"}</a>
     <div class="dhead">${p.icon?`<img class="dicon" src="${esc(p.icon)}" alt="">`:''}
-      <div><h1>${esc(p.name)}</h1><div class="meta"><a class="who" href="#maker/${p.tab}">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:''}${esc(p.author)}</a><i>•</i><span>${ago(p.posted)}</span>${p.version?`<i>•</i><span>v${esc(p.version)}</span>`:''}<i>•</i><span class="tabname">${esc(t.name)}</span></div></div></div>
+      <div><h1>${esc(p.name)}</h1><div class="meta"><a class="who" href="#maker/${p.tab}">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:''}${esc(p.author)}</a>${ratingOf(p).n?'<i>•</i>'+starsHtml(ratingOf(p).a,ratingOf(p).n):''}<i>•</i><span>${ago(p.posted)}</span>${p.version?`<i>•</i><span>v${esc(p.version)}</span>`:''}<i>•</i><span class="tabname">${esc(t.name)}</span></div></div></div>
     <div class="dgrid">
       <div class="dmain">
         ${hasSky?`<div class="skyv" id="skyv"><canvas></canvas><div class="sv-top"><b>🌌 Sky preview</b><span>drag to look around</span></div><button class="sv-fs" title="Full screen">⛶</button>
@@ -612,10 +655,13 @@ function details(p){
         ${inside.length?`<div class="box"><h3>What's inside</h3><div class="inside">${inside.map(([k,v])=>`<div><span>${INSIDE_ICON[k]||'📦'}</span><b>${esc(k)}</b><small>${v} file${v==1?'':'s'}</small></div>`).join('')}</div></div>`:''}
         ${versionsBox(p)}
         ${checkBox(p)}
+        ${commentsBox(p)}
       </div>
       <aside class="dside">
         <div class="box act">${dlBtn(p,'big')}${tryBtn(p)}
-          <div class="row2">${likeBtn(p)}<button class="btn ghost" id="share">🔗 Copy link</button></div></div>
+          <div class="row2">${likeBtn(p)}<button class="btn ghost" id="share">🔗 Copy link</button></div>
+          <div class="row3">${bundleBtn(p)}<a class="btn ghost" href="#compare/${encodeURIComponent(p.id)}/">⚖ Compare</a></div>
+          <a class="howto" href="#install">📦 How do I install this?</a></div>
         <div class="box"><h3>Info</h3><dl>
           <dt>Downloads</dt><dd data-dlc="${esc(p.id)}">${fmt(dls(p.id))}</dd>
           <dt>Size</dt><dd>${size(p.size)}</dd>
@@ -631,6 +677,7 @@ function details(p){
   </div>`;
 }
 function wireDetails(p){
+  fillComments();
   const sv=document.getElementById('skyv');if(sv){if(window.skyViewer)skyViewer(sv,p);else window.__skyPending=[sv,p]}
   const st=document.getElementById('setv');if(st){if(window.settingsViewer)settingsViewer(st,p);else window.__setPending=[st,p]}
   const cmp=document.getElementById('cmp');
@@ -649,7 +696,7 @@ function maker(t){
     <div class="prof">${av?`<img class="pav" src="${esc(av)}" alt="">`:`<div class="pav ph">${esc(t.name[0]||'?')}</div>`}
       <div><h1>${esc(t.name)}</h1><p>${esc(t.bio||t.about||`Texture pack maker in the BMR Discord.`)}</p>
       <div class="pstats"><div><b>${list.length}</b><span>Packs</span></div><div><b>${fmt(D)}</b><span>Downloads</span></div><div><b>${fmt(L)}</b><span>Likes</span></div></div>
-      <a class="btn ghost" href="#${t.id}">See all packs →</a></div></div>
+      <div class="row"><a class="btn ghost" href="#${t.id}">See all packs →</a>${list.length>1?`<button class="btn" data-dlall="${t.id}">⬇ Download all as one file</button>`:''}</div></div></div>
     ${best&&(D+L)?`<h2>Most popular</h2>${grid([best],'')}`:''}
     <h2>All packs</h2>${grid(list,`When ${esc(t.name)} posts a pack in the Discord it appears here automatically.`)}
   </div>`;
@@ -660,11 +707,11 @@ function route(){
   const [kind,arg]=h.includes('/')?[h.split('/')[0],h.slice(h.indexOf('/')+1)]:[h,''];
   if(kind==='pack'){const o=ALL.find(p=>p.id===arg&&p.old_of);if(o){location.replace('#pack/'+encodeURIComponent(o.old_of));return}}
   const t=CFG.tabs.find(x=>x.id===kind), mk=kind==='maker'&&CFG.tabs.find(x=>x.id===arg), pk=kind==='pack'&&PACKS.find(p=>p.id===arg);
-  const extra=[['top','🏆','Top'],['requests','💡','Requests'],['stats','📊','Stats']];
+  const extra=[['top','🏆','Top'],['requests','💡','Requests'],['stats','📊','Stats'],['quiz','🎯','Quiz'],['play','🎮','Play']];
   const cur=t||mk||(pk&&tabOf(pk.tab));
-  document.getElementById('tabs').innerHTML=`<a class="tab ${!cur&&!['stats','top','requests','me'].includes(kind)?'on':''}" href="#home">Home</a>`+
+  document.getElementById('tabs').innerHTML=`<a class="tab ${!cur&&!['stats','top','requests','me','quiz','play','compare','install'].includes(kind)?'on':''}" href="#home">Home</a>`+
     CFG.tabs.map(x=>`<a class="tab ${cur&&cur.id===x.id?'on':''}" href="#${x.id}" style="--c:${x.color}"><span class="dot"></span>${esc(x.name)}</a>`).join('')+
-    (API()?extra.map(([id,ic,n])=>`<a class="tab ex ${kind===id?'on':''}" href="#${id}" title="${n}">${ic}<span>${n}</span></a>`).join(''):'')+
+    (true?extra.filter(x=>API()||x[0]==='quiz'||x[0]==='play').map(([id,ic,n])=>`<a class="tab ex ${kind===id?'on':''}" href="#${id}" title="${n}">${ic}<span>${n}</span></a>`).join(''):'')+
     (CFG.discord_invite?`<a class="tab" href="${esc(CFG.discord_invite)}" target="_blank" rel="noopener">Discord</a>`:'');
   document.querySelector('.tabs').classList.remove('open');
   const app=document.getElementById('app');
@@ -674,6 +721,10 @@ function route(){
   else if(kind==='stats'){app.innerHTML=statsPage();fillStats();document.title=`Stats · ${CFG.site_name}`}
   else if(kind==='top'){app.innerHTML=topPage();fillTop();document.title=`Leaderboard · ${CFG.site_name}`}
   else if(kind==='requests'){app.innerHTML=reqPage();fillReq();document.title=`Requests · ${CFG.site_name}`}
+  else if(kind==='compare'){const [a,b]=arg.split('/');app.innerHTML=comparePage(a,b);wireCompare(a,b);document.title=`Compare · ${CFG.site_name}`}
+  else if(kind==='quiz'){QA=[];app.innerHTML=quizPage();document.title=`Pack quiz · ${CFG.site_name}`}
+  else if(kind==='install'){app.innerHTML=installPage();document.title=`How to install · ${CFG.site_name}`}
+  else if(kind==='play'){app.innerHTML=playPage();startGame();document.title=`Block Runner · ${CFG.site_name}`}
   else if(kind==='me'){app.innerHTML=mePage();wireMe();document.title=`Profile · ${CFG.site_name}`}
   else if(kind==='pack'){app.innerHTML=`<div class="wrap"><div class="empty"><b>Pack not found</b>It may have been removed from the Discord. <a href="#home">Back home</a></div></div>`}
   else{app.innerHTML=home();document.title=CFG.site_name}
@@ -892,6 +943,157 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='rqf')return;e.pre
   try{await apiCall('/api/requests',{method:'POST',body:JSON.stringify({text:t.value,tab:document.getElementById('rqtab').value})});t.value='';RQS='new';route()}catch(err){note(err.message)}});
 
 window.meSkin=()=>ME&&ME.user.mc?skinUrl(ME.user.mc,ME.user.ed):Promise.resolve('');
+/*V6*/
+/* ================= v6: bundles, compare, quiz, install guide, comments + ratings, mini game ================= */
+/* --- star ratings --- */
+let RAT={};async function loadRatings(){if(!API())return;try{RAT=await apiCall('/api/ratings')}catch(e){}}
+const starsHtml=(a,n)=>n?`<span class="rt" title="${a} out of 5 from ${n} rating${n==1?'':'s'}">${'★'.repeat(Math.round(a))}${'☆'.repeat(5-Math.round(a))}<small>${a} (${n})</small></span>`:'';
+const ratingOf=p=>RAT[p.id]||{a:0,n:0};
+
+/* --- bundles: pick packs, download them as one .mcaddon --- */
+let BUNDLE=new Set();try{BUNDLE=new Set(JSON.parse(localStorage.getItem('bmr_bundle')||'[]'))}catch(e){}
+const saveBundle=()=>{try{localStorage.setItem('bmr_bundle',JSON.stringify([...BUNDLE]))}catch(e){}bundleBar()};
+function bundleBtn(p){return`<button class="btn ghost bnd ${BUNDLE.has(p.id)?'on':''}" data-bundle="${esc(p.id)}" title="Add to bundle">${BUNDLE.has(p.id)?'✓ In bundle':'➕ Bundle'}</button>`}
+function bundleBar(){let b=document.getElementById('bundlebar');const items=PACKS.filter(p=>BUNDLE.has(p.id));
+  if(!items.length){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.id='bundlebar';document.body.appendChild(b)}
+  const sz=items.reduce((s,p)=>s+(p.size||0),0);
+  b.innerHTML=`<div class="bb-l"><b>🎁 Bundle</b><span>${items.length} pack${items.length==1?'':'s'} · ${size(sz)}</span><div class="bb-ic">${items.slice(0,6).map(p=>`<img src="${esc(p.icon||'assets/favicon.png')}" title="${esc(p.name)}" alt="">`).join('')}</div></div>
+    <div class="bb-r"><button class="btn ghost" id="bbclear">Clear</button><button class="btn" id="bbdl">⬇ Download as one file</button></div>`;
+  document.querySelectorAll('[data-bundle]').forEach(x=>{const on=BUNDLE.has(x.dataset.bundle);x.classList.toggle('on',on);x.textContent=on?'✓ In bundle':'➕ Bundle'})}
+async function downloadBundle(ids,name){const items=PACKS.filter(p=>ids.includes(p.id));if(!items.length)return;
+  const btn=document.getElementById('bbdl');const set=t=>{if(btn)btn.textContent=t};
+  if(!window.JSZip){set('Loading…');await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+  const z=new JSZip();let i=0;
+  for(const p of items){set(`Adding ${++i}/${items.length}…`);const b=await (await fetch(p.file)).blob();
+    let fn=p.filename.replace(/[^\w.\- ]+/g,'_');if(!/\.(mcpack|mcaddon|zip)$/i.test(fn))fn+='.mcpack';if(/\.zip$/i.test(fn))fn=fn.replace(/\.zip$/i,'.mcpack');
+    z.file(fn,b);countDl(p.id)}
+  set('Packing…');const out=await z.generateAsync({type:'blob',compression:'STORE'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(out);a.download=(name||'BMR Packs bundle').replace(/[^\w\- ]+/g,'')+'.mcaddon';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);set('⬇ Download as one file');SND.play('ding');adv('dl')}
+
+/* --- compare two packs --- */
+function comparePage(a,b){document.documentElement.style.setProperty('--accent','#d9dde6');
+  const A=PACKS.find(p=>p.id===a),B=PACKS.find(p=>p.id===b);
+  const pick=(sel,other,side)=>`<select class="cmpsel" data-side="${side}"><option value="">Choose a pack…</option>${PACKS.filter(p=>p.id!==other).map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(p.name)} · ${esc(tabOf(p.tab).name)}</option>`).join('')}</select>`;
+  const col=(p,side,other)=>`<div class="cmpcol">${pick(p&&p.id,other&&other.id,side)}
+    ${p?`<div class="st-stage cmpst"><canvas id="cmp${side}"></canvas><span class="st-hint">drag to spin</span></div><a class="cmpname" href="#pack/${encodeURIComponent(p.id)}" style="color:${tabOf(p.tab).color}">${esc(p.name)}</a>`:`<div class="st-stage cmpst empty-st">Pick a pack</div>`}</div>`;
+  const rows=A&&B?[['Maker',p=>esc(tabOf(p.tab).name)],['Version',p=>esc(p.version||'-')],['Size',p=>size(p.size)],['Resolution',p=>esc(p.res||'-')],['Textures',p=>p.textures||0],['Settings',p=>p.settings||0],
+    ['Rating',p=>{const r=ratingOf(p);return r.n?`${r.a} ★ (${r.n})`:'-'}],['Downloads',p=>fmt(dls(p.id))],['Likes',p=>fmt(lks(p.id))],
+    ...[...new Set([...Object.keys(A.inside||{}),...Object.keys(B.inside||{})])].map(k=>[(INSIDE_ICON[k]||'')+' '+k,p=>(p.inside||{})[k]?`✔ ${(p.inside||{})[k]}`:'<span class="muted">—</span>'])]:[];
+  return`<div class="wrap"><div class="pagehead"><h1 style="--c:#d9dde6">⚖ Compare packs</h1><p>Pick two packs and see them side by side on the same player.</p></div>
+    <div class="cmp">${col(A,'a',B)}<div class="vs">VS</div>${col(B,'b',A)}</div>
+    ${rows.length?`<div class="box"><table class="cmptbl"><tr><th></th><th>${esc(A.name)}</th><th>${esc(B.name)}</th></tr>${rows.map(([l,f])=>`<tr><td>${l}</td><td>${f(A)}</td><td>${f(B)}</td></tr>`).join('')}</table>
+      <div class="row cmpbtns">${dlBtn(A)}${dlBtn(B)}</div></div>`:''}</div>`}
+function wireCompare(a,b){[['a',a],['b',b]].forEach(([s,id])=>{const p=PACKS.find(x=>x.id===id),cv=document.getElementById('cmp'+s);if(p&&cv){if(window.heroPlayer)heroPlayer(cv,p);else (window.__heroQ||(window.__heroQ=[])).push([cv,p])}});
+  document.querySelectorAll('.cmpsel').forEach(sel=>sel.onchange=()=>{const v=sel.value,side=sel.dataset.side;location.hash=`compare/${side==='a'?v:a||''}/${side==='b'?v:b||''}`})}
+
+/* --- which pack is for me? quiz --- */
+const QUIZ=[
+ {q:'How do you mostly play?',a:[['⚔️ PvP',{pvp:3,swords:2,hud:1}],['⛏️ Survival',{survival:3,armor:1,blocks:1}],['🏗️ Building',{blocks:3,sky:1}],['😎 Just vibing',{sky:2,festive:1}]]},
+ {q:'Which look do you like?',a:[['🌈 Bright & colourful',{bright:3}],['🌑 Dark & moody',{dark:3}],['✨ Clean & simple',{clean:3}],['🎄 Festive',{festive:3}]]},
+ {q:'What do you want to change most?',a:[['🗡️ Swords & armor',{swords:3,armor:3}],['🌌 The sky',{sky:4}],['❤️ HUD & hearts',{hud:4}],['🎨 Everything',{blocks:2,swords:1,armor:1,sky:1,hud:1}]]},
+ {q:'Settings in packs?',a:[['🎛️ Give me lots of options',{opts:3}],['👌 Keep it simple',{simple:3}]]}];
+let QA=[];
+function quizPage(){document.documentElement.style.setProperty('--accent','#ffd23f');
+  const i=QA.length;if(i>=QUIZ.length)return quizResult();const q=QUIZ[i];
+  return`<div class="wrap"><div class="pagehead"><h1 style="--c:#ffd23f">🎯 Which pack is for me?</h1><p>Question ${i+1} of ${QUIZ.length}</p></div>
+    <div class="quizbar"><i style="width:${i/QUIZ.length*100}%"></i></div>
+    <div class="box quiz"><h2>${q.q}</h2><div class="qans">${q.a.map(([l],k)=>`<button class="qa" data-qa="${k}">${l}</button>`).join('')}</div>
+    ${i?'<button class="chip" data-qback="1">◀ Back</button>':''}</div></div>`}
+function quizScore(p,w){const ins=p.inside||{},txt=[p.name,p.description,p.note,(p.tags||[]).join(' ')].join(' ').toLowerCase(),has=k=>txt.includes(k);let s=0,why=[];
+  const add=(n,r)=>{if(n>0){s+=n;if(r&&!why.includes(r))why.push(r)}};
+  add((w.swords||0)*(ins.Swords?1:0),'new swords');add((w.armor||0)*(ins.Armor||ins['3D models']?1:0),'armor');add((w.sky||0)*(ins.Sky?1:0),'a custom sky');
+  add((w.hud||0)*(ins.UI||ins.Hearts?1:0),'HUD / hearts');add((w.blocks||0)*(ins.Blocks?1:0),'block textures');
+  add((w.pvp||0)*(has('pvp')||ins.Swords?1:0),'made for PvP');add((w.festive||0)*(has('christmas')||has('xmas')||has('festive')||has('winter')?1:0),'festive');
+  add((w.dark||0)*(has('dark')||has('night')||has('black')?1:0),'dark style');add((w.bright||0)*(has('color')||has('colour')||has('rainbow')||has('pink')||has('bright')?1:0),'colourful');
+  add((w.clean||0)*(has('clean')||has('simple')||has('minimal')?1:0),'clean look');
+  add((w.opts||0)*(p.settings?Math.min(1,p.settings/5):0),`${p.settings} settings`);add((w.simple||0)*(!p.settings?1:0),'no setup needed');
+  add((lks(p.id)*5+dls(p.id))>0?1:0,'');return{p,s,why}}
+function quizResult(){const w={};QA.forEach((k,i)=>Object.entries(QUIZ[i].a[k][1]).forEach(([t,n])=>w[t]=(w[t]||0)+n));
+  const res=PACKS.map(p=>quizScore(p,w)).sort((a,b)=>b.s-a.s).slice(0,3);
+  return`<div class="wrap"><div class="pagehead"><h1 style="--c:#ffd23f">🎯 Your packs</h1><p>Based on your answers, these fit you best.</p></div>
+    ${res.length?`<div class="qres">${res.map((r,i)=>`<div class="qr"><div class="qrank">${['🥇','🥈','🥉'][i]}</div>${card(r.p)}${r.why.length?`<p class="qwhy">Because it has ${r.why.slice(0,3).join(', ')}.</p>`:''}</div>`).join('')}</div>`
+      :`<div class="empty"><b>No packs yet</b>Come back when the makers have posted some packs.</div>`}
+    <div class="row" style="justify-content:center;margin-top:20px"><button class="btn ghost" data-qreset="1">↺ Take the quiz again</button></div></div>`}
+
+/* --- install guide --- */
+let INST='phone';
+function installPage(){document.documentElement.style.setProperty('--accent','#3ddc84');
+  const G={phone:['📱 Phone & tablet',[['Download the pack','Tap the ⬇ Download button. You get a .mcpack (or .mcaddon) file.'],['Open it','Tap the downloaded file (on iPhone: in the Files app, tap Share and pick Minecraft). Minecraft opens and says "Import started" then "Successfully imported".'],['Turn it on','Settings → Global Resources → My Packs → pick the pack → Activate. Packs with ⚙ settings: tap the gear to choose an option.'],['Done','Join a world or server. If you don\'t see it, restart Minecraft.']]],
+   windows:['💻 Windows',[['Download the pack','Click ⬇ Download.'],['Double-click the file','Minecraft Bedrock (Windows) opens and imports it automatically.'],['Turn it on','Settings → Global Resources → My Packs → Activate the pack.'],['Did it open something else?','Right-click the file → Open with → Minecraft.']]],
+   console:['🎮 Xbox, PlayStation & Switch',[['Consoles can\'t open files','A console can\'t open a downloaded file directly.'],['Use a world from a phone or PC','Import the pack on phone or Windows, add it to a world under Resource Packs, then upload that world to a Realm.'],['Join the Realm on console','The pack downloads automatically when you join.'],['Or join a server','Servers that use the pack send it to you when you join.']]],
+   java:['☕ Java Edition',[['These packs are for Bedrock','.mcpack files are Bedrock packs. Java Edition can\'t use them.'],['Look for a Java version','Ask the maker in the Discord if there is a Java version of the pack.']]]};
+  const g=G[INST];
+  return`<div class="wrap"><div class="pagehead"><h1 style="--c:#3ddc84">📦 How to install a pack</h1><p>Takes about a minute. Pick your device.</p></div>
+    <div class="chips filters">${Object.entries(G).map(([k,[l]])=>`<button class="chip ${INST===k?'on':''}" data-inst="${k}" style="--c:#3ddc84">${l}</button>`).join('')}</div>
+    <div class="steps">${g[1].map(([t,d],i)=>`<div class="step"><span>${i+1}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>
+    <div class="box"><h3>Something not working?</h3><p>Check the pack page: the <b>Pack check</b> box shows if the bot found problems in that pack. Still stuck? Ask in the Discord.</p></div></div>`}
+
+/* --- comments + ratings on pack pages --- */
+function commentsBox(p){if(!API())return'';return`<div class="box cmts" id="cmts" data-pack="${esc(p.id)}"><h3>💬 Comments & rating</h3>
+  ${ME?`<form id="cmf"><div class="rate" id="rate">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}">☆</button>`).join('')}<small id="ratel">Rate this pack</small></div>
+    <textarea id="cmt" maxlength="400" placeholder="Say something about this pack…"></textarea><div class="row"><span class="cnt" id="cmc">0/400</span><button class="btn">Post</button></div></form>`
+   :`<p class="muted">Log in to rate and comment.</p>${loginBtn()}`}
+  <div id="cml"><p class="muted">Loading…</p></div></div>`}
+let MYSTARS=0;
+function paintStars(n){document.querySelectorAll('#rate [data-star]').forEach(b=>b.textContent=+b.dataset.star<=n?'★':'☆');const l=document.getElementById('ratel');if(l)l.textContent=n?['','Not for me','Meh','Good','Great','Amazing'][n]:'Rate this pack'}
+async function fillComments(){const box=document.getElementById('cmts');if(!box)return;const id=box.dataset.pack;let d;
+  try{d=await apiCall('/api/comments/'+encodeURIComponent(id))}catch(e){document.getElementById('cml').innerHTML='<p class="muted">Could not load comments.</p>';return}
+  MYSTARS=d.mine||0;paintStars(MYSTARS);const isMk=ME&&ME.maker;
+  document.getElementById('cml').innerHTML=d.comments.length?d.comments.map(c=>`<div class="cm"><img src="${esc(c.avatar||'assets/favicon.png')}" alt=""><div><div class="meta"><b>${esc(c.name||'someone')}</b>${badgeHtml(c.streak)}${c.stars?`<span class="rt">${'★'.repeat(c.stars)}</span>`:''}<i>•</i><span>${ago(c.created)}</span>
+    ${ME&&(ME.user.id===c.uid||isMk)?`<button class="cmdel" data-cdel="${c.id}" title="Delete">🗑</button>`:''}</div><p>${esc(c.text)}</p></div></div>`).join(''):'<p class="muted">No comments yet. Be the first!</p>'}
+
+/* --- mini game: Block Runner (original pixel art) --- */
+function playPage(){document.documentElement.style.setProperty('--accent','#3ddc84');let best=0;try{best=+localStorage.getItem('bmr_best')||0}catch(e){}
+  return`<div class="wrap"><div class="pagehead"><h1 style="--c:#3ddc84">🎮 Block Runner</h1><p>Jump over the blocks and lava. Space, ↑ or tap to jump. Best: <b id="gbest">${best}</b></p></div>
+    <div class="game"><canvas id="game" width="960" height="300"></canvas><div class="gover" id="gover"><b>Block Runner</b><span>Press space or tap to start</span></div></div></div>`}
+function startGame(){const cv=document.getElementById('game');if(!cv)return;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+  const W=960,H=300,GY=240,U=4;let st='idle',t=0,sp=6,score=0,obs=[],clouds=[],py=GY,vy=0,raf=0,best=0;try{best=+localStorage.getItem('bmr_best')||0}catch(e){}
+  const ov=document.getElementById('gover');
+  const reset=()=>{obs=[];sp=6;score=0;py=GY;vy=0;t=0};
+  const jump=()=>{if(st!=='run'){reset();st='run';ov.hidden=true;return}if(py>=GY){vy=-15.5;SND.play('pop')}};
+  const key=e=>{if(!document.getElementById('game')){removeEventListener('keydown',key);return}if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();jump()}};
+  addEventListener('keydown',key);cv.onpointerdown=e=>{e.preventDefault();jump()};ov.onpointerdown=e=>{e.preventDefault();jump()};
+  for(let i=0;i<5;i++)clouds.push({x:Math.random()*W,y:20+Math.random()*80,w:60+Math.random()*80});
+  const block=(x,y,s,c1,c2)=>{g.fillStyle=c1;g.fillRect(x,y,s,s);g.fillStyle=c2;for(let i=0;i<4;i++)g.fillRect(x+((i*7)%s|0),y+((i*11)%s|0),U,U)};
+  const runner=(x,y,f)=>{const R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a*U,y+b*U,w*U,h*U)};
+    R(1,-16,6,6,'#c99a6e');R(1,-16,6,2,'#3b2a1d');R(4,-13,1,1,'#2a2ad0');R(6,-13,1,1,'#2a2ad0');R(1,-10,6,6,'#2bb3a8');
+    R(0,-10,1,5,'#c99a6e');R(7,-10,1,5,'#c99a6e');R(1,-4,3,4-(f?1:0),'#3a3a9e');R(4,-4,3,4-(f?0:1),'#3a3a9e')};
+  (function loop(){if(!document.getElementById('game')){cancelAnimationFrame(raf);return}raf=requestAnimationFrame(loop);
+    const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#3a6fb8');sky.addColorStop(1,'#9cc4ee');g.fillStyle=sky;g.fillRect(0,0,W,H);
+    g.fillStyle='#fff';clouds.forEach(c=>{c.x-=st==='run'?sp*.2:.3;if(c.x<-c.w)c.x=W;g.fillRect(c.x,c.y,c.w,16);g.fillRect(c.x+12,c.y-8,c.w-30,8)});
+    const off=(t*sp)%32;for(let x=-off;x<W;x+=32){block(x,GY,32,'#4f9a3a','#3e7d2d');block(x,GY+32,32,'#5a3d2b','#4a3022')}
+    if(st==='run'){t++;sp=6+Math.min(8,t/600);score=Math.floor(t/6);
+      vy+=.9;py=Math.min(GY,py+vy);if(py>=GY)vy=0;
+      if(!obs.length||obs[obs.length-1].x<W-(260+Math.random()*260)){const k=Math.random();obs.push(k<.45?{x:W,w:32,h:32,t:'b'}:k<.75?{x:W,w:32,h:64,t:'b'}:{x:W,w:64,h:12,t:'l'})}
+      obs.forEach(o=>o.x-=sp);obs=obs.filter(o=>o.x>-80);
+      for(const o of obs){const px=80,pw=8*U,top=o.t==='l'?GY-2:GY-o.h;if(px+pw-6>o.x&&px+6<o.x+o.w&&py>top+4){st='over';SND.play('boom');
+        if(score>best){best=score;try{localStorage.setItem('bmr_best',best)}catch(e){}const b=document.getElementById('gbest');if(b)b.textContent=best}
+        if(score>=100)adv('runner');ov.hidden=false;ov.innerHTML=`<b>Game over</b><span>Score ${score} · Best ${best}</span><span>Press space or tap to play again</span>`}}}
+    obs.forEach(o=>{if(o.t==='l'){g.fillStyle='#ff7a1a';g.fillRect(o.x,GY-2,o.w,14);g.fillStyle='#ffcf3a';g.fillRect(o.x+8,GY+2,12,4);g.fillRect(o.x+36,GY+4,10,4)}
+      else for(let y=0;y<o.h;y+=32)block(o.x,GY-32-y,32,o.h>32?'#8a8f98':'#a0703f',o.h>32?'#6b7079':'#7d5530')});
+    runner(80,py,Math.floor(t/6)%2&&py>=GY);
+    g.fillStyle='rgba(0,0,0,.35)';g.fillRect(W-170,12,158,34);g.fillStyle='#fff';g.font='20px "Pixelify Sans", monospace';g.textAlign='right';g.fillText('Score '+score,W-22,36);
+  })()}
+
+document.addEventListener('click',async e=>{
+  const bd=e.target.closest('[data-bundle]');if(bd){const id=bd.dataset.bundle;BUNDLE.has(id)?BUNDLE.delete(id):BUNDLE.add(id);SND.play('pop');saveBundle();return}
+  if(e.target.closest('#bbclear')){BUNDLE.clear();saveBundle();return}
+  if(e.target.closest('#bbdl')){downloadBundle([...BUNDLE]);return}
+  const all=e.target.closest('[data-dlall]');if(all){const t=CFG.tabs.find(x=>x.id===all.dataset.dlall);downloadBundle(PACKS.filter(p=>p.tab===t.id).map(p=>p.id),t.name+' packs');return}
+  const qa=e.target.closest('[data-qa]');if(qa){QA.push(+qa.dataset.qa);SND.play('click');document.getElementById('app').innerHTML=quizPage();if(QA.length>=QUIZ.length)adv('quiz');return}
+  if(e.target.closest('[data-qback]')){QA.pop();document.getElementById('app').innerHTML=quizPage();return}
+  if(e.target.closest('[data-qreset]')){QA=[];document.getElementById('app').innerHTML=quizPage();return}
+  const ins=e.target.closest('[data-inst]');if(ins){INST=ins.dataset.inst;document.getElementById('app').innerHTML=installPage();return}
+  const st=e.target.closest('[data-star]');if(st){MYSTARS=+st.dataset.star;paintStars(MYSTARS);
+    try{await apiCall('/api/comments/'+encodeURIComponent(document.getElementById('cmts').dataset.pack),{method:'POST',body:JSON.stringify({stars:MYSTARS})});note('Thanks for rating!');loadRatings()}catch(err){note(err.message)}return}
+  const cd=e.target.closest('[data-cdel]');if(cd){if(!confirm('Delete this comment?'))return;try{await apiCall(`/api/comment/${cd.dataset.cdel}/delete`,{method:'POST'});fillComments()}catch(err){note(err.message)}return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='cmt'){const c=document.getElementById('cmc');if(c)c.textContent=e.target.value.length+'/400'}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='cmf')return;e.preventDefault();const t=document.getElementById('cmt');if(!t.value.trim())return;
+  try{await apiCall('/api/comments/'+encodeURIComponent(document.getElementById('cmts').dataset.pack),{method:'POST',body:JSON.stringify({text:t.value.trim(),stars:MYSTARS||undefined})});t.value='';fillComments()}catch(err){note(err.message)}});
+
 /*FX*/
 /* ---------- splash ---------- */
 function enter(){const sp=document.getElementById('splash');if(sp.classList.contains('out'))return;sp.classList.add('out');
@@ -1052,7 +1254,8 @@ setInterval(()=>{if(document.hidden)return;const l=document.querySelector('.hero
 
 /* ---------- advancements ---------- */
 const ADV={dl:['⬇','Fresh Drip','Download your first pack'],like:['❤','Show Some Love','Like a pack'],try:['👁','Dressed to Impress','Try a pack on'],
-  explore:['🧭','World Hopper','Visit every maker\'s world'],secret:['🤫','Secret Finder','Find a hidden secret'],night:['🌙','Night Owl','Visit the site at night']};
+  explore:['🧭','World Hopper','Visit every maker\'s world'],secret:['🤫','Secret Finder','Find a hidden secret'],night:['🌙','Night Owl','Visit the site at night'],
+  quiz:['🎯','Know Thyself','Finish the pack quiz'],runner:['🏃','Speedrunner','Score 100 in Block Runner']};
 let GOT={};try{GOT=JSON.parse(localStorage.getItem('bmr_adv')||'{}')}catch(e){}
 function adv(k){if(GOT[k]||!ADV[k])return;GOT[k]=1;try{localStorage.setItem('bmr_adv',JSON.stringify(GOT))}catch(e){}
   if(ME)apiCall('/api/me',{method:'POST',body:JSON.stringify({adv:{[k]:1}})}).catch(()=>{});
@@ -1148,12 +1351,12 @@ function fxAfterRender(){document.querySelectorAll('.rv:not(.in)').forEach(el=>i
   const sm=document.getElementById('splashmakers'); if(sm) sm.innerHTML=CFG.tabs.filter(t=>t.id!=='creators').map(t=>`<span style="--c:${t.color}">${esc(t.name)}</span>`).join('<span style="--c:#555;text-shadow:none">·</span>');
   LD(75,'Placing blocks…');
   window.addEventListener('hashchange',route); route();
-  await Promise.all([loadStats(),loadMe()]);
+  await Promise.all([loadStats(),loadMe(),loadRatings()]);bundleBar();
   LD(100,'Done!');
   setTimeout(()=>{const l=document.getElementById('loading');if(l){l.classList.add('out');setTimeout(()=>l.remove(),500)}},Math.max(250,700-(Date.now()-t0l)));
   setTimeout(()=>{if(WORLD.phase==='night')adv('night')},4000);
   const h=location.hash.slice(1);
-  if(!h||h==='home'||h==='me'||h==='requests'||h.startsWith('maker/')){const y=scrollY;route();scrollTo({top:y})} else PACKS.forEach(p=>refreshCounts(p.id));
+  if(!h||h==='home'||h==='me'||h==='requests'||h.startsWith('maker/')||/^(mucuh|bass|rose|creators)$/.test(h)){const y=scrollY;route();scrollTo({top:y})} else PACKS.forEach(p=>refreshCounts(p.id));
 })();
 </script>
 <!-- ===== Try-it-on 3D preview ===== -->
@@ -1740,7 +1943,7 @@ window.openTryOn = open;
 /* ---------- 3D player on the home page, wearing the pack of the week ---------- */
 let heroRun = 0;
 async function heroPlayer(cv, pack, skin) {
-  const run = ++heroRun;
+  const run = cv.__run = (cv.__run || 0) + 1;
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true });
   r.setPixelRatio(Math.min(2, devicePixelRatio));
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 1, 500);
@@ -1771,7 +1974,7 @@ async function heroPlayer(cv, pack, skin) {
       C.s.ench = !!((pk.glint && !pk.glint.url) || pk.aglint);
       if (pk.skins.length) { C.s.skinImg = await imgFrom(pk.skins[0].entry); C.s.slim = pk.skins[0].slim; }
       if ((pk.glint && !pk.glint.url) || pk.aglint) await applyGlint(pk);
-      if (run === heroRun) { await buildPlayer(C); if (cap) cap.innerHTML = 'Wearing <b>' + esc(pack.name) + '</b>'; }
+      if (run === cv.__run) { await buildPlayer(C); if (cap) cap.innerHTML = 'Wearing <b>' + esc(pack.name) + '</b>'; }
     } catch (e) { console.warn('hero pack', e); }
   }
   let ry = 0.6, drag = false, lx = 0; const t0h = performance.now();
@@ -1779,7 +1982,7 @@ async function heroPlayer(cv, pack, skin) {
   cv.onpointermove = e => { if (drag) { ry += (e.clientX - lx) * 0.012; lx = e.clientX; } };
   cv.onpointerup = () => drag = false;
   (function loop(now) {
-    if (!cv.isConnected || run !== heroRun) { r.dispose(); return; }
+    if (!cv.isConnected || run !== cv.__run) { r.dispose(); return; }
     requestAnimationFrame(loop);
     const t = (now - t0h) / 1000; if ($('tryon').hidden) glintU.time.value = t;
     if (!drag) ry += 0.008; grp.rotation.y = ry;
@@ -1930,6 +2133,7 @@ window.settingsViewer = settingsViewer;
 if (window.__setPending) { const [e, p] = window.__setPending; window.__setPending = null; settingsViewer(e, p); }
 if (window.__skyPending) { const [e, p] = window.__skyPending; window.__skyPending = null; skyViewer(e, p); }
 if (window.__heroPending) { const [c, p, k] = window.__heroPending; window.__heroPending = null; heroPlayer(c, p, k); }
+if (window.__heroQ) { window.__heroQ.forEach(([c, p]) => heroPlayer(c, p)); window.__heroQ = null; }
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.try');if(b&&window.openTryOn)window.openTryOn({file:b.dataset.file,name:b.dataset.name})});</script>
 </body>
