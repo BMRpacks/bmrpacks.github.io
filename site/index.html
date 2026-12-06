@@ -494,7 +494,9 @@ function listFiles(P, sub) {
 }
 const imgCache = new Map();
 async function imgFrom(entry) {
-  if (!entry) return null; if (entry.img) return entry.img; const [p, key] = entry; const id = p.root + '|' + key;
+  if (!entry) return null; if (entry.img) return entry.img;
+  if (entry.url) { if (!imgCache.has(entry.url)) imgCache.set(entry.url, loadImg(entry.url).catch(() => entry.fb || null)); return imgCache.get(entry.url); }
+  const [p, key] = entry; const id = p.root + '|' + key;
   if (!imgCache.has(id)) imgCache.set(id, p.z.file(key).async('blob').then(b => loadImg(URL.createObjectURL(b))).catch(() => null));
   return imgCache.get(id);
 }
@@ -691,7 +693,7 @@ function fillSelects() {
   $('to-skin').innerHTML = `<option value="-1">Default skin</option>` + P.skins.map((k, i) => `<option value="${i}">${esc(k.name)}</option>`).join('') + (s.custom ? `<option value="custom">${esc(s.custom.label)}</option>` : '');
   $('to-skin').value = s.skinSel;
   const sets = Object.keys(P.armorSets).sort((a, b) => Object.keys(SETS).indexOf(b) - Object.keys(SETS).indexOf(a));
-  $('to-armor').innerHTML = `<option value="">No armor</option>` + sets.map(k => { const td = SLOTS.some(sl => P.att[SETS[k] + '_' + sl]); return `<option value="${k}">${/_example$/.test(k) ? nice(k.replace('_example', '')) + ' (example)' : nice(k)}${td ? ' (3D)' : ''}</option>`; }).join('');
+  $('to-armor').innerHTML = `<option value="">No armor</option>` + sets.map(k => { const td = SLOTS.some(sl => P.att[SETS[k] + '_' + sl]); return `<option value="${k}">${/_vanilla$/.test(k) ? nice(k.replace('_vanilla', '')) + ' (normal)' : nice(k)}${td ? ' (3D)' : ''}</option>`; }).join('');
   $('to-armor').value = s.armor || '';
   const it = Object.keys(P.items).filter(k => !/_(helmet|chestplate|leggings|boots)$|^bow_pulling|^broken_/.test(k)).sort((a, b) => ((ITEM_ORDER.indexOf(a) + 1 || 99) - (ITEM_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
   $('to-item').innerHTML = `<option value="">Nothing</option>` + it.map(k => `<option value="${k}">${nice(k)}</option>`).join('');
@@ -734,9 +736,9 @@ async function open(p) {
     S.sub = S.subs.length ? (S.subs.find(x => /normal|default/i.test(x.name)) || S.subs[0]).folder : '';
     S.pack = await scanPack(S.P, S.sub); addDemo(S.pack);
     const P = S.pack;
-    S.armor = ['netherite', 'diamond', 'iron', 'gold', 'chain', 'leather'].find(k => P.armorSets[k]) || Object.keys(P.armorSets).find(k => !/_example$/.test(k)) || 'diamond_example';
+    S.armor = ['netherite', 'diamond', 'iron', 'gold', 'chain', 'leather'].find(k => P.armorSets[k]) || Object.keys(P.armorSets).find(k => !/_vanilla$/.test(k)) || 'diamond_vanilla';
     S.item = ITEM_ORDER.find(k => P.items[k]) || Object.keys(P.items)[0] || '';
-    S.ench = !!(P.glint || P.aglint);
+    S.ench = !!((P.glint && !P.glint.url) || P.aglint);
     if (P.skins.length && !custom) { S.skinSel = '0'; S.skinImg = await imgFrom(P.skins[0].entry); S.slim = P.skins[0].slim; }
     await applyGlint(); fillSelects(); await buildPlayer();
     const nothing = false;
@@ -783,10 +785,16 @@ function armorTex(pal) {
   box(b, 0, 16, 4, 12, 4, 0, 10, true, false);
   return { 1: { img: L1 }, 2: { img: L2 } };
 }
+// official Minecraft textures, loaded straight from Mojang's public bedrock-samples repo (not stored on this site)
+const VAN = 'https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/textures/';
 function addDemo(P) {
-  // packs without their own diamond / netherite armor get in-game style example armor to try with
-  for (const k of ['netherite', 'diamond']) if (!P.armorSets[k]) { P.armorSets[k + '_example'] = armorTex(PAL[k]); }
-  if (!Object.keys(P.items).length) P.items.example_sword = { img: demoGear().sword };
+  // packs without their own armor get the normal in-game armor to try with
+  for (const k of ['netherite', 'diamond', 'iron', 'gold', 'chain']) if (!P.armorSets[k]) {
+    const fb = PAL[k] ? armorTex(PAL[k]) : { 1: {}, 2: {} };
+    P.armorSets[k + '_vanilla'] = { 1: { url: VAN + `models/armor/${k}_1.png`, fb: fb[1].img }, 2: { url: VAN + `models/armor/${k}_2.png`, fb: fb[2].img } };
+  }
+  if (!Object.keys(P.items).length) for (const k of ['netherite_sword', 'diamond_sword', 'iron_sword']) P.items[k] = { url: VAN + `items/${k}.png`, fb: demoGear().sword };
+  if (!P.glint && !P.aglint) P.glint = { url: VAN + 'misc/enchanted_item_glint.png', fb: null };
 }
 
 $('to-close').onclick = close;
