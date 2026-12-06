@@ -691,7 +691,7 @@ function fillSelects() {
   $('to-skin').innerHTML = `<option value="-1">Default skin</option>` + P.skins.map((k, i) => `<option value="${i}">${esc(k.name)}</option>`).join('') + (s.custom ? `<option value="custom">${esc(s.custom.label)}</option>` : '');
   $('to-skin').value = s.skinSel;
   const sets = Object.keys(P.armorSets).sort((a, b) => Object.keys(SETS).indexOf(b) - Object.keys(SETS).indexOf(a));
-  $('to-armor').innerHTML = `<option value="">No armor</option>` + sets.map(k => { const td = SLOTS.some(sl => P.att[SETS[k] + '_' + sl]); return `<option value="${k}">${nice(k)}${td ? ' (3D)' : ''}</option>`; }).join('');
+  $('to-armor').innerHTML = `<option value="">No armor</option>` + sets.map(k => { const td = SLOTS.some(sl => P.att[SETS[k] + '_' + sl]); return `<option value="${k}">${k === 'demo' ? 'Example armor' : nice(k)}${td ? ' (3D)' : ''}</option>`; }).join('');
   $('to-armor').value = s.armor || '';
   const it = Object.keys(P.items).filter(k => !/_(helmet|chestplate|leggings|boots)$|^bow_pulling|^broken_/.test(k)).sort((a, b) => ((ITEM_ORDER.indexOf(a) + 1 || 99) - (ITEM_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
   $('to-item').innerHTML = `<option value="">Nothing</option>` + it.map(k => `<option value="${k}">${nice(k)}</option>`).join('');
@@ -751,17 +751,38 @@ function demoGear() {
   const P = [[13, 2, '#e8f4ff'], [12, 3, '#bfe0f5'], [11, 4, '#bfe0f5'], [10, 5, '#9cc7e6'], [9, 6, '#9cc7e6'], [8, 7, '#7fb0d6'], [7, 8, '#7fb0d6'], [6, 9, '#5f93bd'], [14, 1, '#ffffff'], [12, 2, '#9cc7e6'], [13, 3, '#7fb0d6'], [11, 3, '#e8f4ff'], [10, 4, '#e8f4ff'], [9, 5, '#bfe0f5'], [8, 6, '#bfe0f5'], [7, 7, '#9cc7e6'], [6, 8, '#9cc7e6'], [11, 5, '#5f93bd'], [10, 6, '#5f93bd'], [9, 7, '#4b7aa3'], [8, 8, '#4b7aa3'], [7, 9, '#4b7aa3'],
     [4, 9, '#3a2a1a'], [5, 10, '#3a2a1a'], [6, 11, '#3a2a1a'], [7, 12, '#3a2a1a'], [5, 9, '#6b4a2f'], [6, 10, '#8a6440'], [7, 11, '#6b4a2f'], [4, 12, '#5a3d27'], [3, 13, '#6b4a2f'], [2, 14, '#4a3020'], [5, 11, '#8a6440'], [3, 12, '#8a6440'], [8, 12, '#3a2a1a'], [4, 8, '#3a2a1a']];
   P.forEach(([x, y, c]) => { g.fillStyle = c; g.fillRect(x, y, 1, 1); });
-  const ar = document.createElement('canvas'); ar.width = 64; ar.height = 32; const a = ar.getContext('2d');
-  const fill = (u, v, w, h, d, c) => { a.fillStyle = c; a.fillRect(u + d, v, w * 2, d); a.fillRect(u, v + d, 2 * (w + d), h); };
-  fill(0, 0, 8, 8, 8, '#5d6470'); fill(16, 16, 8, 12, 4, '#4f5561'); fill(40, 16, 4, 12, 4, '#4f5561'); fill(0, 16, 4, 12, 4, '#4f5561');
-  a.fillStyle = '#5a616d'; for (let y = 0; y < 32; y += 3) for (let x = (y / 3) % 2; x < 64; x += 2) if (a.getImageData(x, y, 1, 1).data[3]) a.fillRect(x, y, 1, 1);
-  a.clearRect(9, 11, 6, 2);
-  a.clearRect(0, 16, 16, 7);
-  return { sword: sw, armor: ar };
+  // armor drawn in code (diamond-like colours, own design): layer 1 = helmet, chestplate, boots; layer 2 = leggings
+  const mkL = () => { const c = document.createElement('canvas'); c.width = 64; c.height = 32; return c; };
+  const ar = mkL(), ar2 = mkL();
+  const face = (ctx, x, y, w, h, o = {}) => {
+    if (w <= 0 || h <= 0) return;
+    ctx.fillStyle = o.c || '#33c4d6'; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = '#7fe6ef'; ctx.fillRect(x, y, w, 1); ctx.fillRect(x, y, 1, h);
+    ctx.fillStyle = '#167f93'; ctx.fillRect(x, y + h - 1, w, 1); ctx.fillRect(x + w - 1, y, 1, h);
+    if (w > 3 && h > 3) { ctx.fillStyle = '#c8fbff'; ctx.fillRect(x + 1, y + 1, 1, 1); }
+  };
+  // faces of a box (u,v,w,h,d) limited to rows [r0,r1) of the side strip
+  const boxF = (ctx, u, v, w, h, d, r0 = 0, r1 = h, top = true, bottom = false) => {
+    if (top) face(ctx, u + d, v, w, d);
+    if (bottom) face(ctx, u + d + w, v, w, d);
+    [[u, d], [u + d, w], [u + d + w, d], [u + 2 * d + w, w]].forEach(([x, ww]) => face(ctx, x, v + d + r0, ww, r1 - r0));
+  };
+  const a = ar.getContext('2d'), a2 = ar2.getContext('2d');
+  boxF(a, 0, 0, 8, 8, 8, 0, 4);                 // helmet: top + upper part of the sides
+  face(a, 8, 12, 1, 4); face(a, 15, 12, 1, 4); // cheek guards
+  face(a, 0, 12, 8, 3); face(a, 16, 12, 8, 3); face(a, 24, 12, 8, 4);
+  boxF(a, 16, 16, 8, 12, 4, 0, 10);             // chestplate
+  a.fillStyle = '#167f93'; a.fillRect(23, 22, 2, 6);
+  boxF(a, 40, 16, 4, 12, 4, 0, 5);              // shoulder pads
+  boxF(a, 0, 16, 4, 12, 4, 7, 12, false, true); // boots
+  boxF(a2, 16, 16, 8, 12, 4, 6, 12, false);     // leggings waist
+  boxF(a2, 0, 16, 4, 12, 4, 0, 8, true);        // leggings legs
+  a2.fillStyle = '#167f93'; a2.fillRect(16, 26, 24, 1);
+  return { sword: sw, armor: ar, armor2: ar2 };
 }
 function addDemo(P) {
   if (!(P.glint || P.aglint) || Object.keys(P.armorSets).length || Object.keys(P.items).length) return;
-  const d = demoGear(); P.armorSets.demo = { 1: { img: d.armor } }; P.items.demo_sword = { img: d.sword };
+  const d = demoGear(); P.armorSets.demo = { 1: { img: d.armor }, 2: { img: d.armor2 } }; P.items.demo_sword = { img: d.sword };
 }
 
 $('to-close').onclick = close;
