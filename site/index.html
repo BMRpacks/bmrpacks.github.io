@@ -545,6 +545,12 @@ footer a{color:inherit}
   <a class="acct" id="acct" href="#me">Log in</a>
 </div></nav>
 <div id="app"></div>
+<div id="onl" class="onl" hidden title="People on the website right now"><i></i><b>1</b> online</div>
+<style>.onl{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(14,15,20,.82);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);font-size:12px;color:#cfd3dc}.onl[hidden]{display:none}.onl b{color:#fff}.onl i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:onlp 2s infinite}@keyframes onlp{50%{opacity:.45}}</style>
+<script>/* live "N online" counter: checks in once a minute while the page is open */
+(function(){const el=document.getElementById('onl');async function ping(){if(typeof API!=='function'||!API()){setTimeout(ping,1500);return}if(document.hidden)return;
+  try{const d=await(await fetch(API()+'/api/online',{method:'POST'})).json();if(d&&d.n){el.querySelector('b').textContent=d.n;el.hidden=false}}catch(e){}}
+  setTimeout(ping,1500);setInterval(ping,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()})})();</script>
 <footer><img src="assets/logo.png" alt="">BMR Packs · updates automatically from the Discord · <a href="#install">How to install</a> · <a href="#play">Block Runner</a> · Not affiliated with Mojang or Microsoft.</footer>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1639,12 +1645,14 @@ const SLOTS = ['helmet', 'chestplate', 'leggings', 'boots'];
 
 async function scanPack(P, sub) {
   const files = listFiles(P, sub);
-  const armorSets = {}, items = {}, skins = [], att = {}, geos = {};
+  const armorSets = {}, items = {}, skins = [], att = {}, geos = {}, blocks = {};
   for (const [k, e] of files) {
     let m = k.match(/^textures\/models\/armor\/([a-z_]+?)_([12])\.png$/);
     if (m) { (armorSets[m[1]] ||= {})[m[2]] = e; continue; }
     m = k.match(/^textures\/items\/([a-z0-9_]+)\.png$/);
     if (m) { items[m[1]] = e; continue; }
+    m = k.match(/^textures\/blocks\/(?:[^/]+\/)*([a-z0-9_]+)\.png$/);
+    if (m && !/destroy_stage|^fire_|_flow$|_still$|^water|^lava/.test(m[1])) blocks[m[1]] = e;
   }
   // geometry files (any json with geometry in it under models/)
   for (const [k, e] of files) {
@@ -1673,7 +1681,7 @@ async function scanPack(P, sub) {
   const sj = files.get('skins.json');
   if (sj) { try { const j = stripJson(await textOf(sj)); for (const s of j.skins || []) { const e = files.get(String(s.texture).toLowerCase()); if (e) skins.push({ name: s.localization_name || s.texture, entry: e, slim: /slim/i.test(s.geometry || '') }); } } catch (er) {} }
   const cube = [0, 1, 2, 3, 4, 5].map(i => files.get(`textures/environment/overworld_cubemap/cubemap_${i}.png`));
-  return { files, armorSets, items, skins, att, geos, glint, aglint, cube: cube.every(Boolean) ? cube : null };
+  return { files, armorSets, items, skins, att, geos, blocks, glint, aglint, cube: cube.every(Boolean) ? cube : null };
 }
 
 /* ---------- scene ---------- */
@@ -1795,7 +1803,33 @@ async function buildPlayer(C) {
   PT.rArm.userData.hold = !!rImg;
   if (rImg) { const hand = new THREE.Group(); hand.position.set(-(ax - 5), -10.5, -0.5); hand.add(itemMesh(rImg, ench)); PT.rArm.add(hand); PT.rHand = hand; }
   if (lImg) { const hand = new THREE.Group(); hand.position.set(ax - 5, -10.5, -0.5); const h = itemMesh(lImg, false); hand.add(h); PT.lArm.add(hand); PT.lArm.userData.hold = true; }
+  if (!(C && C.noBlocks)) await addBlocks(R, s, () => my === cur());
   if (!C) drawHud();
+}
+/* the pack's own blocks (webs, ores, glass...) float next to the player as 3D cubes */
+const BPRI = [/web/, /ore/, /obsidian/, /glass/, /wool|concrete|terracotta/, /planks|log/, /./];
+function blockList(pk) {
+  const b = pk.blocks || {}, base = n => n.replace(/_(top|side|bottom|front|back|end)$/, ''), groups = {};
+  for (const n of Object.keys(b)) (groups[base(n)] ||= {})[n === base(n) ? 'all' : n.slice(base(n).length + 1)] = b[n];
+  const pri = n => BPRI.findIndex(r => r.test(n));
+  return Object.entries(groups).sort((x, y) => pri(x[0]) - pri(y[0]) || x[0].localeCompare(y[0])).slice(0, 4);
+}
+const ownGear = pk => Object.keys(pk.armorSets || {}).some(k => !/_vanilla$/.test(k)) || Object.values(pk.items || {}).some(e => !e.url);
+const blockOnly = pk => !ownGear(pk) && blockList(pk).length > 0;
+async function addBlocks(R, s, still) {
+  const list = blockList(s.pack); if (!list.length) return;
+  const sz = blockOnly(s.pack) ? 8 : 7, spots = [[-12.5, 3], [12.5, 3], [-11, -10], [11, -10]];
+  const tex = async e => { const img = await imgFrom(e); if (!img) return null; const t = texOf(img);
+    if (img.height > img.width) { t.repeat.set(1, img.width / img.height); t.offset.set(0, 1 - img.width / img.height); } return t; };
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i][1], all = g.all || g.side || g.top || Object.values(g)[0];
+    const [ts, tt, tb] = await Promise.all([tex(g.side || all), tex(g.top || all), tex(g.bottom || g.top || all)]);
+    if (!still()) return;
+    if (!ts) continue;
+    const m = t => new THREE.MeshLambertMaterial({ map: t || ts, transparent: true, alphaTest: 0.1, side: THREE.DoubleSide });
+    const box = new THREE.Mesh(new THREE.BoxGeometry(sz, sz, sz), [m(ts), m(ts), m(tt), m(tb), m(ts), m(ts)]);
+    box.position.set(spots[i][0], 9, spots[i][1]); box.rotation.y = 0.35; R.add(box);
+  }
 }
 function itemMesh(img, ench) {
   const n = img.width, cv = document.createElement('canvas'); cv.width = n; cv.height = img.height;
@@ -1941,6 +1975,7 @@ async function open(p) {
     const P = S.pack;
     S.armor = ['netherite', 'diamond', 'iron', 'gold', 'chain', 'leather'].find(k => P.armorSets[k]) || Object.keys(P.armorSets).find(k => !/_vanilla$/.test(k)) || 'diamond_vanilla';
     S.item = ITEM_ORDER.find(k => P.items[k]) || Object.keys(P.items)[0] || '';
+    if (blockOnly(P)) { S.armor = ''; S.item = ''; }
     S.ench = !!((P.glint && !P.glint.url) || P.aglint);
     if (P.skins.length && !custom) { S.skinSel = '0'; S.skinImg = await imgFrom(P.skins[0].entry); S.slim = P.skins[0].slim; }
     await applyGlint(); fillSelects(); await buildPlayer(); skyKey = ''; await applySky();
@@ -2061,7 +2096,7 @@ async function heroPlayer(cv, pack, skin) {
   blk.position.y = -2.5; sc.add(blk);
   const grp = new THREE.Group(); sc.add(grp);
   const base = await loadImg(defaultSkin().toDataURL());
-  const C = { root: grp, parts: {}, id: 0, pose: 'idle', s: { skinImg: base, slim: false, pack: { armorSets: {}, items: {}, skins: [], att: {}, geos: {}, files: new Map() }, armor: 'diamond_vanilla', item: 'diamond_sword', ench: true } };
+  const C = { root: grp, parts: {}, id: 0, pose: 'idle', noBlocks: true, s: { skinImg: base, slim: false, pack: { armorSets: {}, items: {}, skins: [], att: {}, geos: {}, files: new Map() }, armor: 'diamond_vanilla', item: 'diamond_sword', ench: true } };
   addDemo(C.s.pack);
   if (skin !== undefined) { C.s.ench = false; C.s.armor = ''; C.s.item = ''; }
   if (skin) { try { const im = await loadImg(skin); C.s.skinImg = im; C.s.slim = isSlim(im); C.s.ench = false; C.s.armor = ''; C.s.item = ''; } catch (e) { } }
@@ -2219,6 +2254,7 @@ async function settingsViewer(el, pack) {
     s.pack = pk;
     s.armor = ['netherite', 'diamond', 'iron', 'gold', 'chain', 'leather'].find(k => pk.armorSets[k]) || Object.keys(pk.armorSets).find(k => !/_vanilla$/.test(k)) || 'diamond_vanilla';
     s.item = ITEM_ORDER.find(k => pk.items[k]) || Object.keys(pk.items)[0] || '';
+    if (blockOnly(pk)) { s.armor = ''; s.item = ''; }
     s.ench = true;
     if (pk.skins.length) { s.skinImg = await imgFrom(pk.skins[0].entry); s.slim = pk.skins[0].slim; }
     C.s = s;
