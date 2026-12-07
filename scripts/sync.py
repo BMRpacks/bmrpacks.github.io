@@ -614,6 +614,11 @@ def main():
             if not msgs:
                 break
             for msg in msgs:
+                # forwarded messages keep their files and text inside message_snapshots
+                snap = ((msg.get("message_snapshots") or [{}])[0] or {}).get("message") or {}
+                if snap:
+                    msg = {**msg, "attachments": (msg.get("attachments") or []) + (snap.get("attachments") or []),
+                           "content": msg.get("content") or snap.get("content") or ""}
                 author = msg.get("author", {})
                 images = [a for a in msg.get("attachments", []) if a.get("filename", "").lower().endswith(IMG_EXTS)]
                 vids = [a for a in msg.get("attachments", []) if a.get("filename", "").lower().endswith(VID_EXTS)]
