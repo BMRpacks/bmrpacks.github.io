@@ -1817,23 +1817,36 @@ function blockList(pk) {
 const ownGear = pk => Object.keys(pk.armorSets || {}).some(k => !/_vanilla$/.test(k)) || Object.values(pk.items || {}).some(e => !e.url);
 const blockOnly = pk => !ownGear(pk) && blockList(pk).length > 0;
 async function addBlocks(R, s, still) {
-  R.userData.noPlayer = false; const list = blockList(s.pack); if (!list.length) return;
-  // block-only packs: no player, the blocks are placed on the ground like a little build
-  const only = blockOnly(s.pack); if (only) { R.userData.noPlayer = true; R.children.forEach(c => c.visible = false); }
-  const sz = only ? 10 : 7, spots = only ? [[-5.5, 5, 2], [5.5, 5, 2], [0, 15, 2], [0, 5, -8]] : [[-12.5, 9, 3], [12.5, 9, 3], [-11, 9, -10], [11, 9, -10]];
+  const list = blockList(s.pack); if (!list.length) return;
+  const sz = blockOnly(s.pack) ? 8 : 7, spots = [[-12.5, 3], [12.5, 3], [-11, -10], [11, -10]];
   const tex = async e => { const img = await imgFrom(e); if (!img) return null; const t = texOf(img);
-    if (img.height > img.width) { t.repeat.set(1, img.width / img.height); t.offset.set(0, 1 - img.width / img.height); } return t; };
-  for (let i = 0; i < (only ? spots.length : list.length); i++) {
-    const g = list[i % list.length][1], all = g.all || g.side || g.top || Object.values(g)[0];
+  const placed = [], sz = only ? 10 : 7, spots = only ? [[-5.5, 5, 2], [5.5, 5, 2], [0, 15, 2], [0, 5, -8]] : [[-12.5, 9, 3], [12.5, 9, 3], [-11, 9, -10], [11, 9, -10]];
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i][1], all = g.all || g.side || g.top || Object.values(g)[0];
     const [ts, tt, tb] = await Promise.all([tex(g.side || all), tex(g.top || all), tex(g.bottom || g.top || all)]);
     if (!still()) return;
     if (!ts) continue;
     const m = t => new THREE.MeshLambertMaterial({ map: t || ts, transparent: true, alphaTest: 0.1, side: THREE.DoubleSide });
     const box = new THREE.Mesh(new THREE.BoxGeometry(sz, sz, sz), [m(ts), m(ts), m(tt), m(tb), m(ts), m(ts)]);
-    box.position.set(spots[i][0], spots[i][1], spots[i][2]); if (!only) box.rotation.y = 0.35; R.add(box);
+    box.position.set(spots[i][0], 9, spots[i][1]); box.rotation.y = 0.35; R.add(box);
   }
 }
+    if (only) { box.userData.y = spots[i][1]; box.scale.setScalar(0.001); placed.push(box); }
 function itemMesh(img, ench) {
+  if (placed.length) placeAnim(placed);
+}
+// blocks get "placed" one after another: they drop onto their spot with a small pop, like in Minecraft
+function placeAnim(boxes) {
+  const t0 = performance.now();
+  (function step(now) {
+    let busy = false;
+    boxes.forEach((b, i) => {
+      const k = Math.max(0, Math.min(1, (now - t0 - 150 - i * 320) / 240)); if (k < 1) busy = true;
+      const e = 1 - Math.pow(1 - k, 3), pop = k > 0.6 && k < 1 ? Math.sin((k - 0.6) / 0.4 * Math.PI) * 0.08 : 0;
+      b.scale.setScalar(k <= 0 ? 0.001 : 0.75 + 0.25 * e + pop); b.position.y = b.userData.y + (1 - e) * 5;
+    });
+    if (busy && boxes[0].parent) requestAnimationFrame(step);
+  })(t0);
   const n = img.width, cv = document.createElement('canvas'); cv.width = n; cv.height = img.height;
   const g = cv.getContext('2d'); g.drawImage(img, 0, 0); const data = g.getImageData(0, 0, n, n).data;
   const px = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; if (data[i + 3] > 40) px.push([x, y, data[i], data[i + 1], data[i + 2]]); }
@@ -1864,7 +1877,7 @@ function frame(now) {
     if (pose === 'block') { P.rArm.rotation.set(-0.95, -0.45, 0.1); if (P.rHand) P.rHand.rotation.set(-0.2, 0.9, 1.25); P.head.rotation.y = 0; }
     if (pose === 'bow') { const pull = 0.04 * Math.sin(t * 2); P.rArm.rotation.set(-Math.PI / 2 + 0.1, -0.1 + pull, 0); P.lArm.rotation.set(-Math.PI / 2 + 0.1, 0.55, 0); if (P.rHand) P.rHand.rotation.set(0, 0, Math.PI); P.head.rotation.y = 0; }
     if (pose === 'fp') { const bob = Math.sin(t * 1.6) * 0.03; P.rArm.rotation.set(-1.25 + bob, 0.3, 0.3); P.lArm.rotation.set(0, 0, 0); }
-    for (const k of ['head', 'body', 'lArm', 'rLeg', 'lLeg']) P[k].visible = pose !== 'fp' && !root.userData.noPlayer;
+    for (const k of ['head', 'body', 'lArm', 'rLeg', 'lLeg']) P[k].visible = pose !== 'fp';
     root.position.y = walking ? Math.abs(Math.cos(t * 6)) * 0.6 : 0;
   }
   if (pose === 'fp') {
