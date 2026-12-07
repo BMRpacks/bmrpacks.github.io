@@ -1,5 +1,59 @@
 [
  {
+  "id": "1579541811666493481-1579541811242860544",
+  "name": "N8XZ White Pack",
+  "description": "All white pack by N8XZ (with full grass)",
+  "note": "🤍 N8XZ White Pack\nEverything you fight with, in clean white.\n\n⚔️ White swords, axes, pickaxes, spears & mace\n🛡️ White diamond & netherite armor\n🏹 White bow, arrows, pearls, totem & gapples\n💎 White end crystals, respawn anchors & cobwebs\n🪽 White elytra\n🌱 Full grass: grass on every side, plains green everywhere\n\n16x • Bedrock",
+  "version": "1.0.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1579541811242860544_N8XZ_White_Pack.mcpack",
+  "filename": "N8XZ_White_Pack.mcpack",
+  "size": 81563,
+  "icon": "icons/1579541811242860544.png",
+  "shot": "shots/1579541811242860544.webp",
+  "shots": [
+   "shots/1579541811242860544.webp"
+  ],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz.",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/5f18d83a2a5bb4e087d0044bbca13c54.png?size=128",
+  "posted": "2026-12-07T16:55:14.369000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 5,
+   "Armor": 13,
+   "Blocks": 11,
+   "Items": 31,
+   "Mobs": 5,
+   "Particles": 1
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 56,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "thumb": "shots/1579541811242860544_t.webp",
+  "img_v": 2
+ },
+ {
   "id": "1579530207398858795-1579530206689886239",
   "name": "N8XZ Black Pack",
   "description": "All black pack by N8XZ (with full grass)",
@@ -693,7 +747,7 @@
   "tab": "mucuh",
   "author": "qdby8",
   "author_id": "1506969931995021404",
-  "avatar": "https://cdn.discordapp.com/avatars/1506969931995021404/45a20e1c2069bec2016f97d6dbdc9b4f.png?size=128",
+  "avatar": "https://cdn.discordapp.com/avatars/1506969931995021404/a9f3df4c0543c730ed6da10bc428eccf.png?size=128",
   "posted": "2026-12-03T20:41:20.193000+00:00",
   "stars": 0,
   "inside": {
