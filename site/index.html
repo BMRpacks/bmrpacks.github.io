@@ -445,6 +445,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
 .motm{display:inline-block;margin-top:12px;color:#ffd23f;text-decoration:none;font-size:14px}.motm b{color:var(--c,#ffd23f)}
 /* ===== v6: bundles, compare, quiz, install, comments, game ===== */
 .rt{color:#ffd23f;font-size:12px;letter-spacing:1px;margin-left:8px;white-space:nowrap}.rt small{color:var(--muted);letter-spacing:0;margin-left:4px}
+.wl{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:12px;font-weight:700;color:#3ddc84;white-space:nowrap}.wl b{background:#3ddc84;color:#0b1a10;border-radius:4px;padding:0 5px;font-size:11px}.wl.hot{color:#ff9d3d}.wl.hot b{background:#ff9d3d;color:#1f0f00}.wl small{color:var(--muted);font-weight:400}
+.vote{display:flex;align-items:center;gap:8px;margin-bottom:10px}.vote button{font:inherit;font-weight:800;font-size:15px;min-width:46px;padding:6px 12px;border-radius:8px;border:2px solid var(--line,#2a2c38);background:transparent;color:var(--muted,#9aa);cursor:pointer}.vote button[data-vote=w].on{background:#3ddc84;border-color:#3ddc84;color:#0b1a10}.vote button[data-vote=l].on{background:#ff5c6c;border-color:#ff5c6c;color:#1f0006}.vote small{color:var(--muted)}
+.cvote{font-size:10px;font-weight:800;border-radius:4px;padding:0 5px;margin-left:6px}.cvote.w{background:#3ddc84;color:#0b1a10}.cvote.l{background:#ff5c6c;color:#1f0006}
 .counts{flex-wrap:wrap;gap:6px}.counts .cr{display:flex;gap:6px;align-items:center;margin-left:auto}.bnd{white-space:nowrap}
 .bnd{padding:4px 9px!important;font-size:12px!important;margin:0!important}.bnd.on{border-color:#3ddc84;color:#3ddc84}
 .row3{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3 .bnd{padding:10px!important;font-size:14px!important}
@@ -594,7 +597,7 @@ function card(p){
       ${p.description?`<p class="desc">${esc(p.description)}</p>`:''}
       ${p.note&&p.note!==p.description?`<p class="desc" style="color:var(--muted)">${esc(p.note)}</p>`:''}
       <div class="meta"><span>by ${esc(p.author)}</span><i>•</i><span>${ago(p.posted)}</span><i>•</i><span>${size(p.size)}</span></div>
-      <div class="counts"><span title="Downloads">⬇ <b data-dlc="${esc(p.id)}">${fmt(dls(p.id))}</b>${starsHtml(ratingOf(p).a,ratingOf(p).n)}</span><span class="cr">${bundleBtn(p)}${likeBtn(p,'small')}</span></div>
+      <div class="counts"><span title="Downloads">⬇ <b data-dlc="${esc(p.id)}">${fmt(dls(p.id))}</b>${wlHtml(p)}</span><span class="cr">${bundleBtn(p)}${likeBtn(p,'small')}</span></div>
       <div class="cardbtns">${dlBtn(p)}${tryBtn(p)}</div>
     </div></article>`;
 }
@@ -681,7 +684,7 @@ function details(p){
   return `<div class="wrap det" style="--c:${t.color}">
     <a class="back" href="#${p.tab}">← ${esc(t.name)}${t.id==='creators'?'':"'s Packs"}</a>
     <div class="dhead">${p.icon?`<img class="dicon" src="${esc(p.icon)}" alt="">`:''}
-      <div><h1>${esc(p.name)}</h1><div class="meta"><a class="who" href="#maker/${p.tab}">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:''}${esc(p.author)}</a>${ratingOf(p).n?'<i>•</i>'+starsHtml(ratingOf(p).a,ratingOf(p).n):''}<i>•</i><span>${ago(p.posted)}</span>${p.version?`<i>•</i><span>v${esc(p.version)}</span>`:''}<i>•</i><span class="tabname">${esc(t.name)}</span></div></div></div>
+      <div><h1>${esc(p.name)}</h1><div class="meta"><a class="who" href="#maker/${p.tab}">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:''}${esc(p.author)}</a>${wlOf(p).w?'<i>•</i>'+wlHtml(p):''}<i>•</i><span>${ago(p.posted)}</span>${p.version?`<i>•</i><span>v${esc(p.version)}</span>`:''}<i>•</i><span class="tabname">${esc(t.name)}</span></div></div></div>
     <div class="dgrid">
       <div class="dmain">
         ${hasSky?`<div class="skyv" id="skyv"><canvas></canvas><div class="sv-top"><b>🌌 Sky preview</b><span>drag to look around</span></div><button class="sv-fs" title="Full screen">⛶</button>
@@ -928,7 +931,9 @@ async function fillTop(){const b=document.getElementById('lbbody');if(!b)return;
      <div class="crown">${x.score?medal[i]:''}</div>${av?`<img src="${esc(av)}" alt="">`:`<div class="ph">${esc(x.t.name[0])}</div>`}<b>${esc(x.t.name)}</b><span>${fmt(x.score)} pts</span><div class="step">#${i+1}</div></a>`}).join('')}</div>
    <div class="two"><div class="box"><h3>Makers</h3><table class="lb"><tr><th>#</th><th>Maker</th><th>⬇</th><th>❤</th><th>Points</th></tr>
      ${r.mk.map((x,i)=>`<tr><td>${i===0&&x.score?'👑':i+1}</td><td><a href="#maker/${x.t.id}" style="color:${x.t.color}">${esc(x.t.name)}</a></td><td>${x.D}</td><td>${x.L}</td><td><b>${x.score}</b></td></tr>`).join('')}</table></div>
-   <div class="box"><h3>Packs of the month</h3>${bars(r.pk.slice(0,8).map(x=>({label:x.p.name,sub:tabOf(x.p.tab).name,value:x.score,color:tabOf(x.p.tab).color,link:'#pack/'+encodeURIComponent(x.p.id)})),'points')}</div></div>`}
+   <div class="box"><h3>Packs of the month</h3>${bars(r.pk.slice(0,8).map(x=>({label:x.p.name,sub:tabOf(x.p.tab).name,value:x.score,color:tabOf(x.p.tab).color,link:'#pack/'+encodeURIComponent(x.p.id)})),'points')}</div></div>${mostW()}`}
+function mostW(){const ps=PACKS.map(p=>({p,...wlOf(p)})).filter(x=>x.n>=5).sort((a,b)=>b.pct-a.pct||b.n-a.n).slice(0,8);
+  return ps.length?`<div class="box"><h3>🔥 Most W'd packs</h3>${bars(ps.map(x=>({label:x.p.name,sub:`${tabOf(x.p.tab).name} · ${x.n} votes`,value:x.pct,color:tabOf(x.p.tab).color,link:'#pack/'+encodeURIComponent(x.p.id)})),'% W')}</div>`:''}
 
 /* --- pack requests board --- */
 let RQS='top';
@@ -1042,6 +1047,10 @@ window.meSkin=()=>localSkin()?Promise.resolve(localSkin()):ME&&ME.user.mc?skinUr
 /* ================= v6: bundles, compare, quiz, install guide, comments + ratings, mini game ================= */
 /* --- star ratings --- */
 let RAT={};async function loadRatings(){if(!API())return;try{RAT=await apiCall('/api/ratings')}catch(e){}}
+/* W/L votes (Discord 🇼/🇱 reactions + website votes). Under 5 votes only the W count shows, so one early L can't make a pack look bad. */
+const wlOf=p=>{const r=RAT[p.id]||{};const w=r.w||0,l=r.l||0,n=w+l;return{w,l,n,pct:n?Math.round(w*100/n):0}};
+const wlHtml=p=>{const r=wlOf(p);if(!r.n)return'';if(r.n<5)return r.w?`<span class="wl" title="${r.w} W so far"><b>W</b>${r.w}</span>`:'';
+  const hot=r.n>=10&&r.pct>=90;return`<span class="wl${hot?' hot':''}" title="${r.w} W · ${r.l} L"><b>${hot?'🔥 W':'W'}</b>${r.pct}%<small>(${r.n})</small></span>`};
 const starsHtml=(a,n)=>n?`<span class="rt" title="${a} out of 5 from ${n} rating${n==1?'':'s'}">${'★'.repeat(Math.round(a))}${'☆'.repeat(5-Math.round(a))}<small>${a} (${n})</small></span>`:'';
 const ratingOf=p=>RAT[p.id]||{a:0,n:0};
 
@@ -1074,7 +1083,7 @@ function comparePage(a,b){document.documentElement.style.setProperty('--accent',
   const col=(p,side,other)=>`<div class="cmpcol">${pick(p&&p.id,other&&other.id,side)}
     ${p?`<div class="st-stage cmpst"><canvas id="cmp${side}"></canvas><span class="st-hint">drag to spin</span></div><a class="cmpname" href="#pack/${encodeURIComponent(p.id)}" style="color:${tabOf(p.tab).color}">${esc(p.name)}</a>`:`<div class="st-stage cmpst empty-st">Pick a pack</div>`}</div>`;
   const rows=A&&B?[['Maker',p=>esc(tabOf(p.tab).name)],['Version',p=>esc(p.version||'-')],['Size',p=>size(p.size)],['Resolution',p=>esc(p.res||'-')],['Textures',p=>p.textures||0],['Settings',p=>p.settings||0],
-    ['Rating',p=>{const r=ratingOf(p);return r.n?`${r.a} ★ (${r.n})`:'-'}],['Downloads',p=>fmt(dls(p.id))],['Likes',p=>fmt(lks(p.id))],
+    ['W/L',p=>{const r=wlOf(p);return r.n?`${r.pct}% W (${r.n})`:'-'}],['Downloads',p=>fmt(dls(p.id))],['Likes',p=>fmt(lks(p.id))],
     ...[...new Set([...Object.keys(A.inside||{}),...Object.keys(B.inside||{})])].map(k=>[(INSIDE_ICON[k]||'')+' '+k,p=>(p.inside||{})[k]?`✔ ${(p.inside||{})[k]}`:'<span class="muted">—</span>'])]:[];
   return`<div class="wrap"><div class="pagehead"><h1 style="--c:#d9dde6">⚖ Compare packs</h1><p>Pick two packs and see them side by side on the same player.</p></div>
     <div class="cmp">${col(A,'a',B)}<div class="vs">VS</div>${col(B,'b',A)}</div>
@@ -1126,17 +1135,17 @@ function installPage(){document.documentElement.style.setProperty('--accent','#3
     <div class="box"><h3>Something not working?</h3><p>Check the pack page: the <b>Pack check</b> box shows if the bot found problems in that pack. Still stuck? Ask in the Discord.</p></div></div>`}
 
 /* --- comments + ratings on pack pages --- */
-function commentsBox(p){if(!API())return'';return`<div class="box cmts" id="cmts" data-pack="${esc(p.id)}"><h3>💬 Comments & rating</h3>
-  ${ME?`<form id="cmf"><div class="rate" id="rate">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}">☆</button>`).join('')}<small id="ratel">Rate this pack</small></div>
+function commentsBox(p){if(!API())return'';return`<div class="box cmts" id="cmts" data-pack="${esc(p.id)}"><h3>💬 Comments & votes</h3>
+  ${ME?`<form id="cmf"><div class="vote" id="rate"><button type="button" data-vote="w">W</button><button type="button" data-vote="l">L</button><small id="ratel">W or L?</small></div>
     <textarea id="cmt" maxlength="400" placeholder="Say something about this pack…"></textarea><div class="row"><span class="cnt" id="cmc">0/400</span><button class="btn">Post</button></div></form>`
-   :`<p class="muted">Log in to rate and comment.</p>${loginBtn()}`}
+   :`<p class="muted">Log in to vote W/L and comment. You can also react 🇼 or 🇱 on the pack's Discord post.</p>${loginBtn()}`}
   <div id="cml"><p class="muted">Loading…</p></div></div>`}
-let MYSTARS=0;
-function paintStars(n){document.querySelectorAll('#rate [data-star]').forEach(b=>b.textContent=+b.dataset.star<=n?'★':'☆');const l=document.getElementById('ratel');if(l)l.textContent=n?['','Not for me','Meh','Good','Great','Amazing'][n]:'Rate this pack'}
+let MYVOTE='';
+function paintVote(v){document.querySelectorAll('#rate [data-vote]').forEach(b=>b.classList.toggle('on',b.dataset.vote===v));const l=document.getElementById('ratel');if(l)l.textContent=v==='w'?'You said W':v==='l'?'You said L':'W or L?'}
 async function fillComments(){const box=document.getElementById('cmts');if(!box)return;const id=box.dataset.pack;let d;
   try{d=await apiCall('/api/comments/'+encodeURIComponent(id))}catch(e){document.getElementById('cml').innerHTML='<p class="muted">Could not load comments.</p>';return}
-  MYSTARS=d.mine||0;paintStars(MYSTARS);const isMk=ME&&ME.maker;
-  document.getElementById('cml').innerHTML=d.comments.length?d.comments.map(c=>`<div class="cm"><img src="${esc(c.avatar||'assets/favicon.png')}" alt=""><div><div class="meta"><b>${esc(c.name||'someone')}</b>${badgeHtml(c.streak)}${c.stars?`<span class="rt">${'★'.repeat(c.stars)}</span>`:''}<i>•</i><span>${ago(c.created)}</span>
+  MYVOTE=d.mine||'';paintVote(MYVOTE);const isMk=ME&&ME.maker;
+  document.getElementById('cml').innerHTML=d.comments.length?d.comments.map(c=>`<div class="cm"><img src="${esc(c.avatar||'assets/favicon.png')}" alt=""><div><div class="meta"><b>${esc(c.name||'someone')}</b>${badgeHtml(c.streak)}${c.vote===1?'<span class="cvote w">W</span>':c.vote===0?'<span class="cvote l">L</span>':''}<i>•</i><span>${ago(c.created)}</span>
     ${ME&&(ME.user.id===c.uid||isMk)?`<button class="cmdel" data-cdel="${c.id}" title="Delete">🗑</button>`:''}</div><p>${esc(c.text)}</p></div></div>`).join(''):'<p class="muted">No comments yet. Be the first!</p>'}
 
 /* --- mini game: Block Runner (original pixel art) --- */
@@ -1181,13 +1190,13 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('[data-qback]')){QA.pop();document.getElementById('app').innerHTML=quizPage();return}
   if(e.target.closest('[data-qreset]')){QA=[];document.getElementById('app').innerHTML=quizPage();return}
   const ins=e.target.closest('[data-inst]');if(ins){INST=ins.dataset.inst;document.getElementById('app').innerHTML=installPage();return}
-  const st=e.target.closest('[data-star]');if(st){MYSTARS=+st.dataset.star;paintStars(MYSTARS);
-    try{await apiCall('/api/comments/'+encodeURIComponent(document.getElementById('cmts').dataset.pack),{method:'POST',body:JSON.stringify({stars:MYSTARS})});note('Thanks for rating!');loadRatings()}catch(err){note(err.message)}return}
+  const vt=e.target.closest('[data-vote]');if(vt){const prev=MYVOTE;MYVOTE=prev===vt.dataset.vote?'':vt.dataset.vote;paintVote(MYVOTE);
+    try{await apiCall('/api/comments/'+encodeURIComponent(document.getElementById('cmts').dataset.pack),{method:'POST',body:JSON.stringify({vote:MYVOTE||'none'})});note(MYVOTE?`You said ${MYVOTE.toUpperCase()}!`:'Vote removed');await loadRatings();fillComments()}catch(err){MYVOTE=prev;paintVote(prev);note(err.message)}return}
   const cd=e.target.closest('[data-cdel]');if(cd){if(!confirm('Delete this comment?'))return;try{await apiCall(`/api/comment/${cd.dataset.cdel}/delete`,{method:'POST'});fillComments()}catch(err){note(err.message)}return}
 });
 document.addEventListener('input',e=>{if(e.target.id==='cmt'){const c=document.getElementById('cmc');if(c)c.textContent=e.target.value.length+'/400'}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='cmf')return;e.preventDefault();const t=document.getElementById('cmt');if(!t.value.trim())return;
-  try{await apiCall('/api/comments/'+encodeURIComponent(document.getElementById('cmts').dataset.pack),{method:'POST',body:JSON.stringify({text:t.value.trim(),stars:MYSTARS||undefined})});t.value='';fillComments()}catch(err){note(err.message)}});
+  try{await apiCall('/api/comments/'+encodeURIComponent(document.getElementById('cmts').dataset.pack),{method:'POST',body:JSON.stringify({text:t.value.trim()})});t.value='';fillComments()}catch(err){note(err.message)}});
 
 /*FX*/
 /* ---------- splash ---------- */
