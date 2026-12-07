@@ -1817,7 +1817,7 @@ function frame(now) {
     P.rLeg.rotation.x = -sw; P.lLeg.rotation.x = sw;
     P.head.rotation.y = Math.sin(t * 0.7) * 0.15;
     if (pose === 'block') { P.rArm.rotation.set(-0.95, -0.45, 0.1); if (P.rHand) P.rHand.rotation.set(-0.2, 0.9, 1.25); P.head.rotation.y = 0; }
-    if (pose === 'bow') { const pull = 0.04 * Math.sin(t * 2); P.rArm.rotation.set(-Math.PI / 2 + 0.1, -0.1 + pull, 0); P.lArm.rotation.set(-Math.PI / 2 + 0.1, 0.55, 0); if (P.rHand) P.rHand.rotation.set(0, 0, 0); P.head.rotation.y = 0; }
+    if (pose === 'bow') { const pull = 0.04 * Math.sin(t * 2); P.rArm.rotation.set(-Math.PI / 2 + 0.1, -0.1 + pull, 0); P.lArm.rotation.set(-Math.PI / 2 + 0.1, 0.55, 0); if (P.rHand) P.rHand.rotation.set(0, 0, Math.PI); P.head.rotation.y = 0; }
     if (pose === 'fp') { const bob = Math.sin(t * 1.6) * 0.03; P.rArm.rotation.set(-1.25 + bob, 0.3, 0.3); P.lArm.rotation.set(0, 0, 0); }
     for (const k of ['head', 'body', 'lArm', 'rLeg', 'lLeg']) P[k].visible = pose !== 'fp';
     root.position.y = walking ? Math.abs(Math.cos(t * 6)) * 0.6 : 0;
