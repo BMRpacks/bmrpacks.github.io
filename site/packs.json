@@ -1,5 +1,51 @@
 [
  {
+  "id": "1579587234594562138-1579587234234110053",
+  "name": "N8XZ Hit Colors",
+  "description": "Change your hit colour any time: Settings → this pack's settings",
+  "note": "🎯 N8XZ Hit Colors\nChange your hit colour any time, right in game.\n\n🎨 15 options: Red, Orange, Gold, Yellow, Lime, Green, Aqua, Ice, Blue, Purple, Pink, White, Black, 🌈 Rainbow & Off\n🛡️ Armor flashes your colour too\n🎚️ Strength slider from a light tint to a solid colour\n⚙️ Change it from Settings while you're playing, no need to leave your world\n\n since yall been asking for this",
+  "version": "1.1.2",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1579587234234110053_N8XZ_Hit_Colors.mcpack",
+  "filename": "N8XZ_Hit_Colors.mcpack",
+  "size": 6543,
+  "icon": "icons/1579587234234110053.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1579587234234110053.mp4",
+    "poster": "videos/1579587234234110053.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz.",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/5f18d83a2a5bb4e087d0044bbca13c54.png?size=128",
+  "posted": "2026-12-07T19:55:44.039000+00:00",
+  "stars": 0,
+  "inside": {},
+  "res": "",
+  "tags": [
+   "Settings"
+  ],
+  "textures": 1,
+  "settings": 4,
+  "check": {
+   "errors": [],
+   "warnings": [
+    "`manifest.json`: header version should look like [1, 0, 0]"
+   ]
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1579541811666493481-1579541811242860544",
   "name": "N8XZ White Pack",
   "description": "All white pack by N8XZ (with full grass)",
