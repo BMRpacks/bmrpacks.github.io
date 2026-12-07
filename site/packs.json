@@ -175,6 +175,63 @@
   "img_v": 2
  },
  {
+  "id": "1578898591429169223-1578898591102275735",
+  "name": "mucuhs blue ice pack",
+  "description": "made by _CALLUMMC-",
+  "note": "# Mucuh Blue Icy Pack\n- Custom sky\n- No totem pop particles \n- Custom glint colour \n- Outlined webs\n- Clear shield\n-# made by callum",
+  "version": "1.703.58323",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1578898591102275735_mucuhs_blue_ice_pack_v1.mcpack",
+  "filename": "mucuhs_blue_ice_pack_v1.mcpack",
+  "size": 5792200,
+  "icon": "icons/1578898591102275735.png",
+  "shot": "shots/1578898591102275735.webp",
+  "shots": [
+   "shots/1578898591102275735.webp",
+   "shots/1578898591102275735_1.webp"
+  ],
+  "before": "shots/1578898591102275735_1.webp",
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "mucuh",
+  "author": "c",
+  "author_id": "1399858212240494775",
+  "avatar": "https://cdn.discordapp.com/avatars/1399858212240494775/fe13137abfb99075e0133411e8b8378d.png?size=128",
+  "posted": "2026-12-05T22:19:18.714000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 2,
+   "Armor": 6,
+   "Sky": 6,
+   "Glint": 2,
+   "Blocks": 1,
+   "Items": 15,
+   "Mobs": 1
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Sky",
+   "Glint",
+   "Blocks",
+   "16x"
+  ],
+  "textures": 28,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1575925675343216640",
+  "thumb": "shots/1578898591102275735_t.webp",
+  "img_v": 2
+ },
+ {
   "id": "1578823006271307869-1578823005931438150",
   "name": "Hugo's private essentials pack",
   "description": "Hugos pvp utility pack \n by Hugo",
@@ -1113,6 +1170,54 @@
   "img_v": 2
  },
  {
+  "id": "1576775440951935168-1576775440721256618",
+  "name": "Xdross full web colors",
+  "description": "full cobweb by reficamon\nTap the gear to pick a web color\nOnly works if experimental features are enabled!",
+  "note": "Here it is for everyone!!! \n\nlmk for more ideas in dms or here!",
+  "version": "1.0.5",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1576775440721256618_Xdross_full_web_colors.mcpack",
+  "filename": "Xdross_full_web_colors.mcpack",
+  "size": 33540,
+  "icon": "icons/1576775440721256618.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1576775440721256618.mp4",
+    "poster": "videos/1576775440721256618.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "xdross.",
+  "author_id": "1538349452434210839",
+  "avatar": "https://cdn.discordapp.com/avatars/1538349452434210839/e2cf478a8cd40785692e73713463f34f.png?size=128",
+  "posted": "2026-11-30T01:42:40.194000+00:00",
+  "stars": 0,
+  "inside": {
+   "Blocks": 18
+  },
+  "res": "16x",
+  "tags": [
+   "Blocks",
+   "16x",
+   "Settings"
+  ],
+  "textures": 19,
+  "settings": 8,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1576772404724768930-1576772404301136044",
   "name": "Xdross Custom Glints",
   "description": "Pick your enchant glint color with the gear button: Red, Purple, Yellow, Blue, Rainbow, Cyan, Pink. By xdross",
@@ -1317,6 +1422,69 @@
    "warnings": []
   },
   "channel_id": "1575925675343216640",
+  "img_v": 2
+ },
+ {
+  "id": "1575847691500527616-1575847691177431212",
+  "name": "Bass Privat Pack",
+  "description": "Bass'es Privat Pack",
+  "note": "",
+  "version": "1.0.6",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1575847691177431212_Bass_Privat_Pack_4.mcpack",
+  "filename": "Bass_Privat_Pack_4.mcpack",
+  "size": 10019234,
+  "icon": "icons/1575847691177431212.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "bass",
+  "author": "BBV1 | Bass",
+  "author_id": "1295710163843420232",
+  "avatar": "https://cdn.discordapp.com/avatars/1295710163843420232/376ffe515c0d802fc72d478637c35c35.png?size=128",
+  "posted": "2026-11-27T12:16:07.488000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 6,
+   "Tools": 24,
+   "Armor": 35,
+   "3D models": 4,
+   "Sky": 21,
+   "UI": 220,
+   "Glint": 1,
+   "Blocks": 1194,
+   "Items": 626,
+   "Mobs": 561,
+   "Particles": 114,
+   "Font": 1
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Sky",
+   "UI",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "Font",
+   "16x"
+  ],
+  "textures": 2664,
+  "settings": 2,
+  "check": {
+   "errors": [
+    "`textures/blocks/cake` is used in `textures/terrain_texture.json` but the texture is not in the pack"
+   ],
+   "warnings": []
+  },
+  "channel_id": "1575831775840571492",
   "img_v": 2
  }
 ]
