@@ -842,57 +842,6 @@
   "img_v": 2
  },
  {
-  "id": "1577464819622215800-1577464819337011231",
-  "name": "Purple Galaxy + My HUD",
-  "description": "Purple galaxy pack merged with custom crosshair & HUD",
-  "note": "",
-  "version": "1.0.0",
-  "types": [
-   "Texture pack"
-  ],
-  "file": "packs/1577464819337011231_mucuhs_Purple_Galaxy_pack_with_dot_crosshair.mcpack",
-  "filename": "mucuhs_Purple_Galaxy_pack_with_dot_crosshair.mcpack",
-  "size": 34249,
-  "icon": "icons/1577464819337011231.png",
-  "shot": null,
-  "shots": [],
-  "before": null,
-  "videos": [],
-  "vid_v": 1,
-  "links": [],
-  "tab": "mucuh",
-  "author": "c",
-  "author_id": "1399858212240494775",
-  "avatar": "https://cdn.discordapp.com/avatars/1399858212240494775/fe13137abfb99075e0133411e8b8378d.png?size=128",
-  "posted": "2026-12-01T23:22:00.877000+00:00",
-  "stars": 0,
-  "inside": {
-   "Swords": 1,
-   "Tools": 3,
-   "Armor": 9,
-   "UI": 12,
-   "Blocks": 1,
-   "Items": 15,
-   "Mobs": 2
-  },
-  "res": "16x",
-  "tags": [
-   "Swords",
-   "Armor",
-   "UI",
-   "Blocks",
-   "16x"
-  ],
-  "textures": 36,
-  "settings": 0,
-  "check": {
-   "errors": [],
-   "warnings": []
-  },
-  "channel_id": "1575925675343216640",
-  "img_v": 2
- },
- {
   "id": "1577450093735448627-1577450093303566448",
   "name": "Full pink pack",
   "description": "Full pink pack - createtextures.com",
