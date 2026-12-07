@@ -1820,7 +1820,7 @@ async function addBlocks(R, s, still) {
   R.userData.noPlayer = false; const list = blockList(s.pack); if (!list.length) return;
   // block-only packs: no player, the blocks are placed on the ground like a little build
   const only = blockOnly(s.pack); if (only) { R.userData.noPlayer = true; R.children.forEach(c => c.visible = false); }
-  const placed = [], sz = only ? 10 : 7, spots = only ? [[-5.5, 5, 2], [5.5, 5, 2], [0, 15, 2], [0, 5, -8]] : [[-12.5, 9, 3], [12.5, 9, 3], [-11, 9, -10], [11, 9, -10]];
+  const placed = [], sz = only ? 10 : 7, spots = only ? [[-5.5, 5, 2], [5.5, 5, 2], [0, 15, 2]] : [[-12.5, 9, 3], [12.5, 9, 3], [-11, 9, -10], [11, 9, -10]];
   const tex = async e => { const img = await imgFrom(e); if (!img) return null; const t = texOf(img);
     if (img.height > img.width) { t.repeat.set(1, img.width / img.height); t.offset.set(0, 1 - img.width / img.height); } return t; };
   for (let i = 0; i < (only ? spots.length : list.length); i++) {
