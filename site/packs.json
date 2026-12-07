@@ -1,5 +1,59 @@
 [
  {
+  "id": "1579530207398858795-1579530206689886239",
+  "name": "N8XZ Black Pack",
+  "description": "All black pack by N8XZ (with full grass)",
+  "note": "🖤 N8XZ Black Pack\nEverything you fight with, in full black.\n\n⚔️ Black swords, axes, pickaxes, spears & mace\n🛡️ Black diamond & netherite armor (on you and in your inventory)\n🏹 Black bow, arrows, pearls, totem & gapples\n💎 Black end crystals, respawn anchors & cobwebs\n🪽 Black elytra\n🌱 Full grass: grass on every side, plains green in every biome\n\n16x • Bedrock",
+  "version": "1.0.4",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1579530206689886239_N8XZ_Black_Pack.mcpack",
+  "filename": "N8XZ_Black_Pack.mcpack",
+  "size": 76959,
+  "icon": "icons/1579530206689886239.png",
+  "shot": "shots/1579530206689886239.webp",
+  "shots": [
+   "shots/1579530206689886239.webp"
+  ],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz.",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/5f18d83a2a5bb4e087d0044bbca13c54.png?size=128",
+  "posted": "2026-12-07T16:09:07.696000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 5,
+   "Armor": 13,
+   "Blocks": 11,
+   "Items": 31,
+   "Mobs": 5,
+   "Particles": 1
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 56,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "thumb": "shots/1579530206689886239_t.webp",
+  "img_v": 2
+ },
+ {
   "id": "1579280335424725022-1579280335030591518",
   "name": "Xdross Red Diamond SMP",
   "description": "xdrzzzz on top",
@@ -639,7 +693,7 @@
   "tab": "mucuh",
   "author": "qdby8",
   "author_id": "1506969931995021404",
-  "avatar": "https://cdn.discordapp.com/avatars/1506969931995021404/94ba53e9b7f764bab33f6653b0ec4c80.png?size=128",
+  "avatar": "https://cdn.discordapp.com/avatars/1506969931995021404/45a20e1c2069bec2016f97d6dbdc9b4f.png?size=128",
   "posted": "2026-12-03T20:41:20.193000+00:00",
   "stars": 0,
   "inside": {
