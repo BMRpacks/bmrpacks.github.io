@@ -1,6 +1,6 @@
 [
  {
-  "id": "1579892531674489077-1579892531351654481",
+  "id": "1579892920117362803-1579892920029421768",
   "name": "bass bmr V1",
   "description": "made by bass",
   "note": "",
@@ -8,10 +8,10 @@
   "types": [
    "Texture pack"
   ],
-  "file": "packs/1579892531351654481_bass_bmr_V1.mcpack",
+  "file": "packs/1579892920029421768_bass_bmr_V1.mcpack",
   "filename": "bass_bmr_V1.mcpack",
   "size": 7216009,
-  "icon": "icons/1579892531351654481.png",
+  "icon": "icons/1579892920029421768.png",
   "shot": null,
   "shots": [],
   "before": null,
@@ -22,7 +22,7 @@
   "author": "BBV1 | Bass",
   "author_id": "1295710163843420232",
   "avatar": "https://cdn.discordapp.com/avatars/1295710163843420232/376ffe515c0d802fc72d478637c35c35.png?size=128",
-  "posted": "2026-12-08T16:08:52.535000+00:00",
+  "posted": "2026-12-08T16:10:25.147000+00:00",
   "stars": 0,
   "inside": {
    "Swords": 7,
