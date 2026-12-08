@@ -1,5 +1,65 @@
 [
  {
+  "id": "1579890033794621460-1579890033467588660",
+  "name": "Mucuh Dsmp V1 (Pink)",
+  "description": "Mucuh diamond smp pack version 1 made by qdby8",
+  "note": "# Mucuh Diamond SMP V1 (pink)\n- comes with the same features from the original V1",
+  "version": "1.0.1",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1579890033467588660_Mucuh_Dsmp_V1_pink.mcpack",
+  "filename": "Mucuh_Dsmp_V1_pink.mcpack",
+  "size": 6244918,
+  "icon": "icons/1579890033467588660.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1579890033467588660.mp4",
+    "poster": "videos/1579890033467588660.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "mucuh",
+  "author": "Mucuhhh",
+  "author_id": "807734449512644618",
+  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/809b18704b3a9687f3d1ad2a321208d4.png?size=128",
+  "posted": "2026-12-08T15:58:56.994000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 2,
+   "Armor": 5,
+   "Sky": 11,
+   "UI": 22,
+   "Glint": 2,
+   "Blocks": 14,
+   "Items": 76,
+   "Mobs": 3
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Sky",
+   "UI",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 132,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1575925675343216640",
+  "img_v": 2
+ },
+ {
   "id": "1579587234594562138-1579587234234110053",
   "name": "N8XZ Hit Colors",
   "description": "Change your hit colour any time: Settings → this pack's settings",
