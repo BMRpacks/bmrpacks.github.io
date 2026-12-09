@@ -1,5 +1,69 @@
 [
  {
+  "id": "1580357535737716977-1580357535465209917",
+  "name": "Mucuh's vanta blue",
+  "description": "Made by qdby8",
+  "note": "# Mucuhs Vanta Blue\n- Sword based texture pack\n- comes with a clean gradient of diamond tools and armour",
+  "version": "1.706.58038",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1580357535465209917_Mucuhs_vanta_blue.mcpack",
+  "filename": "Mucuhs_vanta_blue.mcpack",
+  "size": 11888242,
+  "icon": "icons/1580357535465209917.png",
+  "shot": "shots/1580357535465209917.webp",
+  "shots": [
+   "shots/1580357535465209917.webp"
+  ],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "mucuh",
+  "author": "Mucuhhh",
+  "author_id": "807734449512644618",
+  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/809b18704b3a9687f3d1ad2a321208d4.png?size=128",
+  "posted": "2026-12-09T22:56:38.143000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 1,
+   "Tools": 5,
+   "Armor": 12,
+   "3D models": 4,
+   "Sky": 12,
+   "Hearts": 6,
+   "UI": 75,
+   "Glint": 2,
+   "Blocks": 734,
+   "Items": 41,
+   "Mobs": 2,
+   "Particles": 1
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Sky",
+   "Hearts",
+   "UI",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 889,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1575925675343216640",
+  "thumb": "shots/1580357535465209917_t.webp",
+  "img_v": 2
+ },
+ {
   "id": "1580019277669466182-1580019277258563705",
   "name": "Aminpack simple amr version",
   "description": "clean PvP pack",
@@ -617,7 +681,7 @@
   "tab": "creators",
   "author": "Gxrziia",
   "author_id": "935229255376306226",
-  "avatar": "https://cdn.discordapp.com/avatars/935229255376306226/16e36a1f5a18f701395b588a8646f4d8.png?size=128",
+  "avatar": "https://cdn.discordapp.com/avatars/935229255376306226/e8564b16c56d65d8dff37edbb7511716.png?size=128",
   "posted": "2026-12-06T15:29:53.816000+00:00",
   "stars": 0,
   "inside": {
