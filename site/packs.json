@@ -1,5 +1,69 @@
 [
  {
+  "id": "1580592839971053588-1580592839644160041",
+  "name": "lzzr mommy goth v2",
+  "description": "made by fys and lzzr",
+  "note": "**Izzr and FYS pack krypton pack**\na green texture pack with animated sword and more for bedrock",
+  "version": "1.0.6",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1580592839644160041_lzzr_mommy_goth_v2_2.mcpack",
+  "filename": "lzzr_mommy_goth_v2_2.mcpack",
+  "size": 1866911,
+  "icon": "icons/1580592839644160041.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1580592839644160041.mp4",
+    "poster": "videos/1580592839644160041.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "FYSkaisoues",
+  "author_id": "1230924405517848708",
+  "avatar": "https://cdn.discordapp.com/avatars/1230924405517848708/2ccaae52b347e77b511a3b527d2c6de5.png?size=128",
+  "posted": "2026-12-10T14:31:39.044000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 3,
+   "Armor": 13,
+   "3D models": 54,
+   "Hearts": 15,
+   "UI": 561,
+   "Glint": 3,
+   "Blocks": 37,
+   "Items": 54,
+   "Mobs": 4,
+   "Particles": 2
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Hearts",
+   "UI",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 763,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1580357535737716977-1580357535465209917",
   "name": "Mucuh's vanta blue",
   "description": "Made by qdby8",
