@@ -1,5 +1,73 @@
 [
  {
+  "id": "1580608215807295629-1580608215371092129",
+  "name": "the pack from divinity itself",
+  "description": "the divinity by lzzr",
+  "note": "**Izzy and FYS fallen angel pack**\na angel pack",
+  "version": "1.0.22",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1580608215371092129_e_the_pack_from_divinity_itself.mcpack",
+  "filename": "e_the_pack_from_divinity_itself.mcpack",
+  "size": 7493822,
+  "icon": "icons/1580608215371092129.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1580608215371092129.mp4",
+    "poster": "videos/1580608215371092129.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "FYSkaisoues",
+  "author_id": "1230924405517848708",
+  "avatar": "https://cdn.discordapp.com/avatars/1230924405517848708/2ccaae52b347e77b511a3b527d2c6de5.png?size=128",
+  "posted": "2026-12-10T15:32:44.929000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 3,
+   "Armor": 13,
+   "3D models": 52,
+   "Sky": 9,
+   "Hearts": 15,
+   "UI": 561,
+   "Glint": 3,
+   "Blocks": 38,
+   "Items": 34,
+   "Mobs": 4,
+   "Particles": 183
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Sky",
+   "Hearts",
+   "UI",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 713,
+  "settings": 0,
+  "check": {
+   "errors": [
+    "`pack_icon.png` is not a real PNG image"
+   ],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1580593901390012606-1580593900882759790",
   "name": "chug priv pack PAID",
   "description": "128x blue and white diamond armour (worn + inventory) with clear star symbols, sword, axe, golden apple, cobweb, shield, plus Israel flag skies, no crit particles",
