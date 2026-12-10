@@ -1,5 +1,233 @@
 [
  {
+  "id": "1580708182135668797-1580708180823122092",
+  "name": "N8XZ PvP HUD",
+  "description": "PvP HUD by N8XZ",
+  "note": "N8XZ PvP HUD v3.1.4 (Minecraft Bedrock 1.26.70)\n\nA clean PvP resource pack that shows you what matters in a fight. Every feature can be switched on or off in the pack settings.\n\nArmour HUD: your armour and its durability on screen, blinking red when it's almost broken\nHealth and armour above players: see other players' hearts and armour durability above their heads\nHitboxes: for players and mobs, in your chosen colour\nLeft-handed mode: flip your first-person view so your items are in your left hand\n3D held items: every item looks solid in your hand, with a smooth eating animation\nLow health wa",
+  "version": "3.1.4",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1580708180823122092_N8XZ_PvP_HUD_v3.1.4.mcpack",
+  "filename": "N8XZ_PvP_HUD_v3.1.4.mcpack",
+  "size": 1450401,
+  "icon": "icons/1580708180823122092.png",
+  "shot": "shots/1580708180823122092.webp",
+  "shots": [
+   "shots/1580708180823122092.webp"
+  ],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1580708180823122092.mp4",
+    "poster": "videos/1580708180823122092.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz.",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/5f18d83a2a5bb4e087d0044bbca13c54.png?size=128",
+  "posted": "2026-12-10T22:09:58.759000+00:00",
+  "stars": 0,
+  "inside": {
+   "3D models": 601,
+   "UI": 1,
+   "Blocks": 2,
+   "Mobs": 1,
+   "Particles": 1
+  },
+  "res": "",
+  "tags": [
+   "3D models",
+   "UI",
+   "Blocks",
+   "Particles",
+   "Settings"
+  ],
+  "textures": 1947,
+  "settings": 22,
+  "check": {
+   "errors": [],
+   "warnings": [
+    "`manifest.json`: header version should look like [1, 0, 0]"
+   ]
+  },
+  "channel_id": "1576636722215657472",
+  "thumb": "shots/1580708180823122092_t.webp",
+  "img_v": 2,
+  "changes": {
+   "added": 2385,
+   "removed": 99,
+   "changed": 140,
+   "files": [
+    [
+     "+",
+     "animation_controllers/shield.animation_controllers.json"
+    ],
+    [
+     "+",
+     "animations/n8xz_blurry_fix.animation.json"
+    ],
+    [
+     "+",
+     "animations/n8xz_extras.animation.json"
+    ],
+    [
+     "+",
+     "animations/n8xz_held.animation.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_boat.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_chest_boat.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_door.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_hanging_sign.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_planks.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/amethyst_block.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/amethyst_shard.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/andesite.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/angler_pottery_sherd.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/apple.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/archer_pottery_sherd.json"
+    ],
+    [
+     "~",
+     "animations/n8xz_armor_hud.animation.json"
+    ],
+    [
+     "~",
+     "attachables/shield.entity.json"
+    ],
+    [
+     "~",
+     "entity/allay.entity.json"
+    ],
+    [
+     "~",
+     "entity/armadillo.entity.json"
+    ],
+    [
+     "~",
+     "entity/axolotl.entity.json"
+    ],
+    [
+     "~",
+     "entity/bat.entity.json"
+    ],
+    [
+     "~",
+     "entity/bee.entity.json"
+    ],
+    [
+     "~",
+     "entity/blaze.entity.json"
+    ],
+    [
+     "~",
+     "entity/blaze.v1.0.entity.json"
+    ],
+    [
+     "~",
+     "entity/bogged.entity.json"
+    ],
+    [
+     "~",
+     "entity/breeze.entity.json"
+    ],
+    [
+     "~",
+     "entity/camel.entity.json"
+    ],
+    [
+     "~",
+     "entity/camel_husk.entity.json"
+    ],
+    [
+     "~",
+     "entity/cat.entity.json"
+    ],
+    [
+     "~",
+     "entity/cave_spider.entity.json"
+    ],
+    [
+     "-",
+     "animation_controllers/player.animation_controllers.json"
+    ],
+    [
+     "-",
+     "animations/attack_rotations.json"
+    ],
+    [
+     "-",
+     "animations/bow_offhand.animation.json"
+    ],
+    [
+     "-",
+     "animations/cooldown.json"
+    ],
+    [
+     "-",
+     "animations/cooldown_axe.json"
+    ],
+    [
+     "-",
+     "animations/cooldown_mace.json"
+    ],
+    [
+     "-",
+     "animations/cooldown_sword.json"
+    ],
+    [
+     "-",
+     "animations/crossbow.json"
+    ],
+    [
+     "-",
+     "animations/crossbow_player.json"
+    ],
+    [
+     "-",
+     "animations/shield.json"
+    ]
+   ]
+  },
+  "changes_vs": "1578446225173123164-1578446224753688608",
+  "prev_version": "1.5.1"
+ },
+ {
   "id": "1580685144468234453-1580685144052727888",
   "name": "!!Aimtwice Purple",
   "description": "ported by gh95t",
@@ -1083,227 +1311,6 @@
   "img_v": 2
  },
  {
-  "id": "1578820679023857795-1578820676981231818",
-  "name": "N8XZ PvP HUD",
-  "description": "PvP HUD by N8XZ",
-  "note": "",
-  "version": "2.5.0",
-  "types": [
-   "Texture pack"
-  ],
-  "file": "packs/1578820676981231818_N8XZ_PvP_HUD.mcpack",
-  "filename": "N8XZ_PvP_HUD.mcpack",
-  "size": 891193,
-  "icon": "icons/1578820676981231818.png",
-  "shot": "shots/1578820676981231818.webp",
-  "shots": [
-   "shots/1578820676981231818.webp",
-   "shots/1578820676981231818_1.webp",
-   "shots/1578820676981231818_2.webp"
-  ],
-  "before": "shots/1578820676981231818_1.webp",
-  "videos": [],
-  "vid_v": 1,
-  "links": [],
-  "tab": "creators",
-  "author": "n8xz.",
-  "author_id": "1112766453364559945",
-  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/5f18d83a2a5bb4e087d0044bbca13c54.png?size=128",
-  "posted": "2026-12-05T17:09:42.949000+00:00",
-  "stars": 0,
-  "inside": {
-   "3D models": 5,
-   "UI": 1,
-   "Mobs": 1
-  },
-  "res": "",
-  "tags": [
-   "3D models",
-   "UI",
-   "Settings"
-  ],
-  "textures": 1943,
-  "settings": 14,
-  "check": {
-   "errors": [],
-   "warnings": [
-    "`manifest.json`: header version should look like [1, 0, 0]"
-   ]
-  },
-  "channel_id": "1576636722215657472",
-  "thumb": "shots/1578820676981231818_t.webp",
-  "img_v": 2,
-  "changes": {
-   "added": 1780,
-   "removed": 100,
-   "changed": 138,
-   "files": [
-    [
-     "+",
-     "animations/n8xz_blurry_fix.animation.json"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g0.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g1.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g10.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g100.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g101.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g102.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g103.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g104.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g105.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g106.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g107.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g108.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g109.png"
-    ],
-    [
-     "+",
-     "textures/n8xz_hud/num/g11.png"
-    ],
-    [
-     "~",
-     "animations/n8xz_armor_hud.animation.json"
-    ],
-    [
-     "~",
-     "entity/allay.entity.json"
-    ],
-    [
-     "~",
-     "entity/armadillo.entity.json"
-    ],
-    [
-     "~",
-     "entity/axolotl.entity.json"
-    ],
-    [
-     "~",
-     "entity/bat.entity.json"
-    ],
-    [
-     "~",
-     "entity/bee.entity.json"
-    ],
-    [
-     "~",
-     "entity/blaze.entity.json"
-    ],
-    [
-     "~",
-     "entity/blaze.v1.0.entity.json"
-    ],
-    [
-     "~",
-     "entity/bogged.entity.json"
-    ],
-    [
-     "~",
-     "entity/breeze.entity.json"
-    ],
-    [
-     "~",
-     "entity/camel.entity.json"
-    ],
-    [
-     "~",
-     "entity/camel_husk.entity.json"
-    ],
-    [
-     "~",
-     "entity/cat.entity.json"
-    ],
-    [
-     "~",
-     "entity/cave_spider.entity.json"
-    ],
-    [
-     "~",
-     "entity/cave_spider.v1.0.entity.json"
-    ],
-    [
-     "-",
-     "animation_controllers/player.animation_controllers.json"
-    ],
-    [
-     "-",
-     "animations/attack_rotations.json"
-    ],
-    [
-     "-",
-     "animations/bow_offhand.animation.json"
-    ],
-    [
-     "-",
-     "animations/cooldown.json"
-    ],
-    [
-     "-",
-     "animations/cooldown_axe.json"
-    ],
-    [
-     "-",
-     "animations/cooldown_mace.json"
-    ],
-    [
-     "-",
-     "animations/cooldown_sword.json"
-    ],
-    [
-     "-",
-     "animations/crossbow.json"
-    ],
-    [
-     "-",
-     "animations/crossbow_player.json"
-    ],
-    [
-     "-",
-     "animations/shield.json"
-    ]
-   ]
-  },
-  "changes_vs": "1578446225173123164-1578446224753688608",
-  "prev_version": "1.5.1"
- },
- {
   "id": "1578509032195366965-1578509031994171523",
   "name": "N8XZ Custom Sky",
   "description": "Custom skies by N8XZ",
@@ -1404,7 +1411,7 @@
   "channel_id": "1576636722215657472",
   "thumb": "shots/1578446224753688608_t.webp",
   "img_v": 2,
-  "old_of": "1578820679023857795-1578820676981231818"
+  "old_of": "1580708182135668797-1580708180823122092"
  },
  {
   "id": "1578149159394091129-1578149158232260750",
