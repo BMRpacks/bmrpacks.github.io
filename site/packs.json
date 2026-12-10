@@ -1,5 +1,63 @@
 [
  {
+  "id": "1580685144468234453-1580685144052727888",
+  "name": "!!Aimtwice Purple",
+  "description": "ported by gh95t",
+  "note": "**Aimtwice Purple**\nPurple clean pack (*not made by me*)",
+  "version": "1.0.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1580685144052727888_Aimtwice_Purple1.mcpack",
+  "filename": "Aimtwice_Purple1.mcpack",
+  "size": 527508,
+  "icon": "icons/1580685144052727888.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1580685144052727888.mp4",
+    "poster": "videos/1580685144052727888.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "qdby8",
+  "author_id": "1506969931995021404",
+  "avatar": "https://cdn.discordapp.com/avatars/1506969931995021404/3fd1cbb7367e9d5ac0b232fa47271eb9.png?size=128",
+  "posted": "2026-12-10T20:38:26.151000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 6,
+   "Tools": 18,
+   "Armor": 34,
+   "Glint": 2,
+   "Blocks": 7,
+   "Items": 47,
+   "Mobs": 1,
+   "Particles": 4
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "32x"
+  ],
+  "textures": 125,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1580608215807295629-1580608215371092129",
   "name": "the pack from divinity itself",
   "description": "the divinity by lzzr",
