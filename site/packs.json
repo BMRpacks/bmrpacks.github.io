@@ -1,5 +1,61 @@
 [
  {
+  "id": "1580593901390012606-1580593900882759790",
+  "name": "chug priv pack PAID",
+  "description": "128x blue and white diamond armour (worn + inventory) with clear star symbols, sword, axe, golden apple, cobweb, shield, plus Israel flag skies, no crit particles",
+  "note": "# CHUG PACK\nthis is the pack everyone wants",
+  "version": "1.3.2",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1580593900882759790_chug_priv_pack_PAID1.mcpack",
+  "filename": "chug_priv_pack_PAID1.mcpack",
+  "size": 127084,
+  "icon": "icons/1580593900882759790.png",
+  "shot": "shots/1580593900882759790.webp",
+  "shots": [
+   "shots/1580593900882759790.webp"
+  ],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "TTS Bot",
+  "author_id": "1534619603349803009",
+  "avatar": "https://cdn.discordapp.com/avatars/1534619603349803009/48ab59e47318213fc08c845d80cfc428.png?size=128",
+  "posted": "2026-12-10T14:35:52.106000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 1,
+   "Tools": 1,
+   "Armor": 6,
+   "Sky": 7,
+   "Blocks": 1,
+   "Items": 7,
+   "Mobs": 1,
+   "Particles": 2
+  },
+  "res": "128x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Sky",
+   "Blocks",
+   "Particles",
+   "128x"
+  ],
+  "textures": 19,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "thumb": "shots/1580593900882759790_t.webp",
+  "img_v": 2
+ },
+ {
   "id": "1580592839971053588-1580592839644160041",
   "name": "lzzr mommy goth v2",
   "description": "made by fys and lzzr",
