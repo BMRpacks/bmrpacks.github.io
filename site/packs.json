@@ -1,5 +1,89 @@
 [
  {
+  "id": "1581713252700786818-1581713252293935204",
+  "name": "Clean Sword Pack",
+  "description": "https://bmrpacks.github.io",
+  "note": "clean sword pack\nI would only use this for sword",
+  "version": "1.0.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1581713252293935204_clean_sword_pack_updated.mcpack",
+  "filename": "clean_sword_pack_updated.mcpack",
+  "size": 16532608,
+  "icon": "icons/1581713252293935204.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1581713252293935204.mp4",
+    "poster": "videos/1581713252293935204.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "chugonthebus",
+  "author_id": "1534619603349803009",
+  "avatar": "https://cdn.discordapp.com/avatars/1534619603349803009/20e2e87d59e3013536bfb0304941ca0e.png?size=128",
+  "posted": "2026-12-13T16:43:46.255000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 6,
+   "Tools": 24,
+   "Armor": 58,
+   "3D models": 9,
+   "Sky": 15,
+   "Glint": 2,
+   "Blocks": 477,
+   "Items": 248,
+   "Mobs": 119,
+   "Particles": 48
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Sky",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 938,
+  "settings": 0,
+  "check": {
+   "errors": [
+    "`textures/blocks/deepslate/deepslate_redstone_ore_lit` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/dried_kelp_bottom` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_black_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_blue_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_brown_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_cyan_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_gray_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_green_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_light_blue_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_lime_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_magenta_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_orange_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_pink_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_purple_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_red_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_silver_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_white_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/glass_yellow_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/glass_carried/tinted_glass_carried` is used in `textures/terrain_texture.json` but the texture is not in the pack",
+    "`textures/blocks/redstone_ore_lit` is used in `textures/terrain_texture.json` but the texture is not in the pack"
+   ],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1580708182135668797-1580708180823122092",
   "name": "N8XZ PvP HUD",
   "description": "PvP HUD by N8XZ",
