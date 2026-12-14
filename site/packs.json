@@ -1,5 +1,255 @@
 [
  {
+  "id": "1582085784578822236-1582085784520097853",
+  "name": "N8XZ UHC Pack",
+  "description": "N8XZ UHC kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJTL UHC PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085784520097853_N8XZ_UHC_Pack.mcpack",
+  "filename": "N8XZ_UHC_Pack.mcpack",
+  "size": 651875,
+  "icon": "icons/1582085784520097853.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:24:04.776000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 3,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 900,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
+  "id": "1582085749405261956-1582085749073776700",
+  "name": "N8XZ Sword Pack",
+  "description": "N8XZ Sword kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BTJL SWORD PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085749073776700_N8XZ_Sword_Pack.mcpack",
+  "filename": "N8XZ_Sword_Pack.mcpack",
+  "size": 648821,
+  "icon": "icons/1582085749073776700.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:23:56.390000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 2,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 899,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
+  "id": "1582085701187666050-1582085700889739364",
+  "name": "N8XZ Spear Pack",
+  "description": "N8XZ Spear kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJTL SPEAR PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085700889739364_N8XZ_Spear_Pack.mcpack",
+  "filename": "N8XZ_Spear_Pack.mcpack",
+  "size": 649702,
+  "icon": "icons/1582085700889739364.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:23:44.894000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 2,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 899,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
+  "id": "1582085666148319345-1582085665905188874",
+  "name": "N8XZ Netherite SMP Pack",
+  "description": "N8XZ Netherite SMP kit pack: clean netherite armor, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJTL NETH SMP PAACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085665905188874_N8XZ_Netherite_SMP_Pack.mcpack",
+  "filename": "N8XZ_Netherite_SMP_Pack.mcpack",
+  "size": 646964,
+  "icon": "icons/1582085665905188874.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:23:36.540000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 2,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 899,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
+  "id": "1582085598796324884-1582085598368239707",
+  "name": "N8XZ Netherite Pot Pack",
+  "description": "N8XZ Netherite Pot kit pack: clean netherite armor, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJTL NETH POT PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085598368239707_N8XZ_Netherite_Pot_Pack.mcpack",
+  "filename": "N8XZ_Netherite_Pot_Pack.mcpack",
+  "size": 646310,
+  "icon": "icons/1582085598368239707.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:23:20.482000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 2,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 899,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1582085560506384596-1582085559927574528",
   "name": "N8XZ Mace SMP Pack",
   "description": "N8XZ Mace SMP kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
