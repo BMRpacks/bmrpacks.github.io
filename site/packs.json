@@ -1,5 +1,305 @@
 [
  {
+  "id": "1582085560506384596-1582085559927574528",
+  "name": "N8XZ Mace SMP Pack",
+  "description": "N8XZ Mace SMP kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJTL MACESMP PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085559927574528_N8XZ_Mace_SMP_Pack.mcpack",
+  "filename": "N8XZ_Mace_SMP_Pack.mcpack",
+  "size": 651885,
+  "icon": "icons/1582085559927574528.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:23:11.353000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 3,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 900,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
+  "id": "1582085519804727519-1582085519410467076",
+  "name": "N8XZ Mace Pack",
+  "description": "N8XZ Mace kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJTL MACE PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085519410467076_N8XZ_Mace_Pack.mcpack",
+  "filename": "N8XZ_Mace_Pack.mcpack",
+  "size": 648930,
+  "icon": "icons/1582085519410467076.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:23:01.649000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 2,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 899,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
+  "id": "1582085484773900328-1582085484467855380",
+  "name": "N8XZ Diamond SMP Pack",
+  "description": "N8XZ Diamond SMP kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJTL DIA SMP PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085484467855380_N8XZ_Diamond_SMP_Pack.mcpack",
+  "filename": "N8XZ_Diamond_SMP_Pack.mcpack",
+  "size": 652247,
+  "icon": "icons/1582085484467855380.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:22:53.297000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 3,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 900,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
+  "id": "1582085439647518740-1582085439240802394",
+  "name": "N8XZ Diamond Pot Pack",
+  "description": "N8XZ Diamond Pot kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJRL DIA POT PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085439240802394_N8XZ_Diamond_Pot_Pack.mcpack",
+  "filename": "N8XZ_Diamond_Pot_Pack.mcpack",
+  "size": 649211,
+  "icon": "icons/1582085439240802394.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:22:42.538000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 2,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 899,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
+  "id": "1582085377747845313-1582085377441669351",
+  "name": "N8XZ Crystal Pack",
+  "description": "N8XZ Crystal kit pack: clean netherite armor, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJTL CRYSTAL PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085377441669351_N8XZ_Crystal_Pack.mcpack",
+  "filename": "N8XZ_Crystal_Pack.mcpack",
+  "size": 657770,
+  "icon": "icons/1582085377441669351.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:22:27.780000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 11,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 908,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
+  "id": "1582085308818923591-1582085308235645090",
+  "name": "N8XZ Axe Shield Pack",
+  "description": "N8XZ Axe Shield kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
+  "note": "BJTL AXE PACK",
+  "version": "2.5.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582085308235645090_N8XZ_Axe_Shield_Pack.mcpack",
+  "filename": "N8XZ_Axe_Shield_Pack.mcpack",
+  "size": 652785,
+  "icon": "icons/1582085308235645090.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "n8xz -> claude",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/a_cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-14T17:22:11.346000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 7,
+   "Tools": 29,
+   "Armor": 32,
+   "Glint": 2,
+   "Blocks": 2,
+   "Items": 890
+  },
+  "res": "32x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Glint",
+   "Blocks",
+   "32x"
+  ],
+  "textures": 899,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1581713252700786818-1581713252293935204",
   "name": "Clean Sword Pack",
   "description": "https://bmrpacks.github.io",
@@ -581,7 +881,7 @@
   "tab": "mucuh",
   "author": "Mucuhhh",
   "author_id": "807734449512644618",
-  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/35739b56160f2684891a35cf82741872.png?size=128",
+  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/383277ac5d9174b486ed478d7b775b92.png?size=128",
   "posted": "2026-12-09T22:56:38.143000+00:00",
   "stars": 0,
   "inside": {
@@ -916,7 +1216,7 @@
   "tab": "mucuh",
   "author": "Mucuhhh",
   "author_id": "807734449512644618",
-  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/35739b56160f2684891a35cf82741872.png?size=128",
+  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/383277ac5d9174b486ed478d7b775b92.png?size=128",
   "posted": "2026-12-08T15:58:56.994000+00:00",
   "stars": 0,
   "inside": {
@@ -1183,7 +1483,7 @@
   "tab": "mucuh",
   "author": "Mucuh 👁️⃤",
   "author_id": "807734449512644618",
-  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/35739b56160f2684891a35cf82741872.png?size=128",
+  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/383277ac5d9174b486ed478d7b775b92.png?size=128",
   "posted": "2026-12-06T21:56:50.841000+00:00",
   "stars": 0,
   "inside": {
@@ -1802,7 +2102,7 @@
   "tab": "mucuh",
   "author": "Mucuh 👁️⃤",
   "author_id": "807734449512644618",
-  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/35739b56160f2684891a35cf82741872.png?size=128",
+  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/383277ac5d9174b486ed478d7b775b92.png?size=128",
   "posted": "2026-12-01T13:53:30.355000+00:00",
   "stars": 0,
   "inside": {
