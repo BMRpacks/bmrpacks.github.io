@@ -1,5 +1,67 @@
 [
  {
+  "id": "1582450224943730730-1582450224851591188",
+  "name": "crimson femboy v4",
+  "description": "f-f-femboy pack by catboy L and femboy FYKS",
+  "note": "**Izzy and FYS Femboy Crimson Red**\na dark red pack animated",
+  "version": "4.0.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1582450224851591188_crimson_femboy_v4.mcpack",
+  "filename": "crimson_femboy_v4.mcpack",
+  "size": 1686419,
+  "icon": "icons/1582450224851591188.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1582450224851591188.mp4",
+    "poster": "videos/1582450224851591188.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "FYSkaisoues",
+  "author_id": "1230924405517848708",
+  "avatar": "https://cdn.discordapp.com/avatars/1230924405517848708/2ccaae52b347e77b511a3b527d2c6de5.png?size=128",
+  "posted": "2026-12-15T17:32:14.130000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 3,
+   "Armor": 12,
+   "3D models": 52,
+   "UI": 490,
+   "Glint": 2,
+   "Blocks": 36,
+   "Items": 25,
+   "Mobs": 3,
+   "Particles": 1
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "UI",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 783,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1582085784578822236-1582085784520097853",
   "name": "N8XZ UHC Pack",
   "description": "N8XZ UHC kit pack: clean diamond armor & diamond sword, tiny potions, coloured buckets, full grass, strong glint",
