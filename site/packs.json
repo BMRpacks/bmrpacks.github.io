@@ -1,5 +1,73 @@
 [
  {
+  "id": "1583511795971391518-1583511793194762290",
+  "name": "The Prismatic Pack of Gods",
+  "description": "by lzzr",
+  "note": "**Izzy and FYS  Prismatic pack**\na white based pack with cool animations",
+  "version": "1.0.5",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1583511793194762290_The_Prismatic_Pack_of_Gods.mcpack",
+  "filename": "The_Prismatic_Pack_of_Gods.mcpack",
+  "size": 2332194,
+  "icon": "icons/1583511793194762290.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1583511793194762290.mp4",
+    "poster": "videos/1583511793194762290.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "FYSkaisoues",
+  "author_id": "1230924405517848708",
+  "avatar": "https://cdn.discordapp.com/avatars/1230924405517848708/2ccaae52b347e77b511a3b527d2c6de5.png?size=128",
+  "posted": "2026-12-18T15:50:32.386000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 3,
+   "Armor": 13,
+   "3D models": 60,
+   "Sky": 6,
+   "Hearts": 15,
+   "UI": 561,
+   "Glint": 3,
+   "Blocks": 35,
+   "Items": 34,
+   "Mobs": 4,
+   "Particles": 2
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Sky",
+   "Hearts",
+   "UI",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 827,
+  "settings": 0,
+  "check": {
+   "errors": [
+    "`textures/item_texture.json` is broken JSON (Expecting value: line 1 column 1 (char 0))"
+   ],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "img_v": 2
+ },
+ {
   "id": "1582450224943730730-1582450224851591188",
   "name": "crimson femboy v4",
   "description": "f-f-femboy pack by catboy L and femboy FYKS",
