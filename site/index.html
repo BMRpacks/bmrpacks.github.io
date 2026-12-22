@@ -1052,7 +1052,7 @@ window.meSkin=()=>localSkin()?Promise.resolve(localSkin()):ME&&ME.user.mc?skinUr
 /*V6*/
 /* ================= v6: bundles, compare, quiz, install guide, comments + ratings, mini game ================= */
 /* --- star ratings --- */
-let RAT={};async function loadRatings(){if(!API())return;try{RAT=await apiCall('/api/ratings')}catch(e){}}
+let RAT={};async function loadRatings(){if(!API())return;try{const r=await apiCall('/api/ratings');/* votes on older versions of a pack count for the newest one */for(const id in VERS)for(const o of VERS[id])if(r[o.id]){const m=(r[id]||={w:0,l:0});m.w+=r[o.id].w;m.l+=r[o.id].l}RAT=r}catch(e){}}
 /* W/L votes (Discord 🇼/🇱 reactions + website votes). Under 5 votes only the W count shows, so one early L can't make a pack look bad. */
 const wlOf=p=>{const r=RAT[p.id]||{};const w=r.w||0,l=r.l||0,n=w+l;return{w,l,n,pct:n?Math.round(w*100/n):0}};
 const wlHtml=p=>{const r=wlOf(p);if(!r.n)return'';if(r.n<5)return r.w?`<span class="wl" title="${r.w} W so far"><b>W</b>${r.w}</span>`:'';
@@ -1149,7 +1149,7 @@ function commentsBox(p){if(!API())return'';return`<div class="box cmts" id="cmts
 let MYVOTE='';
 function paintVote(v){document.querySelectorAll('#rate [data-vote]').forEach(b=>b.classList.toggle('on',b.dataset.vote===v));const l=document.getElementById('ratel');if(l)l.textContent=v==='w'?'You said W':v==='l'?'You said L':'W or L?'}
 async function fillComments(){const box=document.getElementById('cmts');if(!box)return;const id=box.dataset.pack;let d;
-  try{d=await apiCall('/api/comments/'+encodeURIComponent(id))}catch(e){document.getElementById('cml').innerHTML='<p class="muted">Could not load comments.</p>';return}
+  try{d=await apiCall('/api/comments/'+encodeURIComponent(id));/* also show comments on older versions */const od=await Promise.all((VERS[id]||[]).slice(0,5).map(o=>apiCall('/api/comments/'+encodeURIComponent(o.id)).catch(()=>null)));od.forEach(x=>{if(x)d.comments.push(...x.comments)});if(od.length)d.comments.sort((a,b)=>b.id-a.id)}catch(e){document.getElementById('cml').innerHTML='<p class="muted">Could not load comments.</p>';return}
   MYVOTE=d.mine||'';paintVote(MYVOTE);const isMk=ME&&ME.maker;
   document.getElementById('cml').innerHTML=d.comments.length?d.comments.map(c=>`<div class="cm"><img src="${esc(c.avatar||'assets/favicon.png')}" alt=""><div><div class="meta"><b>${esc(c.name||'someone')}</b>${badgeHtml(c.streak)}${c.vote===1?'<span class="cvote w">W</span>':c.vote===0?'<span class="cvote l">L</span>':''}<i>•</i><span>${ago(c.created)}</span>
     ${ME&&(ME.user.id===c.uid||isMk)?`<button class="cmdel" data-cdel="${c.id}" title="Delete">🗑</button>`:''}</div><p>${esc(c.text)}</p></div></div>`).join(''):'<p class="muted">No comments yet. Be the first!</p>'}
