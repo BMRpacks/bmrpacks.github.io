@@ -102,8 +102,7 @@ def read_manifest(z):
     for m in manifests:
         try:
             txt = z.read(m).decode("utf-8-sig")
-            txt = re.sub(r"(?m)^\s*//.*$", "", txt)
-            man = json.loads(txt)
+            man = loose_json(txt)
         except Exception:
             continue
         head = man.get("header", {})
@@ -124,6 +123,32 @@ def read_manifest(z):
                     info["icon"] = z.read(cand)
                     break
     return info
+
+
+def pack_uuids(raw):
+    """The header ids inside a pack. They stay the same when a maker updates a pack, even when the
+    pack name and the file name change, so this is how we know a new post is an update."""
+    out = []
+    try:
+        zips = [zipfile.ZipFile(io.BytesIO(raw))]
+    except zipfile.BadZipFile:
+        return out
+    for n in zips[0].namelist():
+        if n.lower().endswith((".mcpack", ".zip")):
+            try:
+                zips.append(zipfile.ZipFile(io.BytesIO(zips[0].read(n))))
+            except Exception:
+                pass
+    for z in zips:
+        for n in z.namelist():
+            if n.lower().endswith("manifest.json") and "subpacks/" not in n.lower():
+                try:
+                    u = str(loose_json(z.read(n).decode("utf-8-sig")).get("header", {}).get("uuid", "")).lower()
+                except Exception:
+                    continue
+                if UUID_RE.match(u) and u not in out:
+                    out.append(u)
+    return out
 
 
 # what a pack changes, worked out from its file list
@@ -396,7 +421,8 @@ def check_pack(raw):
                     errors.append(f"`{label}{m}`: {what} uuid is the same as {uuids[u]} (every uuid must be different)")
                 else:
                     uuids[u] = what
-            if not isinstance(head.get("version"), list):
+            v = head.get("version")   # [1, 0, 0], or "1.0.0" in the newer format_version 3
+            if not isinstance(v, list) and not (man.get("format_version", 2) >= 3 and re.match(r"^\d+\.\d+\.\d+", str(v or ""))):
                 warns.append(f"`{label}{m}`: header version should look like [1, 0, 0]")
             if not head.get("min_engine_version"):
                 warns.append(f"`{label}{m}`: no min_engine_version (needed for newer Minecraft features)")
@@ -461,7 +487,9 @@ def reply_check(channel, msg_id, p):
         more = len(e) + len(w) - len(lines)
         text = (f"{'⚠️' if e else '🟡'} **Pack check** for **{p['name']}**: {len(e)} problem{'s' if len(e) != 1 else ''}, {len(w)} tip{'s' if len(w) != 1 else ''}\n"
                 + "\n".join(lines) + (f"\n…and {more} more" if more > 0 else "")
-                + f"\nThe pack is on the site: <{link}>. Post a fixed version with the same pack name and it replaces this one (the old one stays downloadable).")
+                + f"\nThe pack is on the site: <{link}>. Just post the fixed file here and it replaces this one (the old one stays downloadable).")
+    if p.get("replaces"):
+        text = f"🔁 **{p['name']}** replaces **{p['replaces']}** on the site.\n" + text
     try:
         api(f"/channels/{channel}/messages", "POST", {"content": text[:1990], "message_reference": {"message_id": msg_id, "fail_if_not_exists": False}, "allowed_mentions": {"parse": []}})
     except SystemExit as ex:
@@ -471,7 +499,7 @@ def reply_check(channel, msg_id, p):
 # ---------- versions / changelog ----------
 def norm_name(n):
     n = clean(n).lower()
-    n = re.sub(r"\bv?\d+(\.\d+)+\b", "", n)
+    n = re.sub(r"\bv?\d+(\.\d+)+\b|\bv\d+\b", "", n)
     return re.sub(r"[^a-z0-9]+", " ", n).strip()
 
 
@@ -498,10 +526,39 @@ def diff_versions(new_path, old_path):
             "files": [["+", f] for f in added[:15]] + [["~", f] for f in changed[:15]] + [["-", f] for f in removed[:10]]}
 
 
+def norm_file(n):
+    n = re.sub(r"%20|[_\-.()\[\]]+", " ", os.path.splitext(n or "")[0])
+    return norm_name(re.sub(r"(\s+(v?\d+|final|fixed|fix|new|updated?|copy))+\s*$", "", n, flags=re.I))
+
+
+GENERIC = {"", "pack", "my pack", "texture pack", "resource pack", "new pack", "test", "untitled"}
+
+
 def link_versions(packs):
+    """Posts of the same pack become one pack on the site: the newest one shows, older ones are its versions.
+    Same pack = same id inside the manifest, or else the same pack name or file name.
+    Only for the same poster, so nobody can replace someone else's pack. In the makers' own tabs everyone who can post counts."""
+    parent = {p["id"]: p["id"] for p in packs}
+
+    def find(x):
+        while parent[x] != x:
+            x = parent[x]
+        return x
+
+    keys = {}
+    for p in packs:
+        who = p.get("author_id") or p.get("author") if p["tab"] == "creators" else ""
+        mine = [("id", u) for u in p.get("uuids") or []]
+        mine += [("name", n) for n in {norm_name(p["name"]), norm_file(p.get("filename"))} if n not in GENERIC]
+        for k in mine:
+            k = (p["tab"], who) + k
+            if k in keys:
+                parent[find(p["id"])] = find(keys[k])
+            else:
+                keys[k] = p["id"]
     groups = {}
     for p in packs:
-        groups.setdefault((p["tab"], norm_name(p["name"])), []).append(p)
+        groups.setdefault(find(p["id"]), []).append(p)
     for g in groups.values():
         g.sort(key=lambda p: p["posted"], reverse=True)
         main = g[0]
@@ -599,6 +656,8 @@ def main():
 
     # upgrade packs saved by the older version of this script
     for p in packs:
+        if "uuids" not in p and p.get("file") and os.path.exists(os.path.join(SITE, p["file"])):
+            p["uuids"] = pack_uuids(open(os.path.join(SITE, p["file"]), "rb").read())
         if "inside" not in p and p.get("file") and os.path.exists(os.path.join(SITE, p["file"])):
             a = analyze(open(os.path.join(SITE, p["file"]), "rb").read(), p.get("note", ""))
             p.update(inside=a["inside"], res=a["res"], tags=a["tags"], textures=a["textures"], settings=a["settings"])
@@ -606,12 +665,22 @@ def main():
         p.setdefault("before", None)
         p.setdefault("stars", 0)
 
-    seen, new = set(), []
+    seen, new, unsure = set(), [], set()   # unsure = channels we could not read completely: never delete packs from those
     for ch, tab in CHANNELS.items():
         before = None
+        pages = 0
         for _ in range(20):  # up to 2000 messages back
-            msgs = api(f"/channels/{ch}/messages?limit=100" + (f"&before={before}" if before else ""))
+            try:
+                msgs = api(f"/channels/{ch}/messages?limit=100" + (f"&before={before}" if before else ""))
+            except SystemExit as e:
+                print(f"::warning::can't read channel {ch}: {e}")
+                unsure.add(ch)
+                break
+            pages += 1
             if not msgs:
+                if pages == 1:   # really empty, or the bot lost "Read Message History" (Discord then says it is empty too)
+                    print(f"::warning::channel {ch} looks empty")
+                    unsure.add(ch)
                 break
             for msg in msgs:
                 # forwarded messages keep their files and text inside message_snapshots
@@ -645,7 +714,11 @@ def main():
                         print("skip (too big):", fname)
                         continue
                     print("new pack:", fname)
-                    raw = download(att["url"])
+                    try:
+                        raw = download(att["url"])
+                    except Exception as e:   # one broken file must not stop all the other packs
+                        print(f"::warning::download failed, trying again next time: {fname}: {e}")
+                        continue
                     note = note_of(msg)
                     a = analyze(raw, note)
                     info = a["info"]
@@ -684,6 +757,7 @@ def main():
                         "textures": a["textures"], "settings": a["settings"],
                         "check": {"errors": chk["errors"], "warnings": chk["warnings"]},
                         "channel_id": ch,
+                        "uuids": pack_uuids(raw),
                     }
                     packs.append(p)
                     by_id[pid] = p
@@ -691,16 +765,18 @@ def main():
             before = msgs[-1]["id"]
             if len(msgs) < 100:
                 break
+        else:
+            unsure.add(ch)   # more than 2000 messages: we did not see the oldest ones
 
     removed = 0
     if REMOVE_DELETED:
         keep = []
         for p in packs:
-            if p["id"] in seen:
+            if p["id"] in seen or p.get("channel_id") in unsure or (not p.get("channel_id") and unsure):
                 keep.append(p)
             else:
                 removed += 1
-                for f in [p.get("file"), p.get("icon"), p.get("thumb")] + list(p.get("shots") or []) + [x for v in p.get("videos") or [] for x in (v["src"], v["poster"])]:
+                for f in [p.get("file"), p.get("icon"), p.get("thumb"), p.get("before")] + list(p.get("shots") or []) + [x for v in p.get("videos") or [] for x in (v["src"], v["poster"])]:
                     if f and os.path.exists(os.path.join(SITE, f)):
                         os.remove(os.path.join(SITE, f))
         packs = keep
@@ -708,6 +784,11 @@ def main():
     for p in packs:
         shrink_pack_images(p)
     link_versions(packs)
+    for p in new:   # for the reply in Discord
+        older = [o for o in packs if o.get("old_of") == p["id"]]
+        if older:
+            o = max(older, key=lambda x: x["posted"])
+            p["replaces"] = o["name"] + (f" {o['version']}" if o.get("version") else "")
     packs.sort(key=lambda p: p["posted"], reverse=True)
     json.dump(packs, open(DATA_FILE, "w"), indent=1, ensure_ascii=False)
     # remembered for the announce step, which runs after the site is live
