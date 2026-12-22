@@ -1,5 +1,71 @@
 [
  {
+  "id": "1585010333783953408-1585010333360070849",
+  "name": "Bass Privat Pack - Blue",
+  "description": "Bass'es Privat Pack",
+  "note": "",
+  "version": "1.0.6",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1585010333360070849_Bass_Privat_Pack_Blue.mcpack",
+  "filename": "Bass_Privat_Pack_Blue.mcpack",
+  "size": 12641394,
+  "icon": "icons/1585010333360070849.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "bass",
+  "author": "Bass",
+  "author_id": "1295710163843420232",
+  "avatar": "https://cdn.discordapp.com/avatars/1295710163843420232/a131c39e81a5f5d0308842fd0ec06b54.png?size=128",
+  "posted": "2026-12-22T19:05:11.642000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 6,
+   "Tools": 24,
+   "Armor": 35,
+   "3D models": 4,
+   "Sky": 21,
+   "UI": 220,
+   "Glint": 1,
+   "Blocks": 1194,
+   "Items": 626,
+   "Mobs": 561,
+   "Particles": 114,
+   "Font": 1
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Sky",
+   "UI",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "Font",
+   "16x"
+  ],
+  "textures": 2664,
+  "settings": 2,
+  "check": {
+   "errors": [
+    "`textures/blocks/cake` is used in `textures/terrain_texture.json` but the texture is not in the pack"
+   ],
+   "warnings": []
+  },
+  "channel_id": "1575831775840571492",
+  "uuids": [
+   "0c01100a-8bdf-57fb-99e0-656cb5bb81fe"
+  ],
+  "img_v": 2
+ },
+ {
   "id": "1584962991374475445-1584962990715834518",
   "name": "Wild Berry DSMP",
   "description": "Von Pack for Mucuh by Von",
