@@ -1,5 +1,70 @@
 [
  {
+  "id": "1584962991374475445-1584962990715834518",
+  "name": "Wild Berry DSMP",
+  "description": "Von Pack for Mucuh by Von",
+  "note": "# Wild Berry DSMP \n- pack is a bit rushed but majority of stuff have been changed and edited so a darker blue\n- made by",
+  "version": "1.720.11940",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1584962990715834518_Wild_Berry_DSMP_1.mcpack",
+  "filename": "Wild_Berry_DSMP_1.mcpack",
+  "size": 188001,
+  "icon": "icons/1584962990715834518.png",
+  "shot": "shots/1584962990715834518.webp",
+  "shots": [
+   "shots/1584962990715834518.webp"
+  ],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "mucuh",
+  "author": "MuKent",
+  "author_id": "807734449512644618",
+  "avatar": "https://cdn.discordapp.com/avatars/807734449512644618/d9800c1c4d84e1815fff4691a58e74aa.png?size=128",
+  "posted": "2026-12-22T15:57:04.332000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 3,
+   "Tools": 5,
+   "Armor": 7,
+   "Sky": 2,
+   "Hearts": 2,
+   "UI": 11,
+   "Glint": 2,
+   "Blocks": 58,
+   "Items": 29,
+   "Mobs": 5,
+   "Particles": 1
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "Sky",
+   "Hearts",
+   "UI",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "16x"
+  ],
+  "textures": 113,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1575925675343216640",
+  "uuids": [
+   "4415a441-8481-5dd0-b09d-2dfd97a4c2c9"
+  ],
+  "thumb": "shots/1584962990715834518_t.webp",
+  "img_v": 2
+ },
+ {
   "id": "1584773945251471430-1584773944999940106",
   "name": "Amin pack",
   "description": "clean PvP pack",
@@ -1196,7 +1261,7 @@
   "tab": "creators",
   "author": "qdby8",
   "author_id": "1506969931995021404",
-  "avatar": "https://cdn.discordapp.com/avatars/1506969931995021404/76bae340d58244596c4e774124e83ac7.png?size=128",
+  "avatar": "https://cdn.discordapp.com/avatars/1506969931995021404/6405cd93c2eb04a332508f8f98233fea.png?size=128",
   "posted": "2026-12-10T20:38:26.151000+00:00",
   "stars": 0,
   "inside": {
@@ -2438,7 +2503,7 @@
   "tab": "mucuh",
   "author": "qdby8",
   "author_id": "1506969931995021404",
-  "avatar": "https://cdn.discordapp.com/avatars/1506969931995021404/76bae340d58244596c4e774124e83ac7.png?size=128",
+  "avatar": "https://cdn.discordapp.com/avatars/1506969931995021404/6405cd93c2eb04a332508f8f98233fea.png?size=128",
   "posted": "2026-12-03T20:41:20.193000+00:00",
   "stars": 0,
   "inside": {
