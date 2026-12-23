@@ -1,5 +1,460 @@
 [
  {
+  "id": "1585337077862506677-1585337077543862432",
+  "name": "N8XZ Glint Colors",
+  "description": "Pick your enchant glint colour: gear icon > move the slider",
+  "note": "# N8XZ Glint Colors v1.1.0\nChange the colour of the enchantment glint on your gear.\n\n- Pick your colour with the slider (gear icon)\n- Works together with N8XZ PvP HUD\n\nMade by N8XZ",
+  "version": "1.1.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1585337077543862432_N8XZ_Glint_Colors_v1.1.0.mcpack",
+  "filename": "N8XZ_Glint_Colors_v1.1.0.mcpack",
+  "size": 44341,
+  "icon": "icons/1585337077543862432.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "N8XZ",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-23T16:43:33.501000+00:00",
+  "stars": 0,
+  "inside": {
+   "Glint": 26
+  },
+  "res": "",
+  "tags": [
+   "Glint",
+   "Settings"
+  ],
+  "textures": 27,
+  "settings": 13,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "uuids": [
+   "7d3a1f86-2b4e-4c9a-8e51-6f0b2c9d4a13"
+  ],
+  "img_v": 2,
+  "changes": {
+   "added": 0,
+   "removed": 0,
+   "changed": 23,
+   "files": [
+    [
+     "~",
+     "manifest.json"
+    ],
+    [
+     "~",
+     "subpacks/aqua/textures/misc/enchanted_actor_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/aqua/textures/misc/enchanted_item_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/blue/textures/misc/enchanted_actor_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/blue/textures/misc/enchanted_item_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/christmas/textures/misc/enchanted_actor_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/christmas/textures/misc/enchanted_item_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/gold/textures/misc/enchanted_actor_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/gold/textures/misc/enchanted_item_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/green/textures/misc/enchanted_actor_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/green/textures/misc/enchanted_item_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/indigo/textures/misc/enchanted_actor_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/indigo/textures/misc/enchanted_item_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/magenta/textures/misc/enchanted_actor_glint.png"
+    ],
+    [
+     "~",
+     "subpacks/magenta/textures/misc/enchanted_item_glint.png"
+    ]
+   ]
+  },
+  "changes_vs": "1577704293983592489-1577704293514084553",
+  "prev_version": "1.0.0",
+  "replaces": "N8XZ Glint Colors 1.0.0"
+ },
+ {
+  "id": "1585337029493784576-1585337029095461036",
+  "name": "N8XZ Hit Colors",
+  "description": "Change your hit colour any time: Settings → this pack's settings",
+  "note": "# N8XZ Hit Colors v1.3.0\nChange the colour players flash when they get hit, on their skin and their armour.\n\n- 13 colours + rainbow, or turn it off\n- Choose how strong the flash is\n- Change it any time with the gear icon\n\nNeeds Minecraft 1.21.130 or newer.\nAlready using N8XZ PvP HUD? Then you don't need this one, it's built in.\nMade by N8XZ",
+  "version": "1.3.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1585337029095461036_N8XZ_Hit_Colors_v1.3.0.mcpack",
+  "filename": "N8XZ_Hit_Colors_v1.3.0.mcpack",
+  "size": 10840,
+  "icon": "icons/1585337029095461036.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "N8XZ",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-23T16:43:21.969000+00:00",
+  "stars": 0,
+  "inside": {},
+  "res": "",
+  "tags": [
+   "Settings"
+  ],
+  "textures": 1,
+  "settings": 4,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "uuids": [
+   "b75bacb1-2796-42cd-b18b-d14383f76a83"
+  ],
+  "img_v": 2,
+  "changes": {
+   "added": 4,
+   "removed": 0,
+   "changed": 6,
+   "files": [
+    [
+     "+",
+     "animation_controllers/n8xz_blurry.animation_controllers.json"
+    ],
+    [
+     "+",
+     "animations/n8xz_cooldown.animation.json"
+    ],
+    [
+     "+",
+     "entity/n8xz_hit_player.entity.json"
+    ],
+    [
+     "+",
+     "render_controllers/n8xz_hit.render_controllers.json"
+    ],
+    [
+     "~",
+     "manifest.json"
+    ],
+    [
+     "~",
+     "render_controllers/armor.player.render_controllers.json"
+    ],
+    [
+     "~",
+     "render_controllers/armor.render_controllers.json"
+    ],
+    [
+     "~",
+     "render_controllers/armor.v2.render_controllers.json"
+    ],
+    [
+     "~",
+     "render_controllers/cape.render_controllers.json"
+    ],
+    [
+     "~",
+     "render_controllers/player.render_controllers.json"
+    ]
+   ]
+  },
+  "changes_vs": "1579587234594562138-1579587234234110053",
+  "prev_version": "1.1.2",
+  "replaces": "N8XZ Hit Colors 1.1.2"
+ },
+ {
+  "id": "1585336979866783874-1585336979460067489",
+  "name": "N8XZ PvP HUD",
+  "description": "PvP HUD by N8XZ. Works everywhere. Zen's Java PvP mode: gear icon, slider.",
+  "note": "# N8XZ PvP HUD v4.2.0\nA PvP resource pack for Minecraft Bedrock. Everything in one pack, and you change it all with the gear icon.\n\n**Features**\n- Armour HUD with durability, blinks red when a piece is almost broken\n- Hearts above other players\n- Player and mob hitboxes, player hitboxes turn red when they're in hit range (2.94 blocks)\n- Hit colour: 13 colours + rainbow, on the player and their armour\n- Left-handed mode with a new swing animation\n- Smaller shield and totem\n- Red screen edges on low health\n\nNeeds Minecraft 1.21.130 or newer.\nMade by N8XZ. Don't sell or re-upload this pack.\n\nZen ",
+  "version": "4.2.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1585336979460067489_N8XZ_PvP_HUD_v4.2.0.mcpack",
+  "filename": "N8XZ_PvP_HUD_v4.2.0.mcpack",
+  "size": 2217980,
+  "icon": "icons/1585336979460067489.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "N8XZ",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-23T16:43:10.137000+00:00",
+  "stars": 0,
+  "inside": {
+   "3D models": 3200,
+   "UI": 1,
+   "Blocks": 2,
+   "Mobs": 1,
+   "Particles": 1
+  },
+  "res": "",
+  "tags": [
+   "3D models",
+   "UI",
+   "Blocks",
+   "Particles",
+   "Settings"
+  ],
+  "textures": 327,
+  "settings": 35,
+  "check": {
+   "errors": [
+    "`textures/jpvp/entity/shield` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/aqua` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/black` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/blue` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/clear` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/dark_aqua` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/dark_blue` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/dark_gray` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/dark_green` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/dark_purple` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/dark_red` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/gold` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/gray` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/green` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/light_purple` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/red` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/white` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/jpvp/glow/yellow` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/zenpvp/capes/copper_1` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/zenpvp/capes/copper_2` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/zenpvp/capes/copper_3` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/zenpvp/capes/diamond_1` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/zenpvp/capes/diamond_2` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/zenpvp/capes/diamond_3` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack",
+    "`textures/zenpvp/capes/enderite` is used in `subpacks/zen/entity/player.entity.json` but the texture is not in the pack"
+   ],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "uuids": [
+   "5b2e8c41-7a93-4d1f-b6e0-3c9a7f25d814"
+  ],
+  "img_v": 2,
+  "changes": {
+   "added": 2777,
+   "removed": 1786,
+   "changed": 596,
+   "files": [
+    [
+     "+",
+     "animation_controllers/n8xz_blurry.animation_controllers.json"
+    ],
+    [
+     "+",
+     "animation_controllers/n8xz_swing.animation_controllers.json"
+    ],
+    [
+     "+",
+     "animations/n8xz_cooldown.animation.json"
+    ],
+    [
+     "+",
+     "animations/n8xz_swing.animation.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_button.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_fence.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_fence_gate.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_leaves.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_log.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_pressure_plate.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_sapling.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_shelf.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_sign.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_slab.json"
+    ],
+    [
+     "+",
+     "attachables/n8xz_items/acacia_stairs.json"
+    ],
+    [
+     "~",
+     "animations/n8xz_extras.animation.json"
+    ],
+    [
+     "~",
+     "animations/n8xz_held.animation.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/acacia_boat.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/acacia_chest_boat.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/acacia_door.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/acacia_hanging_sign.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/acacia_planks.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/amethyst_block.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/amethyst_shard.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/andesite.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/angler_pottery_sherd.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/apple.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/archer_pottery_sherd.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/armadillo_scute.json"
+    ],
+    [
+     "~",
+     "attachables/n8xz_items/armor_stand.json"
+    ],
+    [
+     "-",
+     "attachables/n8xz_items/chicken.json"
+    ],
+    [
+     "-",
+     "attachables/n8xz_items/cod.json"
+    ],
+    [
+     "-",
+     "attachables/n8xz_items/ice_ball.json"
+    ],
+    [
+     "-",
+     "attachables/n8xz_items/pufferfish.json"
+    ],
+    [
+     "-",
+     "attachables/n8xz_items/rabbit.json"
+    ],
+    [
+     "-",
+     "attachables/n8xz_items/salmon.json"
+    ],
+    [
+     "-",
+     "attachables/n8xz_items/slime.json"
+    ],
+    [
+     "-",
+     "textures/n8xz_hud/num/g0.png"
+    ],
+    [
+     "-",
+     "textures/n8xz_hud/num/g1.png"
+    ],
+    [
+     "-",
+     "textures/n8xz_hud/num/g10.png"
+    ]
+   ]
+  },
+  "changes_vs": "1580708182135668797-1580708180823122092",
+  "prev_version": "3.1.4",
+  "replaces": "N8XZ PvP HUD 3.1.4"
+ },
+ {
   "id": "1585010333783953408-1585010333360070849",
   "name": "Bass Privat Pack - Blue",
   "description": "Bass'es Privat Pack",
@@ -1127,178 +1582,12 @@
   "channel_id": "1576636722215657472",
   "thumb": "shots/1580708180823122092_t.webp",
   "img_v": 2,
-  "changes": {
-   "added": 2385,
-   "removed": 99,
-   "changed": 140,
-   "files": [
-    [
-     "+",
-     "animation_controllers/shield.animation_controllers.json"
-    ],
-    [
-     "+",
-     "animations/n8xz_blurry_fix.animation.json"
-    ],
-    [
-     "+",
-     "animations/n8xz_extras.animation.json"
-    ],
-    [
-     "+",
-     "animations/n8xz_held.animation.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/acacia_boat.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/acacia_chest_boat.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/acacia_door.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/acacia_hanging_sign.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/acacia_planks.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/amethyst_block.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/amethyst_shard.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/andesite.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/angler_pottery_sherd.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/apple.json"
-    ],
-    [
-     "+",
-     "attachables/n8xz_items/archer_pottery_sherd.json"
-    ],
-    [
-     "~",
-     "animations/n8xz_armor_hud.animation.json"
-    ],
-    [
-     "~",
-     "attachables/shield.entity.json"
-    ],
-    [
-     "~",
-     "entity/allay.entity.json"
-    ],
-    [
-     "~",
-     "entity/armadillo.entity.json"
-    ],
-    [
-     "~",
-     "entity/axolotl.entity.json"
-    ],
-    [
-     "~",
-     "entity/bat.entity.json"
-    ],
-    [
-     "~",
-     "entity/bee.entity.json"
-    ],
-    [
-     "~",
-     "entity/blaze.entity.json"
-    ],
-    [
-     "~",
-     "entity/blaze.v1.0.entity.json"
-    ],
-    [
-     "~",
-     "entity/bogged.entity.json"
-    ],
-    [
-     "~",
-     "entity/breeze.entity.json"
-    ],
-    [
-     "~",
-     "entity/camel.entity.json"
-    ],
-    [
-     "~",
-     "entity/camel_husk.entity.json"
-    ],
-    [
-     "~",
-     "entity/cat.entity.json"
-    ],
-    [
-     "~",
-     "entity/cave_spider.entity.json"
-    ],
-    [
-     "-",
-     "animation_controllers/player.animation_controllers.json"
-    ],
-    [
-     "-",
-     "animations/attack_rotations.json"
-    ],
-    [
-     "-",
-     "animations/bow_offhand.animation.json"
-    ],
-    [
-     "-",
-     "animations/cooldown.json"
-    ],
-    [
-     "-",
-     "animations/cooldown_axe.json"
-    ],
-    [
-     "-",
-     "animations/cooldown_mace.json"
-    ],
-    [
-     "-",
-     "animations/cooldown_sword.json"
-    ],
-    [
-     "-",
-     "animations/crossbow.json"
-    ],
-    [
-     "-",
-     "animations/crossbow_player.json"
-    ],
-    [
-     "-",
-     "animations/shield.json"
-    ]
-   ]
-  },
   "changes_vs": "1578446225173123164-1578446224753688608",
   "prev_version": "1.5.1",
   "uuids": [
    "5b2e8c41-7a93-4d1f-b6e0-3c9a7f25d814"
-  ]
+  ],
+  "old_of": "1585336979866783874-1585336979460067489"
  },
  {
   "id": "1580685144468234453-1580685144052727888",
@@ -2013,7 +2302,8 @@
   "img_v": 2,
   "uuids": [
    "b75bacb1-2796-42cd-b18b-d14383f76a83"
-  ]
+  ],
+  "old_of": "1585337029493784576-1585337029095461036"
  },
  {
   "id": "1579541811666493481-1579541811242860544",
@@ -2539,7 +2829,7 @@
   "channel_id": "1576636722215657472",
   "thumb": "shots/1578446224753688608_t.webp",
   "img_v": 2,
-  "old_of": "1580708182135668797-1580708180823122092",
+  "old_of": "1585336979866783874-1585336979460067489",
   "uuids": [
    "5b2e8c41-7a93-4d1f-b6e0-3c9a7f25d814"
   ]
@@ -2721,7 +3011,8 @@
   "img_v": 2,
   "uuids": [
    "7d3a1f86-2b4e-4c9a-8e51-6f0b2c9d4a13"
-  ]
+  ],
+  "old_of": "1585337077862506677-1585337077543862432"
  },
  {
   "id": "1577693919297142794-1577693918978646227",
