@@ -1,5 +1,73 @@
 [
  {
+  "id": "1586460927593545930-1586460927316861018",
+  "name": "Bass's Quality Pack made by Bass",
+  "description": "made by Bass",
+  "note": "",
+  "version": "1.4.0",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1586460927316861018_BassPack_1_4.mcpack",
+  "filename": "BassPack_1_4.mcpack",
+  "size": 8113376,
+  "icon": "icons/1586460927316861018.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [],
+  "vid_v": 1,
+  "links": [],
+  "tab": "bass",
+  "author": "Bass",
+  "author_id": "1295710163843420232",
+  "avatar": "https://cdn.discordapp.com/avatars/1295710163843420232/68584c6ceffe7e9fddeb98b2c7c51848.png?size=128",
+  "posted": "2026-12-26T19:09:20.157000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 2,
+   "Armor": 46,
+   "3D models": 26,
+   "Sky": 9,
+   "UI": 3,
+   "Glint": 2,
+   "Blocks": 1278,
+   "Items": 67,
+   "Mobs": 49,
+   "Particles": 97,
+   "Sounds": 44,
+   "Font": 3
+  },
+  "res": "256x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Sky",
+   "UI",
+   "Glint",
+   "Blocks",
+   "Particles",
+   "Font",
+   "256x"
+  ],
+  "textures": 1452,
+  "settings": 10,
+  "check": {
+   "errors": [
+    "`pack_icon.png` is not a real PNG image",
+    "`textures/misc/enchanted_actor_glint.png` is not a real PNG image"
+   ],
+   "warnings": []
+  },
+  "channel_id": "1575831775840571492",
+  "uuids": [
+   "7cf534a8-b78e-4e05-9cbe-68de39a8ce96"
+  ],
+  "img_v": 2
+ },
+ {
   "id": "1586194559443013684-1586194558663000134",
   "name": "matralys 16x Edit",
   "description": "Made By tanq for mucuh",
