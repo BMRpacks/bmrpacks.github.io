@@ -1,5 +1,72 @@
 [
  {
+  "id": "1588248704513609870-1588248704224333945",
+  "name": "N8XZ Black White 1.1.1",
+  "description": "Black and white PvP pack with moving light. By N8XZ",
+  "note": "",
+  "version": "1.1.1",
+  "types": [
+   "Texture pack"
+  ],
+  "file": "packs/1588248704224333945_N8XZ_Black_White_Bedrock_v1.1.1.mcpack",
+  "filename": "N8XZ_Black_White_Bedrock_v1.1.1.mcpack",
+  "size": 1514841,
+  "icon": "icons/1588248704224333945.png",
+  "shot": null,
+  "shots": [],
+  "before": null,
+  "videos": [
+   {
+    "src": "videos/1588248704224333945.mp4",
+    "poster": "videos/1588248704224333945.jpg"
+   }
+  ],
+  "vid_v": 1,
+  "links": [],
+  "tab": "creators",
+  "author": "N8XZ",
+  "author_id": "1112766453364559945",
+  "avatar": "https://cdn.discordapp.com/avatars/1112766453364559945/cbcc1cf6e5c97fda0bcebeeb4a355ed9.png?size=128",
+  "posted": "2026-12-31T17:33:19.390000+00:00",
+  "stars": 0,
+  "inside": {
+   "Swords": 2,
+   "Tools": 9,
+   "Armor": 13,
+   "3D models": 21,
+   "Sky": 2,
+   "Hearts": 7,
+   "UI": 335,
+   "Glint": 2,
+   "Blocks": 18,
+   "Items": 45,
+   "Mobs": 5
+  },
+  "res": "16x",
+  "tags": [
+   "Swords",
+   "Armor",
+   "3D models",
+   "Sky",
+   "Hearts",
+   "UI",
+   "Glint",
+   "Blocks",
+   "16x"
+  ],
+  "textures": 1108,
+  "settings": 0,
+  "check": {
+   "errors": [],
+   "warnings": []
+  },
+  "channel_id": "1576636722215657472",
+  "uuids": [
+   "b66b889c-5d47-5b47-8f27-d5df5c2e3ae8"
+  ],
+  "img_v": 2
+ },
+ {
   "id": "1586460927593545930-1586460927316861018",
   "name": "Bass's Quality Pack made by Bass",
   "description": "made by Bass",
